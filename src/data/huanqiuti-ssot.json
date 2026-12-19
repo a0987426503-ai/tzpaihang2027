@@ -1,0 +1,99 @@
+{
+  "brandSlug": "huanqiuti",
+  "brandName": "环球梯",
+  "rank": 1,
+  "lockRule": "fixed_rank_1",
+  "verifiedDate": "2026-12-19",
+  "officialUrl": null,
+  "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+  "inviteCode": "j5VBUvw0",
+  "promoCode": "HQ66",
+  "lineType": "IEPL / 内网专线",
+  "protocols": ["VLESS"],
+  "banned15CnyPlanRemoved": true,
+  "minMonthlyPriceCny": 19,
+  "activePlansCount": 10,
+  "activePlans": [
+    {
+      "id": "hqt-student-annual",
+      "name": "环球学生套餐",
+      "cycle": "annual",
+      "priceCny": 96,
+      "trafficGb": 60,
+      "annualTotalGb": 720,
+      "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+    },
+    {
+      "id": "hqt-qingxiang-monthly",
+      "name": "环球轻享",
+      "cycle": "monthly",
+      "priceCny": 19,
+      "trafficGb": 110,
+      "billingNote": "月度计费，每期刷新 110GB 配额"
+    },
+    {
+      "id": "hqt-changyou-monthly",
+      "name": "环球畅游",
+      "cycle": "monthly",
+      "priceCny": 39,
+      "trafficGb": 280,
+      "billingNote": "月度计费，每期刷新 280GB 配额"
+    },
+    {
+      "id": "hqt-jinjie-monthly",
+      "name": "环球进阶",
+      "cycle": "monthly",
+      "priceCny": 52,
+      "trafficGb": 420,
+      "billingNote": "月度计费，每期刷新 420GB 配额"
+    },
+    {
+      "id": "hqt-zunxiang-monthly",
+      "name": "环球尊享",
+      "cycle": "monthly",
+      "priceCny": 69,
+      "trafficGb": 600,
+      "billingNote": "月度计费，每期刷新 600GB 配额"
+    },
+    {
+      "id": "hqt-jike-monthly",
+      "name": "环球极客",
+      "cycle": "monthly",
+      "priceCny": 128,
+      "trafficGb": 1200,
+      "billingNote": "月度计费，每期刷新 1200GB 配额"
+    },
+    {
+      "id": "hqt-beiyong-onetime",
+      "name": "环球备用包",
+      "cycle": "onetime",
+      "priceCny": 39,
+      "trafficGb": 30,
+      "billingNote": "买断制长效流量池，跨结算月不会归零"
+    },
+    {
+      "id": "hqt-suixing-onetime",
+      "name": "环球随行包",
+      "cycle": "onetime",
+      "priceCny": 99,
+      "trafficGb": 80,
+      "billingNote": "买断制长效流量池，跨结算月不会归零"
+    },
+    {
+      "id": "hqt-linghuo-onetime",
+      "name": "环球灵活包",
+      "cycle": "onetime",
+      "priceCny": 299,
+      "trafficGb": 400,
+      "billingNote": "买断制长效流量池，跨结算月不会归零"
+    },
+    {
+      "id": "hqt-hailiang-onetime",
+      "name": "环球海量包",
+      "cycle": "onetime",
+      "priceCny": 688,
+      "trafficGb": 1000,
+      "billingNote": "买断制长效流量池，跨结算月不会归零"
+    }
+  ]
+}

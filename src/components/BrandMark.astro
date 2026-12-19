@@ -1,0 +1,49 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'light' | 'dark';
+  decorative?: boolean;
+  title?: string;
+  className?: string;
+}
+
+const {
+  size = 36,
+  variant = 'light',
+  decorative = true,
+  title = '机场排行2027 标识',
+  className = '',
+} = Astro.props;
+
+const bgFill = variant === 'dark' ? '#162033' : '#0F172A';
+const borderStroke = variant === 'dark' ? '#334155' : '#1E293B';
+const bar2Fill = variant === 'dark' ? '#60A5FA' : '#3B82F6';
+const bar3Fill = variant === 'dark' ? '#94A3B8' : '#CBD5E1';
+const rulerStroke = variant === 'dark' ? '#475569' : '#334155';
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 40 40"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class:list={['ph27-brand-mark', className]}
+  aria-hidden={decorative ? 'true' : undefined}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : title}
+>
+  {!decorative && <title>{title}</title>}
+  <rect x="1.5" y="1.5" width="37" height="37" rx="8" fill={bgFill} stroke={borderStroke} stroke-width="1.5" />
+  <!-- Calibrated index baseline ticks -->
+  <line x1="7" y1="30.5" x2="33" y2="30.5" stroke={rulerStroke} stroke-width="1.5" stroke-linecap="round" />
+  <line x1="10" y1="32.5" x2="10" y2="34" stroke={rulerStroke} stroke-width="1.2" stroke-linecap="round" />
+  <line x1="20" y1="32.5" x2="20" y2="34" stroke={rulerStroke} stroke-width="1.2" stroke-linecap="round" />
+  <line x1="30" y1="32.5" x2="30" y2="34" stroke={rulerStroke} stroke-width="1.2" stroke-linecap="round" />
+  <!-- Stepped podium prism: #2 Cobalt (left), #1 Signal Vermilion (center peak), #3 Slate (right) -->
+  <rect x="8" y="18" width="6.5" height="11" rx="1.5" fill={bar2Fill} />
+  <path d="M16.75 9.5C16.75 8.67157 17.4216 8 18.25 8H21.75C22.5784 8 23.25 8.67157 23.25 9.5V29H16.75V9.5Z" fill="#E04F16" />
+  <rect x="25.5" y="21.5" width="6.5" height="7.5" rx="1.5" fill={bar3Fill} />
+  <!-- Calibrated signal indicator dot above #1 prism -->
+  <circle cx="20" cy="5.5" r="1.6" fill="#FFFFFF" />
+</svg>

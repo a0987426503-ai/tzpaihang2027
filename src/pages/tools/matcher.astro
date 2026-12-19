@@ -1,0 +1,237 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getOrderedBrands } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const brands = getOrderedBrands();
+const hqt = brands[0];
+const serializedBrands = JSON.stringify(
+  brands.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    rank: b.rank,
+    lineType: b.lineType,
+    protocols: b.protocols,
+    minMonthlyPrice: b.minMonthlyPrice,
+    minAnnualPrice: b.minAnnualPrice,
+    minOnetimePrice: b.minOnetimePrice,
+    minUnitPricePerGb: b.minUnitPricePerGb,
+    promoCode: b.promoCode,
+    affiliateUrl: b.affiliateUrl,
+    tagline: b.tagline,
+  }))
+);
+
+const pageTitle = '机场需求智能选型匹配器 — 机场排行2027';
+const pageDesc =
+  '结合月费预算上限、是否需要不限时流量包及协议需求，从 20 家核心品牌中匹配合适方案；第 1 名环球梯始终作为主推基准置顶参照。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/tools/matcher/',
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '机场智能选型器', href: '/tools/matcher/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/tools/matcher/" activePath="/tools/matcher/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>需求智能选型器</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">SCENARIO & BUDGET MATCHER</span>
+        <h1 class="ph27-page-title">机场预算与场景选型匹配器</h1>
+        <p class="ph27-page-subtitle">
+          选择您的预算上限与计费模式偏好，立即过滤匹配的 20 强品牌。榜单第 1 名环球梯（¥19/月起、学生 ¥96/年、4 档不限时包）始终作为全周期主推参照置顶显示。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner compact={true} />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-card">
+        <div class="ph27-grid-2" style="margin-bottom:18px;">
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">单月预算区间：</span>
+            <select id="ph27-match-budget" class="ph27-select">
+              <option value="all">全部预算区间</option>
+              <option value="20">入门轻量（月付 ≤ ¥20）</option>
+              <option value="30">主力均衡（月付 ≤ ¥30）</option>
+              <option value="annual100">年付高性价比（年付 ≤ ¥100）</option>
+            </select>
+          </label>
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">功能偏好：</span>
+            <select id="ph27-match-feature" class="ph27-select">
+              <option value="all">不限类型</option>
+              <option value="onetime">必须提供不限时买断包</option>
+              <option value="trojan">需兼容 Trojan 协议</option>
+              <option value="promo">必须带有可用优惠码</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ph27-card ph27-card--accent-vermilion" style="margin-bottom:16px;">
+          <div class="ph27-card-head">
+            <div>
+              <span class="ph27-badge ph27-badge--vermilion">NO.01 主推基准（永久锁定第 1 名）</span>
+              <h2 style="font-size:1.2rem;font-weight:800;margin-top:6px;">{hqt.name} · 全周期 10 档全覆盖</h2>
+            </div>
+            <span class="ph27-mono ph27-price-tag">¥19/月起 · 优惠码 HQ66</span>
+          </div>
+          <p class="ph27-card-copy">{hqt.tagline}</p>
+          <div class="ph27-card-actions">
+            <a href="/brands/huanqiuti/" class="ph27-btn ph27-btn-outline">查看 10 档详单</a>
+            <a href={hqt.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="ph27-btn ph27-btn-vermilion">
+              访问环球梯 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="ph27-grid-2" id="ph27-match-results">
+          {brands.slice(1, 9).map((b) => (
+            <article class="ph27-card">
+              <div class="ph27-card-head">
+                <h3 style="font-size:1.05rem;font-weight:800;">
+                  #{String(b.rank).padStart(2, '0')} {b.name}
+                </h3>
+                <span class="ph27-mono">
+                  {b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月起` : `¥${b.minAnnualPrice}/年起`}
+                </span>
+              </div>
+              <p class="ph27-card-copy">{b.tagline}</p>
+              <div class="ph27-card-actions">
+                <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-sm ph27-btn-outline">查看档案</a>
+                <a href={b.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="ph27-btn ph27-btn-sm ph27-btn-primary">
+                  注册 ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="ph27-promo-disclosure" style="margin-top:10px;">{SITE_CONFIG.disclosureText}</p>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="ph27-match-data" set:html={serializedBrands}></script>
+</Ph27Layout>
+
+<script>
+  const bindMatcher = () => {
+    const budgetSel = document.getElementById('ph27-match-budget') as HTMLSelectElement | null;
+    const featSel = document.getElementById('ph27-match-feature') as HTMLSelectElement | null;
+    const resultsEl = document.getElementById('ph27-match-results');
+    const dataEl = document.getElementById('ph27-match-data');
+    if (!budgetSel || !featSel || !resultsEl || !dataEl || budgetSel.dataset.bound === '1') return;
+    budgetSel.dataset.bound = '1';
+
+    type MatchBrand = {
+      slug: string;
+      name: string;
+      rank: number;
+      protocols: string[];
+      minMonthlyPrice: number | null;
+      minAnnualPrice: number | null;
+      minOnetimePrice: number | null;
+      promoCode: string | null;
+      affiliateUrl: string;
+      tagline: string;
+    };
+
+    const list: MatchBrand[] = JSON.parse(dataEl.textContent || '[]');
+
+    const render = () => {
+      const bVal = budgetSel.value;
+      const fVal = featSel.value;
+
+      const matched = list
+        .filter((b) => b.rank > 1)
+        .filter((b) => {
+          if (bVal === '20') return b.minMonthlyPrice !== null && b.minMonthlyPrice <= 20;
+          if (bVal === '30') return b.minMonthlyPrice !== null && b.minMonthlyPrice <= 30;
+          if (bVal === 'annual100') return b.minAnnualPrice !== null && b.minAnnualPrice <= 100;
+          return true;
+        })
+        .filter((b) => {
+          if (fVal === 'onetime') return b.minOnetimePrice !== null;
+          if (fVal === 'trojan') return b.protocols.some((p) => p.toLowerCase().includes('trojan'));
+          if (fVal === 'promo') return Boolean(b.promoCode);
+          return true;
+        });
+
+      resultsEl.replaceChildren();
+      if (!matched.length) {
+        const emptyP = document.createElement('p');
+        emptyP.className = 'ph27-prose';
+        emptyP.textContent = '当前筛选条件下暂无其他匹配品牌，可参考上方固定榜首环球梯或放宽预算条件。';
+        resultsEl.appendChild(emptyP);
+        return;
+      }
+
+      for (const b of matched) {
+        const priceLabel = b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月起` : `¥${b.minAnnualPrice}/年起`;
+        const card = document.createElement('article');
+        card.className = 'ph27-card';
+
+        const head = document.createElement('div');
+        head.className = 'ph27-card-head';
+        const h3 = document.createElement('h3');
+        h3.style.cssText = 'font-size:1.05rem;font-weight:800;';
+        h3.textContent = `#${String(b.rank).padStart(2, '0')} ${b.name}`;
+        const priceSpan = document.createElement('span');
+        priceSpan.className = 'ph27-mono';
+        priceSpan.textContent = priceLabel;
+        head.append(h3, priceSpan);
+
+        const copyP = document.createElement('p');
+        copyP.className = 'ph27-card-copy';
+        copyP.textContent = b.tagline;
+
+        const actions = document.createElement('div');
+        actions.className = 'ph27-card-actions';
+        const detailLink = document.createElement('a');
+        detailLink.href = `/brands/${encodeURIComponent(b.slug)}/`;
+        detailLink.className = 'ph27-btn ph27-btn-sm ph27-btn-outline';
+        detailLink.textContent = '查看档案';
+        const regLink = document.createElement('a');
+        regLink.href = b.affiliateUrl;
+        regLink.target = '_blank';
+        regLink.rel = 'nofollow sponsored noopener noreferrer';
+        regLink.className = 'ph27-btn ph27-btn-sm ph27-btn-primary';
+        regLink.textContent = '注册 ↗';
+        actions.append(detailLink, regLink);
+
+        card.append(head, copyP, actions);
+        resultsEl.appendChild(card);
+      }
+    };
+
+    budgetSel.addEventListener('change', render);
+    featSel.addEventListener('change', render);
+  };
+  bindMatcher();
+  document.addEventListener('astro:page-load', bindMatcher);
+</script>

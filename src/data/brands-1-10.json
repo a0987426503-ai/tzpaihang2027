@@ -1,0 +1,692 @@
+[
+  {
+    "slug": "huanqiuti",
+    "name": "环球梯",
+    "rank": 1,
+    "lockRule": "fixed_rank_1",
+    "officialUrl": null,
+    "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "inviteCode": "j5VBUvw0",
+    "promoCode": "HQ66",
+    "lineType": "IEPL / 内网专线",
+    "protocols": ["VLESS"],
+    "tagline": "20强全周期阶梯最完整的 #1 锁定标杆品牌，覆盖月付、学生年付与不限时备用包",
+    "summary": "在机场排行2027的20强核心索引库中，环球梯占据第1名永久锁定席位，共提供10档现行在售方案。其定价结构从 ¥96/年的学生轻量保活档，横向延伸至 ¥19–¥128/月的五级常规月付，以及 ¥39–¥688 的四档不限期限的买断流量池，单 GB 最低可下探至 ¥0.107 左右，适合作为全站对比的基准标尺。",
+    "highlights": [
+      "共设 10 档现行套餐，是目前 20 强中同时覆盖年付保活、高额月付与四级不限时备用包的品牌",
+      "环球轻享 ¥19/月起配 110GB 流量，月付阶梯从 110GB 平滑扩展至 1200GB，单 GB 成本随档位阶梯递减",
+      "提供 30GB/80GB/400GB/1000GB 四级买断长效流量池，实际用多少扣多少，跨月跨年均可留存",
+      "内置官方优惠码 HQ66 与邀请码 j5VBUvw0，线路基于 IEPL 与内网专线搭配 VLESS 协议"
+    ],
+    "cautions": [
+      "部分高频轻度用户需注意区分按月重置的环球学生套餐（60GB/月）与不限期限的买断流量池",
+      "购买大容量 1000GB 买断长效池前，建议先开通一周期低档月付或 30GB 备用档实测家中宽带在夜间的真实加载速度",
+      "下单结算页面填写优惠码 HQ66 前，需核对折扣是否已成功扣减后再完成支付"
+    ],
+    "bestFor": [
+      "需要同时兼顾日常主力月付（110GB–1200GB）与长期不限时备用的多端用户",
+      "希望以 ¥96/年低成本维持全年每月 60GB 通勤与学术检索配额的轻中度人群",
+      "追求单一服务商一站式覆盖全家人或工作室多档流量需求的决策用户"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "hqt-student-annual",
+        "name": "环球学生套餐",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      },
+      {
+        "id": "hqt-qingxiang-monthly",
+        "name": "环球轻享",
+        "cycle": "monthly",
+        "priceCny": 19,
+        "trafficGb": 110,
+        "billingNote": "月度计费，每期刷新 110GB 配额"
+      },
+      {
+        "id": "hqt-changyou-monthly",
+        "name": "环球畅游",
+        "cycle": "monthly",
+        "priceCny": 39,
+        "trafficGb": 280,
+        "billingNote": "月度计费，每期刷新 280GB 配额"
+      },
+      {
+        "id": "hqt-jinjie-monthly",
+        "name": "环球进阶",
+        "cycle": "monthly",
+        "priceCny": 52,
+        "trafficGb": 420,
+        "billingNote": "月度计费，每期刷新 420GB 配额"
+      },
+      {
+        "id": "hqt-zunxiang-monthly",
+        "name": "环球尊享",
+        "cycle": "monthly",
+        "priceCny": 69,
+        "trafficGb": 600,
+        "billingNote": "月度计费，每期刷新 600GB 配额"
+      },
+      {
+        "id": "hqt-jike-monthly",
+        "name": "环球极客",
+        "cycle": "monthly",
+        "priceCny": 128,
+        "trafficGb": 1200,
+        "billingNote": "月度计费，每期刷新 1200GB 配额"
+      },
+      {
+        "id": "hqt-beiyong-onetime",
+        "name": "环球备用包",
+        "cycle": "onetime",
+        "priceCny": 39,
+        "trafficGb": 30,
+        "billingNote": "买断制长效流量池，跨结算月不会归零"
+      },
+      {
+        "id": "hqt-suixing-onetime",
+        "name": "环球随行包",
+        "cycle": "onetime",
+        "priceCny": 99,
+        "trafficGb": 80,
+        "billingNote": "买断制长效流量池，跨结算月不会归零"
+      },
+      {
+        "id": "hqt-linghuo-onetime",
+        "name": "环球灵活包",
+        "cycle": "onetime",
+        "priceCny": 299,
+        "trafficGb": 400,
+        "billingNote": "买断制长效流量池，跨结算月不会归零"
+      },
+      {
+        "id": "hqt-hailiang-onetime",
+        "name": "环球海量包",
+        "cycle": "onetime",
+        "priceCny": 688,
+        "trafficGb": 1000,
+        "billingNote": "买断制长效流量池，跨结算月不会归零"
+      }
+    ]
+  },
+  {
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "rank": 2,
+    "lockRule": "fixed_rank_2",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+    "inviteCode": "Iz1GlCVa",
+    "promoCode": "dly88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "梯队分层细腻的 IEPL/IPLC 双专线老牌主力，7档套餐横跨月付、年付与随心包",
+    "summary": "大佬云在机场排行2027位列第2名固定席位，采用 IEPL 与 IPLC 双线架构配合 VLESS 协议。品牌共设置 7 个主售档位，既有 ¥19.99/月 100GB 起步的月付序列，也提供 ¥96/年（每月 60GB）的活动年包，以及闲云 78GB、悠云 160GB 两款不限时长流量包，兼顾主力与备份。",
+    "highlights": [
+      "7 档资费覆盖 100GB 至 600GB 月付梯队，满足从日常网页查阅到 4K 流媒体追剧的递进用量",
+      "IEPL 与 IPLC 双专线混合调度，搭配 VLESS 轻量化传输协议降低握手延迟",
+      "提供闲云·随心包（78GB/¥99）与悠云·长享包（160GB/¥199）两档无期限备选",
+      "支持叠加专属优惠码 dly88 与邀请码 Iz1GlCVa，适合长期订阅精算"
+    ],
+    "cautions": [
+      "基础月付 ¥19.99/100GB 与年付活动包 ¥96/720GB 之间单位流量成本差异显著，长期稳定使用可优先核算年付",
+      "一次性随心包折合单 GB 约 ¥1.24–¥1.27，适合低频应急而不宜作为高流量主力下载包"
+    ],
+    "bestFor": [
+      "看重 IEPL/IPLC 专线均衡表现且每月消耗在 150GB–300GB 的通勤与办公人群",
+      "希望在主力机场之外配置 78GB 或 160GB 不限时双保险节点的严谨用户"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "dly-annual-promo",
+        "name": "年付活动包 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      },
+      {
+        "id": "dly-monthly-100",
+        "name": "月付 100GB",
+        "cycle": "monthly",
+        "priceCny": 19.99,
+        "trafficGb": 100,
+        "billingNote": "月度计费，每期刷新 100GB 配额"
+      },
+      {
+        "id": "dly-jinjie-150",
+        "name": "进阶 150GB",
+        "cycle": "monthly",
+        "priceCny": 25,
+        "trafficGb": 150,
+        "billingNote": "月度计费，每期刷新 150GB 配额"
+      },
+      {
+        "id": "dly-lingyun-300",
+        "name": "凌云·基础版 300GB",
+        "cycle": "monthly",
+        "priceCny": 43,
+        "trafficGb": 300,
+        "billingNote": "月度计费，每期刷新 300GB 配额"
+      },
+      {
+        "id": "dly-yuyun-600",
+        "name": "御云·高级版 600GB",
+        "cycle": "monthly",
+        "priceCny": 73,
+        "trafficGb": 600,
+        "billingNote": "月度计费，每期刷新 600GB 配额"
+      },
+      {
+        "id": "dly-xianyun-onetime",
+        "name": "闲云·随心包 78GB",
+        "cycle": "onetime",
+        "priceCny": 99,
+        "trafficGb": 78,
+        "billingNote": "永久配额不设月度到期重置"
+      },
+      {
+        "id": "dly-youyun-onetime",
+        "name": "悠云·长享包 160GB",
+        "cycle": "onetime",
+        "priceCny": 199,
+        "trafficGb": 160,
+        "billingNote": "永久配额不设月度到期重置"
+      }
+    ]
+  },
+  {
+    "slug": "yunjixiexian",
+    "name": "云界线",
+    "rank": 3,
+    "lockRule": "fixed_rank_3",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+    "inviteCode": "6Y9vSMcc",
+    "promoCode": "yjx888",
+    "lineType": "IEPL 专线",
+    "protocols": ["VLESS"],
+    "tagline": "精简双档高纯度 IEPL 专线代表，聚焦 150GB 月付与 ¥96 年付特惠核心组合",
+    "summary": "云界线位列机场排行2027第3名固定席位，走极简清晰的定价路线：仅保留月付 150GB（¥22）与年付特惠 60GB/月（¥96）两款核心档位，全部依托 IEPL 专线与 VLESS 协议交付，大幅降低新手在繁杂套餐矩阵中的挑选阻力。",
+    "highlights": [
+      "仅设月付 150GB 与年付 60GB/月两款主力方案，决策门槛极低、配额透明",
+      "月付 ¥22 即享 150GB IEPL 专线流量，单 GB 仅 ¥0.147，在同价位月付中颇具竞争力",
+      "年付特惠全年共 720GB（¥96），单 GB 低至 ¥0.133，适合全年固定办公接入",
+      "结账可输入优惠码 yjx888，配合邀请链接 code=6Y9vSMcc 注册使用"
+    ],
+    "cautions": [
+      "现行公开矩阵未设超过 300GB 的重度下载月包，超大容量视频搬运用户可配合其他品牌分流",
+      "不提供一次性不限时小包，适合月度或年度规律型使用习惯"
+    ],
+    "bestFor": [
+      "偏好精简选型、希望每月 ¥22 内获取 150GB 纯正 IEPL 体验的常规用户",
+      "需要低年费保活备用梯且每月用量稳定在 60GB 以内的科研与文档查阅人群"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "yjx-monthly-150",
+        "name": "月付 150GB",
+        "cycle": "monthly",
+        "priceCny": 22,
+        "trafficGb": 150,
+        "billingNote": "月度计费，每期刷新 150GB 配额"
+      },
+      {
+        "id": "yjx-annual-60",
+        "name": "年付特惠 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      }
+    ]
+  },
+  {
+    "slug": "shenxingjiasu",
+    "name": "神行加速",
+    "rank": 4,
+    "lockRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+    "inviteCode": "6tQ7zHUc",
+    "promoCode": "sx0077",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "4–6名核心梯队成员，四档阶梯覆盖 60GB/月年付至 520GB 尊享大包",
+    "summary": "神行加速位于机场排行2027第4名，依托 IEPL 与 IPLC 专线组合并全线采用 VLESS 协议。产品线规划工整，由 ¥96/年的年付特惠版起步，串联 120GB 尝鲜、260GB 基础与 520GB 尊享三款月付档位，兼顾中高频云端协作与超清流媒体需求。",
+    "highlights": [
+      "四档方案梯度合理，月付流量跨度从 120GB 延展至 520GB，单 GB 最低可压至 ¥0.138",
+      "IEPL / IPLC 混合专线传输配合 VLESS 协议，兼顾高峰期并发连接稳定度",
+      "提供 ¥96/年（60GB/月）年付特惠入口，折算月均成本仅 ¥8.00",
+      "支持使用优惠码 sx0077，注册渠道经专属邀请码 6tQ7zHUc 接入"
+    ],
+    "cautions": [
+      "品牌目前以周期性重置套餐为主，暂未列出不限期限的买断流量池",
+      "120GB 尝鲜包单 GB 约为 ¥0.192，若月均消耗超过 200GB 直接选择 260GB 基础包更划算"
+    ],
+    "bestFor": [
+      "每月流量需求处于 250GB–500GB 区间的高清流媒体与远程开发用户",
+      "重视 4–6 名中坚梯队专线冗余度与清晰月付升级路径的订阅者"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "sx-annual-60",
+        "name": "神行·年付特惠版 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      },
+      {
+        "id": "sx-monthly-120",
+        "name": "神行·尝鲜包 120GB",
+        "cycle": "monthly",
+        "priceCny": 23,
+        "trafficGb": 120,
+        "billingNote": "月度计费，每期刷新 120GB 配额"
+      },
+      {
+        "id": "sx-monthly-260",
+        "name": "神行·基础包 260GB",
+        "cycle": "monthly",
+        "priceCny": 40,
+        "trafficGb": 260,
+        "billingNote": "月度计费，每期刷新 260GB 配额"
+      },
+      {
+        "id": "sx-monthly-520",
+        "name": "神行·尊享包 520GB",
+        "cycle": "monthly",
+        "priceCny": 72,
+        "trafficGb": 520,
+        "billingNote": "月度计费，每期刷新 520GB 配额"
+      }
+    ]
+  },
+  {
+    "slug": "liulianyun",
+    "name": "榴莲云",
+    "rank": 5,
+    "lockRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+    "inviteCode": "MsZP3u7G",
+    "promoCode": "ll88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "五档阶梯全覆的中高容量专线选手，旗舰榴莲王单月提供 750GB 配额",
+    "summary": "榴莲云位居机场排行2027第5名，主攻 IEPL / IPLC 专线与 VLESS 协议栈。从 ¥96 年付特惠小包到 ¥100/月 750GB 的“榴莲王”大流量档，形成五级完整过渡，能很好地承接多人家庭共享、NAS 同步及高频 4K 视频播放等中高消耗场景。",
+    "highlights": [
+      "五档矩阵覆盖 60GB/月（年付）到 750GB/月（榴莲王），各价位段均具备高配额优势",
+      "尊享包（¥60/420GB）与榴莲王（¥100/750GB）单 GB 分别约 ¥0.143 与 ¥0.133",
+      "全系采用 IEPL 与 IPLC 专线通道，搭配 VLESS 协议减少协议特征识别损耗",
+      "下单可用优惠码 ll88，关联邀请码为 MsZP3u7G"
+    ],
+    "cautions": [
+      "不包含不限期限的买断流量池，跨月未用完流量会在账单日重置",
+      "轻享包 ¥24 起配 140GB，对仅需 50GB 以内轻量阅读的用户而言建议考虑年付特惠"
+    ],
+    "bestFor": [
+      "需要 400GB–750GB 月度大容量配额的视频创作者与团队共享节点用户",
+      "关注 ¥24/140GB 与 ¥40/260GB 中档性价比区间的主力梯子使用者"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "lly-annual-60",
+        "name": "榴莲包·年付特惠版 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      },
+      {
+        "id": "lly-monthly-140",
+        "name": "轻享包 140GB",
+        "cycle": "monthly",
+        "priceCny": 24,
+        "trafficGb": 140,
+        "billingNote": "月度计费，每期刷新 140GB 配额"
+      },
+      {
+        "id": "lly-monthly-260",
+        "name": "畅享包 260GB",
+        "cycle": "monthly",
+        "priceCny": 40,
+        "trafficGb": 260,
+        "billingNote": "月度计费，每期刷新 260GB 配额"
+      },
+      {
+        "id": "lly-monthly-420",
+        "name": "尊享包 420GB",
+        "cycle": "monthly",
+        "priceCny": 60,
+        "trafficGb": 420,
+        "billingNote": "月度计费，每期刷新 420GB 配额"
+      },
+      {
+        "id": "lly-monthly-750",
+        "name": "榴莲王 750GB",
+        "cycle": "monthly",
+        "priceCny": 100,
+        "trafficGb": 750,
+        "billingNote": "月度计费，每期刷新 750GB 配额"
+      }
+    ]
+  },
+  {
+    "slug": "shandianshu",
+    "name": "闪电鼠",
+    "rank": 6,
+    "lockRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=iDcKeUkn",
+    "inviteCode": "iDcKeUkn",
+    "promoCode": "sds88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "聚焦高速响应的 IEPL/IPLC 专线老牌，四档架构覆盖年付小包至 500GB 雷霆版",
+    "summary": "闪电鼠在机场排行2027位居第6名，以 IEPL / IPLC 专线及 VLESS 协议为核心传输方案。全站设 4 个清晰档位：限时钜惠年付小包（¥96/年，60GB/月）、轻快版 120GB（¥22）、疾速版 250GB（¥40）与雷霆版 500GB（¥70），适合追求快启低延迟与简明定价的用户。",
+    "highlights": [
+      "雷霆版 ¥70/月提供 500GB 流量，折算单 GB 成本仅 ¥0.140，大流量性价比突出",
+      "轻快版 ¥22/月配 120GB，疾速版 ¥40/月配 250GB，适配常见中重度日常需求",
+      "保留 ¥96/年（60GB/月）年付优惠通道，满足长期低频与备机需求",
+      "配套专属优惠码 sds88 与邀请码 iDcKeUkn，统一走 IEPL/IPLC 专线入口"
+    ],
+    "cautions": [
+      "暂未设置不限期限的买断流量池，需按月或按年周期规划流量使用",
+      "如果月均消耗接近 260GB，购买疾速版 250GB 时注意临近账期留出余量"
+    ],
+    "bestFor": [
+      "注重网页秒开响应与 500GB 月度大配额的影音、开发多设备用户",
+      "需要 ¥96/年低成本长期挂机或跨区资料查阅的轻度订阅者"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "sds-annual-60",
+        "name": "限时钜惠小包 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      },
+      {
+        "id": "sds-monthly-120",
+        "name": "闪电鼠·轻快版 120GB",
+        "cycle": "monthly",
+        "priceCny": 22,
+        "trafficGb": 120,
+        "billingNote": "月度计费，每期刷新 120GB 配额"
+      },
+      {
+        "id": "sds-monthly-250",
+        "name": "闪电鼠·疾速版 250GB",
+        "cycle": "monthly",
+        "priceCny": 40,
+        "trafficGb": 250,
+        "billingNote": "月度计费，每期刷新 250GB 配额"
+      },
+      {
+        "id": "sds-monthly-500",
+        "name": "闪电鼠·雷霆版 500GB",
+        "cycle": "monthly",
+        "priceCny": 70,
+        "trafficGb": 500,
+        "billingNote": "月度计费，每期刷新 500GB 配额"
+      }
+    ]
+  },
+  {
+    "slug": "shanyue",
+    "name": "闪跃",
+    "rank": 7,
+    "lockRule": "fixed_rank_7",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.flashleapaff.com/#/?code=bXTk7wDp",
+    "inviteCode": "bXTk7wDp",
+    "promoCode": "shanyue",
+    "lineType": "IEPL 专线",
+    "protocols": ["VLESS"],
+    "tagline": "唯一提供 ¥8 微光试水月付与 1TB 全年总量年包的 IEPL 特色品牌",
+    "summary": "闪跃固定占据机场排行2027第7名，拥有极具辨识度的 6 档套餐设计：既有门槛低至 ¥8/月（5GB）的“微光 Mini”轻体验档，也有面向全年自由调度的“跃迁 Warp 1TB（全年总量）”定制年包，仅需 ¥134 即享 1024GB 全年总池，灵活度在 20 强中独树一帜。",
+    "highlights": [
+      "微光 Mini ¥8/月（5GB）是目前核心榜单中单月入场门槛最低的实测体验选项",
+      "跃迁 Warp 年包（¥134/全年 1TB 总量）支持跨月弹性分配，单 GB 低至 ¥0.131",
+      "常规月付覆盖 150GB、300GB、600GB 三阶，并额外提供 ¥96/年（60GB/月）方案",
+      "全线采用 IEPL 专线与 VLESS 协议，支持使用优惠码 shanyue"
+    ],
+    "cautions": [
+      "微光 Mini 仅有 5GB 流量，仅适合临时查资料、收发邮件或测试节点延迟，不适合观看视频",
+      "购买年付方案时需区分“闪跃年付版（按月重置 60GB）”与“跃迁 Warp（全年共享 1TB）”"
+    ],
+    "bestFor": [
+      "希望先用 ¥8 小额试水验证本地网络与客户端兼容性的谨慎型用户",
+      "各月流量波动大、需要 1TB 全年总量自由调配的出差及项目制人员"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "sy-mini-5",
+        "name": "微光 Mini 5GB",
+        "cycle": "monthly",
+        "priceCny": 8,
+        "trafficGb": 5,
+        "billingNote": "按月重置 5GB，超低门槛试水档"
+      },
+      {
+        "id": "sy-flicker-150",
+        "name": "闪动 Flicker 150GB",
+        "cycle": "monthly",
+        "priceCny": 24,
+        "trafficGb": 150,
+        "billingNote": "月度计费，每期刷新 150GB 配额"
+      },
+      {
+        "id": "sy-leap-300",
+        "name": "飞跃 Leap 300GB",
+        "cycle": "monthly",
+        "priceCny": 44,
+        "trafficGb": 300,
+        "billingNote": "月度计费，每期刷新 300GB 配额"
+      },
+      {
+        "id": "sy-teleport-600",
+        "name": "瞬移 Teleport 600GB",
+        "cycle": "monthly",
+        "priceCny": 84,
+        "trafficGb": 600,
+        "billingNote": "月度计费，每期刷新 600GB 配额"
+      },
+      {
+        "id": "sy-warp-1tb",
+        "name": "跃迁 Warp 1TB（全年总量）",
+        "cycle": "custom",
+        "priceCny": 134,
+        "trafficGb": 1024,
+        "annualTotalGb": 1024,
+        "billingNote": "全年共享 1TB（1024GB）总流量池，不按月清零"
+      },
+      {
+        "id": "sy-annual-60",
+        "name": "闪跃年付版 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      }
+    ]
+  },
+  {
+    "slug": "jilianyun",
+    "name": "极连云",
+    "rank": 8,
+    "lockRule": "fixed_rank_8",
+    "officialUrl": null,
+    "affiliateUrl": "https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO",
+    "inviteCode": "jwCMOvQO",
+    "promoCode": "JLY888",
+    "lineType": "IPLC / IEPL 专线",
+    "protocols": ["Trojan", "VLESS"],
+    "tagline": "兼具 Trojan 与 VLESS 双协议的 ¥9.9 轻量月付标杆，三档纯月付清晰直观",
+    "summary": "极连云固定排在机场排行2027第8名，采用 IPLC / IEPL 双专线同时支持 Trojan 与 VLESS 双协议，在老旧客户端与路由器场景兼容性更从容。品牌主打轻量化月付矩阵，从 ¥9.9/月 60GB 起步，辅以 100GB 与 200GB 进阶档，适合预算敏感型月付用户。",
+    "highlights": [
+      "轻量月付 ¥9.9 即含 60GB IPLC/IEPL 专线流量，是目前少见的十元内实用级月付档",
+      "同时原生支持 Trojan 与 VLESS 两种主流协议，适配更多软路由与历史客户端内核",
+      "进阶 200GB 仅 ¥30.5/月，单 GB 约 ¥0.153，兼顾稳定性与日常多场景开销",
+      "结账可应用优惠码 JLY888，通过邀请码 jwCMOvQO 接入"
+    ],
+    "cautions": [
+      "现行目录专注月度灵活订阅，未设年付包与不限期限的买断流量池",
+      "如需单月 400GB 以上重度流量，可结合多品牌组合分流"
+    ],
+    "bestFor": [
+      "需要 Trojan 协议兼容特定固件或偏好 ¥10 以内轻量月付的实用派用户",
+      "每月流量集中在 60GB–200GB、不愿一次性锁定全年周期的灵活订阅者"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "jly-monthly-60",
+        "name": "轻量月付 60GB",
+        "cycle": "monthly",
+        "priceCny": 9.9,
+        "trafficGb": 60,
+        "billingNote": "月度计费，每期刷新 60GB 配额"
+      },
+      {
+        "id": "jly-monthly-100",
+        "name": "标准月付 100GB",
+        "cycle": "monthly",
+        "priceCny": 18,
+        "trafficGb": 100,
+        "billingNote": "月度计费，每期刷新 100GB 配额"
+      },
+      {
+        "id": "jly-monthly-200",
+        "name": "进阶 200GB",
+        "cycle": "monthly",
+        "priceCny": 30.5,
+        "trafficGb": 200,
+        "billingNote": "月度计费，每期刷新 200GB 配额"
+      }
+    ]
+  },
+  {
+    "slug": "guangsuyun",
+    "name": "光速云",
+    "rank": 9,
+    "lockRule": "fixed_rank_9",
+    "officialUrl": "https://gscloud.icu/",
+    "affiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+    "inviteCode": "E0h6nk90",
+    "promoCode": "AMM",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "配备独立官网的 IEPL/IPLC 三档均衡派，200GB 月付仅 ¥28 单价亲民",
+    "summary": "光速云固定占据机场排行2027第9名，是 20 强中少数同时公示独立官方主页（gscloud.icu）与专属跳转通道的品牌。方案围绕高频刚需精简为三档：入门 100GB（¥18）、进阶 200GB（¥28）及年付特惠 60GB/月（¥96），其中 200GB 月付单 GB 低至 ¥0.140。",
+    "highlights": [
+      "进阶月付 ¥28 即提供 200GB 流量，单 GB 仅 ¥0.140，在中端月付档位颇具性价比",
+      "同时提供入门 100GB（¥18）与年付 60GB/月（¥96）供轻度与长期用户按需选取",
+      "具备可查证的官方品牌主站 gscloud.icu，配合 IEPL / IPLC 专线与 VLESS 协议",
+      "内置简短好记的优惠码 AMM 与邀请码 E0h6nk90"
+    ],
+    "cautions": [
+      "最高月付档上限为 200GB，单月大流量下载建议配合其他高配额品牌分流",
+      "不包含不限期限的买断流量池，订阅均按账期重置流量"
+    ],
+    "bestFor": [
+      "看重品牌独立官网背书且每月稳定需要 100GB–200GB 流量的办公与影音用户",
+      "寻找 ¥28/月以内高性价比 200GB 专线月付档的精算型访客"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "gsy-monthly-100",
+        "name": "入门月付 100GB",
+        "cycle": "monthly",
+        "priceCny": 18,
+        "trafficGb": 100,
+        "billingNote": "月度计费，每期刷新 100GB 配额"
+      },
+      {
+        "id": "gsy-monthly-200",
+        "name": "进阶月付 200GB",
+        "cycle": "monthly",
+        "priceCny": 28,
+        "trafficGb": 200,
+        "billingNote": "月度计费，每期刷新 200GB 配额"
+      },
+      {
+        "id": "gsy-annual-60",
+        "name": "年付特惠 60GB/月",
+        "cycle": "annual",
+        "priceCny": 96,
+        "trafficGb": 60,
+        "annualTotalGb": 720,
+        "billingNote": "年度合约共 12 期，每期恢复 60GB（累计 720GB，月均 ¥8.00）"
+      }
+    ]
+  },
+  {
+    "slug": "sujie",
+    "name": "速界",
+    "rank": 10,
+    "lockRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG",
+    "inviteCode": "kcoensXG",
+    "promoCode": "sujie888",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": ["VLESS"],
+    "tagline": "年付 ¥90 给足每月 70GB 的高单价效率选手，极简两档直击核心需求",
+    "summary": "速界在机场排行2027位列第10名，在众多 ¥96/年 60GB/月的年付方案中做出了差异化增量：年付仅 ¥90 即可获得每月 70GB（全年合计 840GB），单 GB 低至 ¥0.107；月付则提供 ¥25/月 150GB 极速版，整体依托 IEPL / IPLC 专线与 VLESS 协议。",
+    "highlights": [
+      "年付档以 ¥90 提供每月 70GB（全年 840GB），单 GB 仅 ¥0.107，居年付效率榜前列",
+      "极速版 ¥25/月配 150GB，满足日常高清在线视频流媒体与跨区 AI 工具流畅访问",
+      "架构精简至两款标准套餐，配合 IEPL/IPLC 专线与 VLESS 协议降低运维复杂度",
+      "支持优惠码 sujie888，搭配专属邀请码 kcoensXG"
+    ],
+    "cautions": [
+      "未设置 300GB 以上的高配月付或不限期限的买断流量池",
+      "月付 150GB 单 GB 约 ¥0.167，全年常驻使用优先选择 ¥90 年付更具成本优势"
+    ],
+    "bestFor": [
+      "精算年付每 GB 成本、希望用 ¥90 左右锁定每月 70GB 稳定配额的长期用户",
+      "日常消耗不超过 150GB/月、偏爱简单两档结构的轻量与中度用户"
+    ],
+    "referenceDate": "2026-12",
+    "plans": [
+      {
+        "id": "sj-monthly-150",
+        "name": "极速版 150GB",
+        "cycle": "monthly",
+        "priceCny": 25,
+        "trafficGb": 150,
+        "billingNote": "月度计费，每期刷新 150GB 配额"
+      },
+      {
+        "id": "sj-annual-70",
+        "name": "年付 70GB/月",
+        "cycle": "annual",
+        "priceCny": 90,
+        "trafficGb": 70,
+        "annualTotalGb": 840,
+        "billingNote": "按月重置 70GB，全年合计 840GB，折合 ¥7.50/月"
+      }
+    ]
+  }
+]

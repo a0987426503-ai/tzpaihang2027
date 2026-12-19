@@ -1,0 +1,117 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { CLIENT_PROFILES } from '@/data/topics-clients';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const pageTitle = '八大主流代理客户端安装、订阅导入与排错指南 — 机场排行2027';
+const pageDesc =
+  '整理 Clash Verge Rev、Mihomo、FlClash、Shadowrocket、Stash、v2rayN、v2rayNG 与 sing-box 八大客户端的平台适配、导入步骤及常见排错要点。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/clients/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '主流客户端指南', href: '/clients/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/clients/" activePath="/clients/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>客户端与软件指南</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 客户端选型与导入手册</span>
+        <h1 class="ph27-page-title">八大主流代理客户端导入与排错指南</h1>
+        <p class="ph27-page-subtitle">
+          不同操作系统与协议栈对客户端内核的要求各有侧重。本页汇总八款主流客户端的内核机制、订阅导入方式与系统时间/TUN 模式避坑建议，不预设未经验证的特定品牌兼容结论。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-grid-2" style="margin-bottom:18px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">客户端选型基本准则：先核对内核，再选图形壳</h2>
+          <p>
+            决定机场订阅导入成功率和分流准确性的底层要素并非软件界面皮肤，而是背后驱动的代理核心（如 Mihomo、Xray-core 或 sing-box）。在为新设备安装软件之前，应先确认机场后台面板下发的订阅格式属于通用 Clash YAML、原始节点 URI 还是新兴 JSON 规范，再挑选原生对应内核的发行版本，才能减少节点解析失败或规则不生效的排错开销。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">系统代理、虚拟网卡（TUN）与时钟同步三大排错前置项</h2>
+          <p>
+            日常遇到“订阅更新成功却无法访问境外网页”时，超过八成故障集中在本地环境：桌面终端软件或游戏进程往往绕过系统代理，需要改用虚拟网卡全局接管；而加密握手对设备系统时钟极为敏感，电脑或手机时间若偏离标准时间超过半分钟，便会引发大面积加密超时报错。逐项排查这三处后再切换节点测试，往往能快速恢复连通。
+          </p>
+        </article>
+      </div>
+
+      <article class="ph27-card ph27-prose" style="margin-bottom:18px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">八大主流客户端特性与订阅格式速查对比</h2>
+        <div class="ph27-table-wrap" style="margin-top:10px;">
+          <table class="ph27-table">
+            <thead>
+              <tr>
+                <th>客户端</th>
+                <th>内核生态</th>
+                <th>常见订阅格式</th>
+                <th>主力适用平台</th>
+                <th>上手维护难度</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CLIENT_PROFILES.map((c) => (
+                <tr>
+                  <td><strong>{c.name}</strong></td>
+                  <td class="ph27-mono">{c.coreKernel}</td>
+                  <td>{c.supportedProtocols.slice(0, 3).join(' / ')}</td>
+                  <td>{c.platforms.slice(0, 3).join(' / ')}</td>
+                  <td>{c.category}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="ph27-grid-2">
+        {CLIENT_PROFILES.map((c) => (
+          <article class="ph27-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="ph27-badge ph27-badge--emerald">{c.category}</span>
+              <span class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{c.platforms.join(' / ')}</span>
+            </div>
+            <h2 style="font-size:1.2rem;font-weight:800;margin-top:8px;">{c.name}</h2>
+            <p class="ph27-card-copy">{c.overview}</p>
+            <div class="ph27-prose" style="font-size:0.875rem;">
+              <p><strong>内核与协议：</strong>{c.coreKernel}（{c.supportedProtocols.join(' / ')}）</p>
+              <p style="margin-top:6px;"><strong>订阅导入：</strong>{c.importMethod}</p>
+              <p style="margin-top:6px;"><strong>适用人群：</strong>{c.recommendedUseCase}</p>
+              <p style="margin-top:8px;"><strong>常见排错要点：</strong></p>
+              <ul class="ph27-bullet-list">
+                {c.troubleshootingFocus.map((tf) => <li>{tf}</li>)}
+              </ul>
+              <p style="margin-top:8px;font-size:0.8125rem;color:var(--ph27-ink-3);">{c.officialRepoNote}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Ph27Layout>

@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-19T13:45:00+08:00",
+  "siteDomain": "https://tizipaihang2027.click/",
+  "siteName": "机场排行2027",
+  "policy": "第1-3名（环球梯、大佬云、云界线）与第7-9名（闪跃、极连云、光速云）执行永久固定排位；第4-6名在神行加速、榴莲云、闪电鼠三家间完成初次持久化排序；第10-20名在其余11家现役品牌间完成初次持久化排序，全站页面统一读取本锁定文件。",
+  "rankings": [
+    { "rank": 1, "slug": "huanqiuti", "name": "环球梯", "lockRule": "fixed_rank_1" },
+    { "rank": 2, "slug": "dalaoyun", "name": "大佬云", "lockRule": "fixed_rank_2" },
+    { "rank": 3, "slug": "yunjixiexian", "name": "云界线", "lockRule": "fixed_rank_3" },
+    { "rank": 4, "slug": "shenxingjiasu", "name": "神行加速", "lockRule": "persisted_random_4_to_6" },
+    { "rank": 5, "slug": "liulianyun", "name": "榴莲云", "lockRule": "persisted_random_4_to_6" },
+    { "rank": 6, "slug": "shandianshu", "name": "闪电鼠", "lockRule": "persisted_random_4_to_6" },
+    { "rank": 7, "slug": "shanyue", "name": "闪跃", "lockRule": "fixed_rank_7" },
+    { "rank": 8, "slug": "jilianyun", "name": "极连云", "lockRule": "fixed_rank_8" },
+    { "rank": 9, "slug": "guangsuyun", "name": "光速云", "lockRule": "fixed_rank_9" },
+    { "rank": 10, "slug": "sujie", "name": "速界", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 11, "slug": "guangnianti", "name": "光年梯", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 12, "slug": "kexinyun", "name": "可信云", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 13, "slug": "tiziyun", "name": "梯子云", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 14, "slug": "feiv", "name": "飞V", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 15, "slug": "muguangjiasu", "name": "暮光加速", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 16, "slug": "langwang", "name": "浪网", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 17, "slug": "kuaili", "name": "快狸", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 18, "slug": "bianyuanjiedian", "name": "边缘节点", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 19, "slug": "yinxingren", "name": "隐形人", "lockRule": "persisted_random_10_to_20" },
+    { "rank": 20, "slug": "lingdongyun", "name": "灵动云", "lockRule": "persisted_random_10_to_20" }
+  ]
+}

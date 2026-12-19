@@ -1,0 +1,194 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import articlesPlanRaw from '@/data/articles-plan.json';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+interface PlannedArticle {
+  id: string;
+  batch: string;
+  shard: number;
+  title: string;
+  slug: string;
+  primaryKeyword: string;
+  pillar: string;
+  searchIntent: string;
+  relatedBrands: string[];
+  targetFaqCount: number;
+  status: string;
+}
+
+const plan = articlesPlanRaw as {
+  totalPlanned: number;
+  totalPublished: number;
+  faqPerArticleTarget: number;
+  batches: Array<{ batch: string; name: string; count: number; shards: number; idRange: string; status: string }>;
+  articles: PlannedArticle[];
+};
+
+const pillarLabels: Record<string, string> = {
+  rankings: '榜单总览',
+  huanqiuti: '环球梯专题',
+  'brand-review': '单品评测',
+  compare: '横向对比',
+  plans: '资费精算',
+  clients: '客户端实操',
+  network: '线路协议',
+  risk: '风控排错',
+};
+const getPillarLabel = (p: string) => pillarLabels[p] || '专题集群';
+const batchShortLabels: Record<string, string> = {
+  'TASK 02-01': '第一期',
+  'TASK 02-02': '第二期',
+  'TASK 02-03': '第三期',
+  'TASK 02-04': '第四期',
+};
+
+const pageTitle = '200 篇深度评测规划台账（20+20+100+60 四批次蓝图） — 机场排行2027';
+const pageDesc =
+  '公开机场排行2027 全部 200 篇内容蓝图与 TASK 02-01 至 02-04 正式批次排期：每篇唯一主关键词、10 条独立问答标准与当前规划状态透明展示。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/articles/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '200 篇评测规划库', href: '/articles/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/articles/" activePath="/articles/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>200 篇评测规划库</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 200 篇内容蓝图与四批次排期</span>
+        <h1 class="ph27-page-title">机场排行2027 全站 200 篇文章规划台账</h1>
+        <p class="ph27-page-subtitle">
+          当前处于建站基础设施与品牌数据底座阶段：已严格完成 {plan.totalPlanned} 篇独立选题去重规划，已正式发布正文文章数为 {plan.totalPublished} 篇；后续正式文章将按 20+20+100+60 节奏分批生产，每篇配套 {plan.faqPerArticleTarget} 条独立问答。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <article class="ph27-card ph27-prose" style="margin-bottom:16px;">
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">为什么采用“20 + 20 + 100 + 60”四批次排期与全库去重规划？</h2>
+        <p>
+          为了防止批量产出过程中出现标题撞车、主关键词互抢流量或跨站重复表达，机场排行2027 在网站初始化阶段便先行敲定全站 200 篇选题清单：前两批各 20 篇集中打牢总榜方法论、六大核心专题与 20 家现役品牌单品档案评测；第三批 100 篇采用十篇一组的技术分片方式，聚焦不同月付预算、两两横向对照、场景化分流与客户端实操；收官第四批 60 篇则补齐季度调价追踪、续费迁移及排错长尾问答。每篇正文均会在产出时附带十条紧扣主题的专属问答且答案不少于五十个汉字，确保全站内容结构完整、互不内耗。
+        </p>
+      </article>
+      <div class="ph27-grid-4">
+        {plan.batches.map((b) => (
+          <article class="ph27-card">
+            <span class="ph27-badge ph27-badge--cobalt">{b.batch}</span>
+            <h2 style="font-size:1.05rem;font-weight:800;margin-top:8px;">{b.name}</h2>
+            <div class="ph27-mono" style="font-size:1.15rem;font-weight:700;margin-top:8px;">
+              {b.count} 篇 · {b.shards} 分片
+            </div>
+            <p style="font-size:0.8125rem;color:var(--ph27-ink-3);margin-top:4px;">
+              编号范围：{b.idRange} · 状态：{b.status}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="ph27-grid-2" style="margin-top:16px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">八大主题集群与唯一主词防碰撞设计</h2>
+          <p>
+            每一条规划条目在入库前都必须通过主关键词唯一性、长尾检索意图隔离与品牌关联校验：其中榜单总览与环球梯专题承接全局选购与十档详析；二十家单品拆解与两两对照文章集中回应精准品牌检索；资费精算、客户端实操、线路协议以及风控排错四大辅助支柱则专门负责解决配置门槛、套餐陷阱与常见连通报错，并将访客顺畅导流至核心品牌档案及成本精算工具台，杜绝相同主题重复建页。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">十分片并行写入与整批合并验收双闸门</h2>
+          <p>
+            在后续进入正式文章编写阶段时，每一批内部都会以每十篇划定为一个互不干扰的技术写作分片：分片写作单元仅输出对应独立文稿及配套十条不少于五十个汉字的原创问答，经过分片级字数、事实溯源、禁止词与跨站原创度局部校验后，方能交由唯一合并流程统一更新全站索引入口、结构化标记、搜索分片与规范索引清单，合并后再复跑全量质量回归与浏览器检查，保障数量扩展期间质量门槛毫不松动。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-toolbar">
+        <label class="ph27-field-inline">
+          <span>按正式批次筛选：</span>
+          <select id="ph27-art-batch" class="ph27-select">
+            <option value="all">全部 200 篇规划</option>
+            <option value="TASK 02-01">TASK 02-01（第 1 批 · 20 篇）</option>
+            <option value="TASK 02-02">TASK 02-02（第 2 批 · 20 篇）</option>
+            <option value="TASK 02-03">TASK 02-03（第 3 批 · 100 篇）</option>
+            <option value="TASK 02-04">TASK 02-04（第 4 批 · 60 篇）</option>
+          </select>
+        </label>
+        <span id="ph27-art-count" class="ph27-mono" style="font-size:0.875rem;color:var(--ph27-ink-2);">
+          共显示 {plan.articles.length} 条规划记录
+        </span>
+      </div>
+
+      <div class="ph27-table-wrap">
+        <table class="ph27-table" id="ph27-articles-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>批次 / 分片</th>
+              <th>规划标题</th>
+              <th>唯一主关键词</th>
+              <th>专题归属</th>
+              <th>规划问答</th>
+            </tr>
+          </thead>
+          <tbody>
+            {plan.articles.map((art) => (
+              <tr data-batch={art.batch}>
+                <td class="ph27-mono">{art.id}</td>
+                <td class="ph27-mono">{batchShortLabels[art.batch] || art.batch} · 片{art.shard}</td>
+                <td>{art.title}</td>
+                <td><code class="ph27-code-pill">{art.primaryKeyword}</code></td>
+                <td class="ph27-mono">{getPillarLabel(art.pillar)}</td>
+                <td class="ph27-mono">{art.targetFaqCount} 条</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Ph27Layout>
+
+<script>
+  const bindArticleFilter = () => {
+    const sel = document.getElementById('ph27-art-batch') as HTMLSelectElement | null;
+    const countEl = document.getElementById('ph27-art-count');
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#ph27-articles-table tbody tr');
+    if (!sel || !rows.length || sel.dataset.bound === '1') return;
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', () => {
+      const val = sel.value;
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = val === 'all' || r.dataset.batch === val;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (countEl) countEl.textContent = `共显示 ${shown} 条规划记录`;
+    });
+  };
+  bindArticleFilter();
+  document.addEventListener('astro:page-load', bindArticleFilter);
+</script>

@@ -1,0 +1,83 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import { getSsotSummary } from '@/data/ssot';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const summary = getSsotSummary();
+const pageTitle = '关于机场排行2027、隐私边界与免责声明 — 机场排行2027';
+const pageDesc =
+  '介绍机场排行2027（tizipaihang2027.click）的站点定位、单点真实数据源机制、第三方推广外链披露及访客隐私保护准则。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/about/',
+    type: 'AboutPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '关于本站与声明', href: '/about/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/about/" activePath="/about/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>关于本站与免责声明</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">ABOUT · PRIVACY & ATTRIBUTION</span>
+        <h1 class="ph27-page-title">关于机场排行2027 与合规运营声明</h1>
+        <p class="ph27-page-subtitle">
+          机场排行2027（{SITE_CONFIG.siteUrl}/）是一座专注于中文机场排行榜、20家品牌档案、78档资费单GB精算与主流客户端指南的纯静态索引平台。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-grid-2">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">平台核心定位与数据治理</h2>
+          <p>
+            全站核心品牌档案、排位锁定、78 档参考套餐及环球梯 10 档在售明细全部由单一权威数据源驱动（核验基准 {summary.verifiedDate}），避免在不同栏目中出现自相矛盾的旧价格或失效优惠口令。
+          </p>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">联盟推广关系与出站属性</h2>
+          <p>
+            {SITE_CONFIG.disclosureDetail} 站点内全部外部服务商跳转链接均严格执行赞助标记与独立新窗隔离，并且与已核实的品牌无参主域分字段独立维护，保障商业通道与信息归档互不混同。
+          </p>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">零账号收集与本地计算隐私</h2>
+          <p>
+            机场排行2027 不设用户注册体系，不采集访客真实身份或支付凭据；单 GB 计算器、预算匹配器及 Pagefind 全文搜索均在本地浏览器端离线运算，不向第三方上传个人参数。
+          </p>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">时效免责与联络勘误渠道</h2>
+          <p>
+            各第三方服务商的结账价格、流量倍率或节点列表可能随运营策略动态调整，请以下单时官方结账页实显为准。若发现条目变更，请通过唯一官方 Telegram <a href={SITE_CONFIG.telegram.url} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegram.handle}</a> 留言勘误。
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</Ph27Layout>

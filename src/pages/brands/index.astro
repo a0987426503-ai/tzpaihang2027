@@ -1,0 +1,158 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getOrderedBrands, HISTORICAL_23_ARCHIVE } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+  buildRankingItemListJsonLd,
+} from '@/lib/seo';
+
+const brands = getOrderedBrands().map((b) => ({
+  ...b,
+  hasOnetime: b.plans.some((p) => p.cycle === 'onetime'),
+  under20: b.minMonthlyPrice !== null && b.minMonthlyPrice <= 20,
+  priceTxt:
+    b.minMonthlyPrice !== null
+      ? `月付 ¥${b.minMonthlyPrice} 起`
+      : b.minAnnualPrice !== null
+        ? `年付 ¥${b.minAnnualPrice} 起`
+        : '弹性方案',
+}));
+const pageTitle = '20 强核心机场品牌档案大全 — 机场排行2027';
+const pageDesc =
+  '汇集机场排行2027 收录的 20 家核心机场品牌完整档案：专线属性、支持协议、参考资费门槛、专属优惠码与独立 10 问精解入口。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/brands/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '品牌档案大全', href: '/brands/' },
+  ]),
+  buildRankingItemListJsonLd(brands, '20 强核心机场品牌档案目录', '/brands/'),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/brands/" activePath="/brands/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>20 强品牌档案</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">20 CORE BRAND PROFILES</span>
+        <h1 class="ph27-page-title">20 家核心机场品牌档案与资费总览</h1>
+        <p class="ph27-page-subtitle">
+          每家现役品牌均设有独立档案页面，统一呈现专线制式、协议栈、全档位参考资费与 10 条独立问答。早期 {HISTORICAL_23_ARCHIVE.totalArchivedCount} 家历史归档目录中的停运或旧款记录与本表严格隔离。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner compact={true} />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-filter-bar" role="group" aria-label="品牌特性过滤">
+        <button type="button" class="ph27-filter-chip is-active" data-brand-filter="all">全部 20 家</button>
+        <button type="button" class="ph27-filter-chip" data-brand-filter="promo">含专属优惠码</button>
+        <button type="button" class="ph27-filter-chip" data-brand-filter="onetime">含不限时流量包</button>
+        <button type="button" class="ph27-filter-chip" data-brand-filter="under20">月付 ≤ ¥20 起</button>
+      </div>
+
+      <div class="ph27-grid-2" id="ph27-brands-grid">
+        {brands.map((b) => (
+            <article
+              class:list={['ph27-card', b.rank === 1 && 'ph27-card--accent-vermilion']}
+              data-promo={b.promoCode ? '1' : '0'}
+              data-onetime={b.hasOnetime ? '1' : '0'}
+              data-under20={b.under20 ? '1' : '0'}
+            >
+              <div class="ph27-card-head">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span
+                    class:list={[
+                      'ph27-rank-num',
+                      b.rank === 1 && 'ph27-rank-num--first',
+                      b.rank > 1 && b.rank <= 3 && 'ph27-rank-num--top3',
+                    ]}
+                  >
+                    #{String(b.rank).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h2 style="font-size:1.15rem;font-weight:800;">
+                      <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
+                    </h2>
+                    <div style="font-size:0.75rem;color:var(--ph27-ink-3);">
+                      {b.lineType} · {b.protocols.join(' / ')}
+                    </div>
+                  </div>
+                </div>
+                <span class="ph27-mono ph27-price-tag">{b.priceTxt}</span>
+              </div>
+
+              <p class="ph27-card-copy">{b.tagline}</p>
+
+              <div class="ph27-card-meta-row">
+                <span>套餐：{b.planCount} 档</span>
+                <span>最低单价：¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
+                <span>优惠码：{b.promoCode || '直购免码'}</span>
+              </div>
+
+              <div class="ph27-card-actions">
+                <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">档案与 10 问</a>
+                <a
+                  href={b.affiliateUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class:list={['ph27-btn', b.rank === 1 ? 'ph27-btn-vermilion' : 'ph27-btn-primary']}
+                >
+                  访问 {b.name} ↗
+                </a>
+              </div>
+              <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
+            </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Ph27Layout>
+
+<script>
+  const bindBrandsFilter = () => {
+    const chips = document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#ph27-brands-grid article');
+    if (!chips.length || !cards.length) return;
+    chips.forEach((chip) => {
+      if (chip.dataset.bound === '1') return;
+      chip.dataset.bound = '1';
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        const mode = chip.dataset.brandFilter || 'all';
+        cards.forEach((card) => {
+          let show = true;
+          if (mode === 'promo') show = card.dataset.promo === '1';
+          else if (mode === 'onetime') show = card.dataset.onetime === '1';
+          else if (mode === 'under20') show = card.dataset.under20 === '1';
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  };
+  bindBrandsFilter();
+  document.addEventListener('astro:page-load', bindBrandsFilter);
+</script>

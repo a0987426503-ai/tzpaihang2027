@@ -1,0 +1,68 @@
+{
+  "task": "TASK 01",
+  "site": "https://tizipaihang2027.click/",
+  "workflows": {
+    "A": {
+      "name": "Site DNA & 视觉系统",
+      "ownedFiles": [
+        "src/styles/ph27-tokens.css",
+        "src/styles/ph27-layout.css",
+        "src/styles/ph27-components.css",
+        "src/components/BrandMark.astro",
+        "public/favicon.svg",
+        "public/og-default.svg",
+        "src/components/DisclosureBanner.astro",
+        "src/components/PromoActionCard.astro",
+        "src/components/FaqPanel.astro"
+      ]
+    },
+    "B": {
+      "name": "SSOT 与数据模型",
+      "ownedFiles": [
+        "src/data/rankings.lock.json",
+        "src/data/huanqiuti-ssot.json",
+        "src/data/brands-1-10.json",
+        "src/data/brands-11-20.json",
+        "src/data/historical-23-archive.json",
+        "src/data/ssot.ts",
+        "src/data/site-faqs.ts"
+      ]
+    },
+    "C": {
+      "name": "信息架构、200篇规划与品牌/专题数据",
+      "ownedFiles": [
+        "src/data/site-config.ts",
+        "src/data/navigation.ts",
+        "src/data/topics-clients.ts",
+        "src/data/articles-plan.json",
+        "src/data/brand-faqs-1-10.json",
+        "src/data/brand-faqs-11-20.json"
+      ]
+    },
+    "D": {
+      "name": "SEO/GEO/AEO、机器端点、Cloudflare配置与QA脚本",
+      "ownedFiles": [
+        "public/_headers",
+        "public/_redirects",
+        "public/robots.txt",
+        "src/pages/rss.xml.ts",
+        "src/pages/llms.txt.ts",
+        "src/pages/llms-full.txt.ts",
+        "src/lib/seo.ts",
+        "qa/scripts/run-all-qa.mjs",
+        "qa/scripts/check-originality-baseline.mjs",
+        "qa/scripts/check-template-diff.mjs",
+        "qa/scripts/run-browser-qa.mjs"
+      ]
+    },
+    "Integrator": {
+      "name": "单一集成合流（共享布局、头部、页脚与全部页面路由）",
+      "ownedFiles": [
+        "src/layouts/Ph27Layout.astro",
+        "src/components/SiteHeader.astro",
+        "src/components/SiteFooter.astro",
+        "src/pages/**/*.astro"
+      ]
+    }
+  }
+}

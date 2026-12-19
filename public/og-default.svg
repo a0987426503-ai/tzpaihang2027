@@ -1,0 +1,74 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F4F6F8"/>
+  <!-- Top Precision Bar -->
+  <rect width="1200" height="12" fill="#E04F16"/>
+  <!-- Subtle Index Grid Lines -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="80" y1="120" x2="1120" y2="120"/>
+    <line x1="80" y1="240" x2="1120" y2="240"/>
+    <line x1="80" y1="360" x2="1120" y2="360"/>
+    <line x1="80" y1="480" x2="1120" y2="480"/>
+  </g>
+  <!-- Left Content Panel -->
+  <rect x="64" y="64" width="676" height="502" rx="16" fill="#FFFFFF" stroke="#D6DCE5" stroke-width="2"/>
+  <!-- Brand Mark -->
+  <rect x="104" y="106" width="56" height="56" rx="11" fill="#0F172A"/>
+  <rect x="115" y="131" width="9" height="16" rx="2" fill="#3B82F6"/>
+  <rect x="127.5" y="118" width="9" height="29" rx="2" fill="#E04F16"/>
+  <rect x="140" y="136" width="9" height="11" rx="2" fill="#CBD5E1"/>
+  <circle cx="132" cy="113" r="2.2" fill="#FFFFFF"/>
+
+  <text x="178" y="131" fill="#1D4ED8" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="1">TIZIPAIHANG2027.CLICK</text>
+  <text x="178" y="158" fill="#64748B" font-family="monospace" font-size="15" font-weight="600">NORDIC GRAPHITE &amp; SIGNAL VERMILION INDEX</text>
+
+  <text x="104" y="248" fill="#111827" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="56" font-weight="800">机场排行2027</text>
+  <text x="104" y="302" fill="#4B5565" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="24" font-weight="500">20强核心梯队榜单 · 78档套餐单GB成本标尺 · 选型参考</text>
+
+  <!-- 3 Metric Chips -->
+  <rect x="104" y="352" width="182" height="86" rx="10" fill="#F4F6F8" stroke="#D6DCE5"/>
+  <text x="122" y="390" fill="#E04F16" font-family="monospace" font-size="28" font-weight="800">#01–#20</text>
+  <text x="122" y="418" fill="#4B5565" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600">核心梯队档案</text>
+
+  <rect x="304" y="352" width="182" height="86" rx="10" fill="#F4F6F8" stroke="#D6DCE5"/>
+  <text x="322" y="390" fill="#1D4ED8" font-family="monospace" font-size="28" font-weight="800">78 Plans</text>
+  <text x="322" y="418" fill="#4B5565" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600">全量单GB对比</text>
+
+  <rect x="504" y="352" width="196" height="86" rx="10" fill="#F4F6F8" stroke="#D6DCE5"/>
+  <text x="522" y="390" fill="#047857" font-family="monospace" font-size="28" font-weight="800">2027</text>
+  <text x="522" y="418" fill="#4B5565" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600">多端实测与工具台</text>
+
+  <text x="104" y="514" fill="#64748B" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="16">含推广合作披露与客观资费精算 · https://tizipaihang2027.click/</text>
+
+  <!-- Right Obsidian Podium Panel -->
+  <rect x="764" y="64" width="372" height="502" rx="16" fill="#0F172A"/>
+  <rect x="764" y="64" width="372" height="6" rx="3" fill="#E04F16"/>
+  <text x="798" y="118" fill="#94A3B8" font-family="monospace" font-size="14" font-weight="700">INDEX PODIUM · 2027</text>
+
+  <!-- Rank 1 Row -->
+  <rect x="798" y="144" width="304" height="88" rx="10" fill="#162033" stroke="#E04F16" stroke-width="2"/>
+  <rect x="816" y="166" width="44" height="28" rx="5" fill="#E04F16"/>
+  <text x="826" y="186" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="800">#01</text>
+  <text x="874" y="186" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800">环球梯</text>
+  <text x="816" y="214" fill="#FDBA74" font-family="monospace" font-size="14">10 Active Plans · 榜首直达</text>
+
+  <!-- Rank 2 Row -->
+  <rect x="798" y="250" width="304" height="76" rx="10" fill="#162033" stroke="#1E293B"/>
+  <rect x="816" y="270" width="44" height="26" rx="5" fill="#1D4ED8"/>
+  <text x="826" y="289" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">#02</text>
+  <text x="874" y="289" fill="#E2E8F0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">大佬云</text>
+  <text x="816" y="313" fill="#94A3B8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">第二梯队标杆方案</text>
+
+  <!-- Rank 3 Row -->
+  <rect x="798" y="342" width="304" height="76" rx="10" fill="#162033" stroke="#1E293B"/>
+  <rect x="816" y="362" width="44" height="26" rx="5" fill="#1D4ED8"/>
+  <text x="826" y="381" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">#03</text>
+  <text x="874" y="381" fill="#E2E8F0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">云界线</text>
+  <text x="816" y="405" fill="#94A3B8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">高稳专线梯队方案</text>
+
+  <!-- Calibrated Signal Scale -->
+  <text x="798" y="464" fill="#94A3B8" font-family="monospace" font-size="13">UNIT PRICE RULER (CNY / GB)</text>
+  <rect x="798" y="482" width="304" height="10" rx="5" fill="#1E293B"/>
+  <rect x="798" y="482" width="212" height="10" rx="5" fill="#1D4ED8"/>
+  <rect x="798" y="482" width="94" height="10" rx="5" fill="#E04F16"/>
+  <text x="798" y="526" fill="#CBD5E1" font-family="monospace" font-size="14">TG: @swbl1100</text>
+</svg>

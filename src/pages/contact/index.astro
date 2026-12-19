@@ -1,0 +1,142 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const pageTitle = '联系我们与套餐勘误反馈（Telegram @swbl1100） — 机场排行2027';
+const pageDesc =
+  '机场排行2027 唯一对外联络入口为 Telegram @swbl1100（https://t.me/swbl1100），受理品牌资费变更勘误、优惠码更新提示与站点合作咨询。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/contact/',
+    type: 'ContactPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '联系与勘误', href: '/contact/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/contact/" activePath="/contact/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>联系我们</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 唯一指定联系通道</span>
+        <h1 class="ph27-page-title">联系机场排行2027 与信息勘误通道</h1>
+        <p class="ph27-page-subtitle">
+          {SITE_CONFIG.telegram.responseNote} 本站未开设任何其他外部联系邮箱或客服代理账号，请注意核对完整账号拼写。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-grid-2">
+        <article class="ph27-card ph27-card--accent-cobalt">
+          <span class="ph27-badge ph27-badge--cobalt">唯一指定联络账号</span>
+          <h2 style="font-size:1.35rem;font-weight:800;margin-top:10px;">
+            Telegram：{SITE_CONFIG.telegram.handle}
+          </h2>
+          <p class="ph27-card-copy">
+            点击下方链接跳转至 Telegram 官方会话界面，或点击复制账号句柄后在客户端内检索联络。该通道用于受理数据勘误与商务对接，不代表任何第三方机场官方客服或售后承诺。
+          </p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a
+              href={SITE_CONFIG.telegram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ph27-btn ph27-btn-primary"
+            >
+              打开 Telegram {SITE_CONFIG.telegram.handle} ↗
+            </a>
+            <button
+              type="button"
+              class="ph27-btn ph27-btn-outline"
+              id="ph27-copy-tg-btn"
+              data-copy={SITE_CONFIG.telegram.handle}
+            >
+              复制账号 {SITE_CONFIG.telegram.handle}
+            </button>
+          </div>
+          <div id="ph27-copy-tg-feedback" class="ph27-copy-feedback" aria-live="polite" style="margin-top:8px;"></div>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">推荐留言附带信息格式</h2>
+          <ul class="ph27-bullet-list">
+            <li>品牌套餐纠错：请注明机场名称、对应套餐档位、新价格/新配额及来源截图说明。</li>
+            <li>优惠码或链接失效：请提供受影响的具体页面网址或品牌名称，以及异常现象描述。</li>
+            <li>商务合作咨询：请简述品牌资料、套餐公开透明度及可提供核验的测试环境说明。</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="ph27-card ph27-prose" style="margin-top:18px;">
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">勘误受理范围与外部边界说明</h2>
+        <p>
+          机场排行2027 仅负责维护站内 20 家核心品牌档案、78 档参考资费标尺及客户端配置教程的准确性。若您发现某家机场调整了月付门坎、替换了优惠口令或更新了专属注册域，欢迎通过上方唯一指定账号留言告知，我们会在复核官网最新结账界面后统一修订全站底层数据。需要特别说明的是，本联络入口不承担任何第三方服务商的订单退款、账号找回或故障工单代办职责，涉及具体订阅账号权益的问题仍请直接前往对应品牌后台提交工单。
+        </p>
+      </article>
+    </section>
+  </div>
+</Ph27Layout>
+
+<script>
+  const bindTgCopy = () => {
+    const btn = document.getElementById('ph27-copy-tg-btn') as HTMLButtonElement | null;
+    const fb = document.getElementById('ph27-copy-tg-feedback');
+    if (!btn || btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy || '@swbl1100';
+      let ok = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(val);
+          ok = true;
+        } catch {
+          ok = false;
+        }
+      }
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {
+          ok = false;
+        }
+      }
+      if (fb) {
+        fb.textContent = ok
+          ? `已复制 Telegram 账号 ${val}，可在客户端直接搜索联系。`
+          : `剪贴板权限受限，请手动复制账号：${val}`;
+      }
+    });
+  };
+  bindTgCopy();
+  document.addEventListener('astro:page-load', bindTgCopy);
+</script>

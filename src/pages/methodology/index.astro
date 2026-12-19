@@ -1,0 +1,93 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import { getSsotSummary, HISTORICAL_23_ARCHIVE } from '@/data/ssot';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const summary = getSsotSummary();
+const pageTitle = '榜单编制方法论、单 GB 精算口径与商业披露 — 机场排行2027';
+const pageDesc =
+  '公开机场排行2027 的 20 强席位锁定逻辑、78 档套餐单 GB 成本计算公式、历史 23 家归档隔离规则及商业推广披露标准。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/methodology/',
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '榜单方法论与披露', href: '/methodology/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/methodology/" activePath="/methodology/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>方法论与披露</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 编制规范与披露</span>
+        <h1 class="ph27-page-title">榜单编排规则、资费精算口径与推广披露</h1>
+        <p class="ph27-page-subtitle">
+          机场排行2027坚持商业合作席位与实证数据口径分离公开。下述三条核心准则贯穿全站 {summary.brandCount} 家品牌档案、{summary.planCount} 档套餐表格与计算工具。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-grid-2">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">
+            {SITE_CONFIG.editorialScope.rankingPolicyTitle}
+          </h2>
+          <p>{SITE_CONFIG.editorialScope.rankingPolicySummary}</p>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">
+            {SITE_CONFIG.editorialScope.evidenceBoundaryTitle}
+          </h2>
+          <p>{SITE_CONFIG.editorialScope.evidenceBoundarySummary}</p>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">单 GB 资费折算统一公式</h2>
+          <p>{SITE_CONFIG.editorialScope.pricingCalibrationNote}</p>
+          <ul class="ph27-bullet-list" style="margin-top:8px;">
+            <li>月付套餐：标称月费 ÷ 当月可用配额（GB）</li>
+            <li>月重置年付套餐：年费总额 ÷（单月配额 × 12 个月）</li>
+            <li>一次性不限时流量包 / 全年共享总量包：包价 ÷ 有效总流量（GB）</li>
+          </ul>
+        </article>
+
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">历史 23 家名单隔离原则</h2>
+          <p>
+            早期收集的 {HISTORICAL_23_ARCHIVE.totalArchivedCount} 家历史归档目录（含二猫云、瞬云、云图、鲲鹏加速、星岛梦 5 家历史独占名称及已下线旧套餐）仅留存于独立归档文件，不参与当前 20 强榜单排位、首页推荐或现售单价计算；环球梯已下线历史入门档位同样已全站清理。
+          </p>
+        </article>
+      </div>
+
+      <article class="ph27-card ph27-prose" style="margin-top:18px;">
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">机场排行2027 指数化建档与数据复核四项守则</h2>
+        <p>
+          为了保证榜单索引在不同阅读设备与周期检索下保持高度一致，机场排行2027 在内部采用四项工程约束对所有数据进行交叉核验：第一，所有品牌名称、优惠口令、专属邀请码及带参注册链接全部收口至统一数据源文件，禁止任何页面手写局部快照；第二，任何未提供独立无参官网域名的品牌均如实留空对应字段，绝不自行截取推广域名拼装主站地址；第三，商业推广关系与实测节点性能数据在视觉徽章及正文结构中保持物理区隔，未完成实地宽带采样的条目不套用“实测高速”字样；第四，当品牌推出新档位或下线旧方案时，必须同步更新全站精算表、单品档案、横向比较工具与常见问题问答，确保访客在全站任意入口看到同一组客观参数。
+        </p>
+      </article>
+    </section>
+  </div>
+</Ph27Layout>

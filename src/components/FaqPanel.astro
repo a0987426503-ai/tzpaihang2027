@@ -1,0 +1,45 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: ReadonlyArray<FaqItem>;
+  title?: string;
+  subtitle?: string;
+  openFirst?: boolean;
+  id?: string;
+  className?: string;
+}
+
+const {
+  items,
+  title = '常见问题解答',
+  subtitle,
+  openFirst = true,
+  id = 'faq',
+  className = '',
+} = Astro.props;
+---
+
+<section id={id} class:list={['ph27-faq-panel', className]} aria-labelledby={`${id}-heading`}>
+  <div class="ph27-faq-head">
+    <h2 id={`${id}-heading`} class="ph27-section-title">{title}</h2>
+    {subtitle && <p class="ph27-section-desc">{subtitle}</p>}
+  </div>
+
+  <div class="ph27-faq-list">
+    {items.map((item, idx) => (
+      <details class="ph27-faq-item" open={openFirst && idx === 0}>
+        <summary class="ph27-faq-q">
+          <span>{item.question}</span>
+          <span class="ph27-faq-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="ph27-faq-ans ph27-prose">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

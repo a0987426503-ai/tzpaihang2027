@@ -1,0 +1,67 @@
+---
+import '@/styles/ph27-tokens.css';
+import '@/styles/ph27-layout.css';
+import '@/styles/ph27-components.css';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import { canonicalUrl, serializeJsonLd } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  schemas?: ReadonlyArray<Record<string, unknown> | null | undefined>;
+  activePath?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogType = 'website',
+  schemas = [],
+  activePath = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalHref = canonicalUrl(canonicalPath);
+const ogImageUrl = canonicalUrl('/og-default.svg');
+const jsonLdText = schemas.length > 0 ? serializeJsonLd(schemas) : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonicalHref} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.siteName} />
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="ph27-skip-link" href="#main-content">跳至主要内容</a>
+    <SiteHeader activePath={activePath} />
+    <main id="main-content" class="ph27-main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

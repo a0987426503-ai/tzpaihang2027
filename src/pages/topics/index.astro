@@ -1,0 +1,71 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { TOPIC_PILLARS } from '@/data/topics-clients';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const pageTitle = '六大核心机场选型专题集群 — 机场排行2027';
+const pageDesc =
+  '覆盖月付 vs 年付精算、不限时备用包、IEPL/IPLC 专线解析、流媒体与 AI 工具使用指南、优惠码核验台账及避坑清单六大专题。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/topics/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '核心选型专题', href: '/topics/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/topics/" activePath="/topics/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>六大选型专题</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">TOPIC PILLARS · 6 GUIDES</span>
+        <h1 class="ph27-page-title">机场排行2027 六大核心选型专题</h1>
+        <p class="ph27-page-subtitle">
+          每个专题聚焦一个明确购买决策任务，提供比较矩阵、实操标准与品牌入口联动，辅助访客快速对应到合适梯队。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-grid-2">
+        {TOPIC_PILLARS.map((t) => (
+          <article class="ph27-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="ph27-badge ph27-badge--cobalt">{t.badge}</span>
+              <span class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">
+                约 {t.readingMinutes} 分钟阅读 · {t.faqs.length} 条问答
+              </span>
+            </div>
+            <h2 style="font-size:1.2rem;font-weight:800;margin-top:10px;">
+              <a href={`/topics/${t.slug}/`} class="ph27-card-title-link">{t.title}</a>
+            </h2>
+            <p class="ph27-card-copy">{t.summary}</p>
+            <div class="ph27-card-actions">
+              <a href={`/topics/${t.slug}/`} class="ph27-btn ph27-btn-primary">进入专题正文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Ph27Layout>

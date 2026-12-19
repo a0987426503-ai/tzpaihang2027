@@ -1,0 +1,166 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import FaqPanel from '@/components/FaqPanel.astro';
+import { TOPIC_PILLARS, type TopicPillar } from '@/data/topics-clients';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+} from '@/lib/seo';
+
+export function getStaticPaths() {
+  return TOPIC_PILLARS.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+interface Props {
+  topic: TopicPillar;
+}
+
+const { topic } = Astro.props;
+const faqs = topic.faqs.map((f) => ({ question: f.q, answer: f.a }));
+
+const pageTitle = `${topic.title} — 机场排行2027`;
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: topic.summary,
+    url: `/topics/${topic.slug}/`,
+    dateModified: topic.updatedAt,
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '选型专题', href: '/topics/' },
+    { name: topic.shortTitle, href: `/topics/${topic.slug}/` },
+  ]),
+  buildFaqPageJsonLd(faqs),
+];
+---
+
+<Ph27Layout
+  title={pageTitle}
+  description={topic.summary}
+  canonicalPath={`/topics/${topic.slug}/`}
+  activePath="/topics/"
+  schemas={schemas}
+>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/topics/">六大选型专题</a>
+      <span aria-hidden="true">/</span>
+      <span>{topic.shortTitle}</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-split-layout">
+        <div>
+          <div class="ph27-page-hero">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="ph27-badge ph27-badge--cobalt">{topic.badge}</span>
+              <span class="ph27-badge ph27-badge--mono">基准日期 {topic.updatedAt}</span>
+              <span class="ph27-badge ph27-badge--mono">{topic.readingMinutes} 分钟精读</span>
+            </div>
+            <h1 class="ph27-page-title">{topic.title}</h1>
+            <p class="ph27-page-subtitle">{topic.subtitle}</p>
+          </div>
+
+          <div class="ph27-answer-box" style="margin-top:16px;">
+            <strong style="display:block;margin-bottom:6px;">要点先看：本专题核心判断</strong>
+            <ul class="ph27-bullet-list">
+              {topic.keyTakeaways.map((kt) => <li>{kt}</li>)}
+            </ul>
+          </div>
+
+          <div style="margin-top:16px;">
+            <DisclosureBanner compact={true} />
+          </div>
+
+          <h2 class="ph27-section-title" style="margin-top:24px;margin-bottom:10px;">
+            {topic.comparisonMatrix.caption}
+          </h2>
+          <div class="ph27-table-wrap">
+            <table class="ph27-table">
+              <thead>
+                <tr>
+                  {topic.comparisonMatrix.columns.map((col) => <th>{col}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {topic.comparisonMatrix.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td class={idx === 0 ? '' : 'ph27-mono'}>
+                        {idx === 0 ? <strong>{cell}</strong> : cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:22px;">
+            {topic.sections.map((sec) => (
+              <article class="ph27-card ph27-prose">
+                <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">{sec.heading}</h2>
+                {sec.paragraphs.map((p) => <p style="margin-bottom:8px;">{p}</p>)}
+                {sec.bullets && (
+                  <ul class="ph27-bullet-list">
+                    {sec.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <aside class="ph27-sidebar-sticky">
+          <div class="ph27-card">
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">关联核心品牌入口</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              {topic.relatedBrands.map((rb) => (
+                <div style="padding-bottom:10px;border-bottom:1px solid var(--ph27-line);">
+                  <a href={`/brands/${rb.slug}/`} style="font-weight:700;color:var(--ph27-cobalt-dark);text-decoration:none;">
+                    {rb.name} 品牌档案 →
+                  </a>
+                  <p style="font-size:0.8125rem;color:var(--ph27-ink-2);margin-top:4px;">{rb.reason}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="ph27-card">
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">配套精算工具</h2>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              {topic.relatedTools.map((rt) => (
+                <a href={rt.href} class="ph27-btn ph27-btn-outline" style="justify-content:space-between;">
+                  <span>{rt.label}</span>
+                  <span>→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ph27-section">
+      <FaqPanel
+        id={`topic-faq-${topic.slug}`}
+        title={`${topic.shortTitle} 常见问答`}
+        subtitle="针对本专题核心决策要点的独立问答。"
+        items={faqs}
+      />
+    </section>
+  </div>
+</Ph27Layout>

@@ -1,0 +1,164 @@
+---
+interface Props {
+  brandName: string;
+  rank?: number;
+  affUrl: string;
+  ctaLabel?: string;
+  promoCode?: string;
+  promoNote?: string;
+  priceSummary?: string;
+  variant?: 'vermilion' | 'cobalt' | 'compact';
+  className?: string;
+}
+
+const {
+  brandName,
+  rank,
+  affUrl,
+  ctaLabel = '前往官网查看套餐',
+  promoCode,
+  promoNote,
+  priceSummary,
+  variant = 'cobalt',
+  className = '',
+} = Astro.props;
+
+const isVermilion = variant === 'vermilion';
+---
+
+<div
+  class:list={[
+    'ph27-promo-card',
+    isVermilion && 'ph27-promo-card--vermilion',
+    className,
+  ]}
+>
+  <div class="ph27-promo-head">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+      {typeof rank === 'number' && (
+        <span
+          class:list={[
+            'ph27-rank-num',
+            rank === 1 && 'ph27-rank-num--first',
+            rank > 1 && rank <= 3 && 'ph27-rank-num--top3',
+          ]}
+        >
+          #{String(rank).padStart(2, '0')}
+        </span>
+      )}
+      <strong class="ph27-promo-title">{brandName}</strong>
+    </div>
+    {priceSummary && <span class="ph27-promo-price">{priceSummary}</span>}
+  </div>
+
+  <div class="ph27-promo-actions">
+    <a
+      href={affUrl}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class:list={[
+        'ph27-btn',
+        isVermilion ? 'ph27-btn-vermilion' : 'ph27-btn-primary',
+      ]}
+    >
+      {ctaLabel} ↗
+    </a>
+
+    {promoCode && (
+      <div class="ph27-promo-code-row">
+        <span class="ph27-promo-code-text" data-ph27-promo-code>{promoCode}</span>
+        <button
+          type="button"
+          class="ph27-copy-btn"
+          data-ph27-copy-btn
+          data-code={promoCode}
+          aria-label={`复制 ${brandName} 优惠码 ${promoCode}`}
+        >
+          复制优惠码
+        </button>
+      </div>
+    )}
+  </div>
+
+  {promoCode && (
+    <div class="ph27-copy-feedback" data-ph27-copy-feedback aria-live="polite"></div>
+  )}
+
+  {promoNote && <p class="ph27-promo-note">{promoNote}</p>}
+
+  <p class="ph27-promo-disclosure">
+    含推广链接，通过链接注册可能为本站带来佣金。
+  </p>
+</div>
+
+<script>
+  const bindPromoCopyButtons = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-ph27-copy-btn]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.ph27CopyBound === '1') return;
+      btn.dataset.ph27CopyBound = '1';
+
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.code || '';
+        const card = btn.closest('.ph27-promo-card');
+        const feedback = card?.querySelector<HTMLElement>('[data-ph27-copy-feedback]');
+        const codeEl = card?.querySelector<HTMLElement>('[data-ph27-promo-code]');
+        if (!code) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.pointerEvents = 'none';
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          const originalText = btn.textContent || '复制优惠码';
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('is-copied');
+          if (feedback) {
+            feedback.textContent = `已复制优惠码：${code}，下单时直接粘贴使用。`;
+          }
+          window.setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('is-copied');
+          }, 2200);
+        } else {
+          if (codeEl && window.getSelection) {
+            const range = document.createRange();
+            range.selectNodeContents(codeEl);
+            const sel = window.getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(range);
+          }
+          if (feedback) {
+            feedback.textContent = `当前环境未授予剪贴板权限，已为您选中优惠码 ${code}，请长按或 Ctrl+C 复制。`;
+          }
+        }
+      });
+    });
+  };
+
+  bindPromoCopyButtons();
+  document.addEventListener('astro:page-load', bindPromoCopyButtons);
+</script>

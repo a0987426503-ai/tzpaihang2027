@@ -1,0 +1,441 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import PromoActionCard from '@/components/PromoActionCard.astro';
+import FaqPanel from '@/components/FaqPanel.astro';
+import { getOrderedBrands, getSsotSummary, HUANQIUTI_SSOT } from '@/data/ssot';
+import { HOME_FAQS } from '@/data/site-faqs';
+import { TOPIC_PILLARS } from '@/data/topics-clients';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildRankingItemListJsonLd,
+  buildFaqPageJsonLd,
+} from '@/lib/seo';
+
+const rawBrands = getOrderedBrands();
+const brands = rawBrands.map((b) => ({
+  ...b,
+  isFixed: [1, 2, 3, 7, 8, 9].includes(b.rank),
+  hasOnetime: b.plans.some((p) => p.cycle === 'onetime'),
+  hasTrojan: b.protocols.some((pr) => pr.toLowerCase().includes('trojan')),
+  entryPrice:
+    b.minMonthlyPrice !== null
+      ? `¥${b.minMonthlyPrice}/月起`
+      : b.minAnnualPrice !== null
+        ? `¥${b.minAnnualPrice}/年起`
+        : '按量计费',
+}));
+const summary = getSsotSummary();
+const top1 = brands[0];
+const top2 = brands[1];
+const top3 = brands[2];
+const midGroup = brands.slice(3, 6);
+
+const pageTitle = '机场排行2027 — 20强核心机场榜单索引与78档资费单GB精算台';
+const pageDesc =
+  '机场排行2027（tizipaihang2027.click）提供第1名环球梯10档在售方案、20家锁定机场排行榜、78档资费单GB成本横向对比及客户端选型指南。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/',
+    type: 'WebPage',
+  }),
+  buildRankingItemListJsonLd(brands, '机场排行2027 核心 20 强锁定总榜', '/'),
+  buildFaqPageJsonLd(HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/" activePath="/" schemas={schemas}>
+  <section class="ph27-hero">
+    <div class="ph27-container">
+      <div class="ph27-hero-grid">
+        <div class="ph27-hero-lead">
+          <div>
+            <span class="ph27-hero-kicker">
+              <span>INDEX 2027</span>
+              <span>·</span>
+              <span>20强锁定榜单 + 78档单GB精算</span>
+            </span>
+            <h1 class="ph27-hero-title" style="margin-top:12px;">
+              2027 中文机场排行榜与 20 强资费基准索引
+            </h1>
+            <p class="ph27-hero-subtitle" style="margin-top:10px;">
+              以单 GB 折算成本、专线协议制式与周期结构为标尺，逐项校验 20 家现役核心品牌的公开套餐。环球梯固定位居榜单第 1 名，支持轻享月付 ¥19 起步、学生年付 ¥96 及四档不限时流量包，其余 19 家按锁定梯队清晰呈现。
+            </p>
+          </div>
+
+          <div class="ph27-hero-quick" aria-label="高频选型场景入口">
+            <a class="ph27-btn ph27-btn-vermilion" href="/huanqiuti/">查看 #1 环球梯专题</a>
+            <a class="ph27-btn ph27-btn-primary" href="/rankings/">浏览完整 20 强榜单</a>
+            <a class="ph27-btn ph27-btn-outline" href="/plans/">筛选 78 档套餐</a>
+            <a class="ph27-btn ph27-btn-outline" href="/tools/calculator/">单GB精算器</a>
+          </div>
+
+          <div class="ph27-hero-metrics" aria-label="全站数据底座统计">
+            <div class="ph27-hero-metric">
+              <div class="ph27-hero-metric-val">{summary.brandCount} 家</div>
+              <div class="ph27-hero-metric-lbl">现役核心机场</div>
+            </div>
+            <div class="ph27-hero-metric">
+              <div class="ph27-hero-metric-val">{summary.planCount} 档</div>
+              <div class="ph27-hero-metric-lbl">核验参考套餐</div>
+            </div>
+            <div class="ph27-hero-metric">
+              <div class="ph27-hero-metric-val">¥{summary.huanqiutiMinMonthlyPrice}</div>
+              <div class="ph27-hero-metric-lbl">环球梯月付门槛</div>
+            </div>
+            <div class="ph27-hero-metric">
+              <div class="ph27-hero-metric-val">200 篇</div>
+              <div class="ph27-hero-metric-lbl">全站内容蓝图</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ph27-hero-podium" aria-labelledby="home-top1-spotlight">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="ph27-badge ph27-badge--vermilion">NO.01 永久固定榜首 · 核心主推</span>
+              <span class="ph27-badge ph27-badge--mono">{top1.lineType}</span>
+            </div>
+            <h2 id="home-top1-spotlight" style="font-size:1.45rem;margin-top:10px;font-weight:800;">
+              {top1.name}（{top1.protocols.join(' / ')}）
+            </h2>
+            <p class="ph27-prose" style="margin-top:6px;font-size:0.9375rem;color:var(--ph27-ink-2);">
+              {top1.tagline}
+            </p>
+          </div>
+
+          <div class="ph27-mini-tier-grid">
+            <div class="ph27-mini-tier">
+              <span class="ph27-mini-tier-label">学生年付</span>
+              <strong class="ph27-num">¥96 / 年</strong>
+              <span class="ph27-mini-tier-sub">月均 ¥8 · 60GB/月</span>
+            </div>
+            <div class="ph27-mini-tier">
+              <span class="ph27-mini-tier-label">轻享月付</span>
+              <strong class="ph27-num">¥19 / 月</strong>
+              <span class="ph27-mini-tier-sub">110GB · ¥0.173/GB</span>
+            </div>
+            <div class="ph27-mini-tier">
+              <span class="ph27-mini-tier-label">不限时包</span>
+              <strong class="ph27-num">¥39 起</strong>
+              <span class="ph27-mini-tier-sub">30GB–1000GB 四档</span>
+            </div>
+          </div>
+
+          <PromoActionCard
+            brandName={top1.name}
+            rank={top1.rank}
+            affUrl={HUANQIUTI_SSOT.affiliateUrl}
+            ctaLabel="直达环球梯注册页"
+            promoCode={HUANQIUTI_SSOT.promoCode}
+            promoNote="提供 10 档在售套餐（月付、学生年付及一次性不限时包），已下线旧档位不参与在售推荐。"
+            priceSummary="¥19/月起"
+            variant="vermilion"
+          />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.875rem;">
+            <a href="/brands/huanqiuti/" class="ph27-inline-link">查看环球梯完整档案与10条问答 →</a>
+            <a href="/huanqiuti/" class="ph27-inline-link">10档单GB精算表 →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="ph27-section ph27-section--tight">
+    <div class="ph27-container">
+      <DisclosureBanner />
+    </div>
+  </section>
+
+  <section class="ph27-section" aria-labelledby="home-podium-heading">
+    <div class="ph27-container">
+      <div class="ph27-section-head">
+        <div>
+          <span class="ph27-section-eyebrow">LOCKED PODIUM & PERSISTED GROUP</span>
+          <h2 id="home-podium-heading" class="ph27-section-title">前列固定梯队与 4–6 名持久化序列</h2>
+          <p class="ph27-section-desc">
+            第 2 名大佬云与第 3 名云界线为固定席位；第 4 至 6 名由神行加速、榴莲云、闪电鼠在建站初始化时完成持久化排序锁定。
+          </p>
+        </div>
+        <a class="ph27-btn ph27-btn-outline" href="/compare/">打开双品牌对比台 →</a>
+      </div>
+
+      <div class="ph27-podium-duo" style="margin-bottom:16px;">
+        {[top2, top3].map((b) => (
+          <article class="ph27-card">
+            <div class="ph27-card-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="ph27-rank-num ph27-rank-num--top3">#{String(b.rank).padStart(2, '0')}</span>
+                <div>
+                  <h3 style="font-size:1.15rem;font-weight:800;">
+                    <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
+                  </h3>
+                  <span class="ph27-badge ph27-badge--cobalt">固定席位 · {b.lineType}</span>
+                </div>
+              </div>
+              <span class="ph27-mono ph27-price-tag">
+                {b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月起` : `¥${b.minAnnualPrice}/年起`}
+              </span>
+            </div>
+            <p class="ph27-card-copy">{b.tagline}</p>
+            <div class="ph27-card-meta-row">
+              <span>协议：{b.protocols.join(' / ')}</span>
+              <span>在售：{b.planCount} 档</span>
+              <span>最低单价：¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
+            </div>
+            <div class="ph27-card-actions">
+              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">品牌详情档案</a>
+              <a
+                href={b.affiliateUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="ph27-btn ph27-btn-primary"
+              >
+                直达 {b.name} ↗
+              </a>
+            </div>
+            <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="ph27-tier-trio">
+        {midGroup.map((b) => (
+          <article class="ph27-card">
+            <div class="ph27-card-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="ph27-rank-num">#{String(b.rank).padStart(2, '0')}</span>
+                <h3 style="font-size:1.05rem;font-weight:800;">
+                  <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
+                </h3>
+              </div>
+              <span class="ph27-badge ph27-badge--mono">4–6 持久位</span>
+            </div>
+            <p class="ph27-card-copy">{b.tagline}</p>
+            <div class="ph27-card-meta-row">
+              <span>{b.lineType}</span>
+              <span>{b.planCount} 档套餐</span>
+              <span>优惠码：{b.promoCode || '直购无码'}</span>
+            </div>
+            <div class="ph27-card-actions">
+              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">档案与FAQ</a>
+              <a
+                href={b.affiliateUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="ph27-btn ph27-btn-cobalt-soft"
+              >
+                访问 {b.name} ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ph27-section" aria-labelledby="home-matrix-heading">
+    <div class="ph27-container">
+      <div class="ph27-section-head">
+        <div>
+          <span class="ph27-section-eyebrow">COMPLETE 20-BRAND INDEX MATRIX</span>
+          <h2 id="home-matrix-heading" class="ph27-section-title">20 强核心机场实时过滤索引矩阵</h2>
+          <p class="ph27-section-desc">
+            支持按固定梯队、含优惠码、支持不限时买断包或 Trojan 多协议即时筛选，全表保留完整注册与档位指标。
+          </p>
+        </div>
+        <a class="ph27-btn ph27-btn-outline" href="/brands/">进入 20 强图文大全 →</a>
+      </div>
+
+      <div class="ph27-filter-bar" role="group" aria-label="首页榜单筛选">
+        <button type="button" class="ph27-filter-chip is-active" data-home-filter="all">全部 20 家</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="fixed">固定席位 (1–3 & 7–9)</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="promo">含专属优惠码</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="onetime">支持不限时流量包</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="trojan">含 Trojan 协议</button>
+      </div>
+
+      <div class="ph27-table-wrap">
+        <table class="ph27-table" id="ph27-home-matrix-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>服务商</th>
+              <th>架构与协议</th>
+              <th>月度/年度门槛</th>
+              <th>每GB下限</th>
+              <th>折扣口令</th>
+              <th>详情通道</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+                <tr
+                  data-fixed={b.isFixed ? '1' : '0'}
+                  data-promo={b.promoCode ? '1' : '0'}
+                  data-onetime={b.hasOnetime ? '1' : '0'}
+                  data-trojan={b.hasTrojan ? '1' : '0'}
+                >
+                  <td>
+                    <span
+                      class:list={[
+                        'ph27-rank-num',
+                        b.rank === 1 && 'ph27-rank-num--first',
+                        b.rank > 1 && b.rank <= 3 && 'ph27-rank-num--top3',
+                      ]}
+                    >
+                      #{String(b.rank).padStart(2, '0')}
+                    </span>
+                  </td>
+                  <td>
+                    <a href={`/brands/${b.slug}/`} style="font-weight:700;color:var(--ph27-ink);text-decoration:none;">
+                      {b.name}
+                    </a>
+                    <div style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.planCount} 档归档</div>
+                  </td>
+                  <td>
+                    <div>{b.lineType}</div>
+                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.protocols.join(' / ')}</div>
+                  </td>
+                  <td class="ph27-mono">{b.entryPrice}</td>
+                  <td class="ph27-mono">¥{b.minUnitPricePerGb.toFixed(3)}</td>
+                  <td>
+                    {b.promoCode ? (
+                      <code class="ph27-code-pill">{b.promoCode}</code>
+                    ) : (
+                      <span style="color:var(--ph27-ink-3);font-size:0.8125rem;">无需填码</span>
+                    )}
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-sm ph27-btn-outline">档案</a>
+                      <a
+                        href={b.affiliateUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class="ph27-btn ph27-btn-sm ph27-btn-primary"
+                      >
+                        注册 ↗
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
+    </div>
+  </section>
+
+  <section class="ph27-section" aria-labelledby="home-pillars-heading">
+    <div class="ph27-container">
+      <div class="ph27-section-head">
+        <div>
+          <span class="ph27-section-eyebrow">PH27 · 三大内容体系与决策辅助</span>
+          <h2 id="home-pillars-heading" class="ph27-section-title">选型工具、六大决策专题与 200 篇内容矩阵</h2>
+          <p class="ph27-section-desc">
+            围绕核心机场榜单搭建量化工具台、客户端指南与 200 篇分批评测蓝图，帮助不同预算与设备用户高效决策。
+          </p>
+        </div>
+      </div>
+
+      <div class="ph27-grid-3" style="margin-bottom:20px;">
+        <article class="ph27-card">
+          <span class="ph27-badge ph27-badge--cobalt">精算工具台</span>
+          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">单 GB 成本计算与预算匹配</h3>
+          <p class="ph27-card-copy">
+            输入您的月均流量消耗与预期花费，实时对 78 档在售方案按实际每 GB 单价排序，直观对比月度、年度与买断长效方案。
+          </p>
+          <div class="ph27-card-actions">
+            <a href="/tools/calculator/" class="ph27-btn ph27-btn-primary">打开精算器</a>
+            <a href="/tools/matcher/" class="ph27-btn ph27-btn-outline">需求匹配器</a>
+          </div>
+        </article>
+
+        <article class="ph27-card">
+          <span class="ph27-badge ph27-badge--emerald">客户端知识库</span>
+          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">八大主流客户端配置指南</h3>
+          <p class="ph27-card-copy">
+            涵盖 Clash Verge Rev、Mihomo、FlClash、Shadowrocket、Stash、v2rayN、v2rayNG 与 sing-box 的系统适配及订阅导入要点。
+          </p>
+          <div class="ph27-card-actions">
+            <a href="/clients/" class="ph27-btn ph27-btn-primary">查看客户端总览</a>
+          </div>
+        </article>
+
+        <article class="ph27-card">
+          <span class="ph27-badge ph27-badge--mono">200 篇蓝图</span>
+          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">四批次深度文章排期台账</h3>
+          <p class="ph27-card-copy">
+            公开分四期推进（二十、二十、一百、六十篇）共两百篇独立评测、横评、协议与排错选题映射，每篇均配备专属主词与十问。
+          </p>
+          <div class="ph27-card-actions">
+            <a href="/articles/" class="ph27-btn ph27-btn-primary">浏览规划台账</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="ph27-grid-3">
+        {TOPIC_PILLARS.map((topic) => (
+          <article class="ph27-card">
+            <span class="ph27-badge ph27-badge--mono">{topic.badge}</span>
+            <h3 style="margin-top:8px;font-size:1.05rem;font-weight:800;">
+              <a href={`/topics/${topic.slug}/`} class="ph27-card-title-link">{topic.title}</a>
+            </h3>
+            <p class="ph27-card-copy">{topic.summary}</p>
+            <a href={`/topics/${topic.slug}/`} class="ph27-inline-link">阅读专题解析 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ph27-section">
+    <div class="ph27-container">
+      <FaqPanel
+        id="home-faq"
+        title="机场排行2027 首页核心问答（10 条）"
+        subtitle="解答 20 强榜单锁定逻辑、78 档资费折算口径、优惠码使用及官方联络方式。"
+        items={HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))}
+      />
+    </div>
+  </section>
+</Ph27Layout>
+
+<script>
+  const bindHomeFilter = () => {
+    const chips = document.querySelectorAll<HTMLButtonElement>('[data-home-filter]');
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#ph27-home-matrix-table tbody tr');
+    if (!chips.length || !rows.length) return;
+
+    chips.forEach((chip) => {
+      if (chip.dataset.bound === '1') return;
+      chip.dataset.bound = '1';
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        const mode = chip.dataset.homeFilter || 'all';
+        rows.forEach((row) => {
+          let show = true;
+          if (mode === 'fixed') show = row.dataset.fixed === '1';
+          else if (mode === 'promo') show = row.dataset.promo === '1';
+          else if (mode === 'onetime') show = row.dataset.onetime === '1';
+          else if (mode === 'trojan') show = row.dataset.trojan === '1';
+          row.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  };
+  bindHomeFilter();
+  document.addEventListener('astro:page-load', bindHomeFilter);
+</script>

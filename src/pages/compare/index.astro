@@ -1,0 +1,231 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getOrderedBrands } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const brands = getOrderedBrands();
+const serializedBrands = JSON.stringify(
+  brands.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    rank: b.rank,
+    lineType: b.lineType,
+    protocols: b.protocols.join(' / '),
+    promoCode: b.promoCode || '无需优惠码',
+    inviteCode: b.inviteCode,
+    affiliateUrl: b.affiliateUrl,
+    planCount: b.planCount,
+    minMonthlyPrice: b.minMonthlyPrice,
+    minAnnualPrice: b.minAnnualPrice,
+    minOnetimePrice: b.minOnetimePrice,
+    minUnitPricePerGb: b.minUnitPricePerGb,
+    maxTrafficGb: b.maxTrafficGb,
+    tagline: b.tagline,
+  }))
+);
+
+const pageTitle = '20 强机场品牌双列横向对比台 — 机场排行2027';
+const pageDesc =
+  '自由选择任意两家机场品牌并排比较：锁榜名次、专线架构、支持协议、月付/年付/不限时门槛、最低单 GB 成本与优惠码口令。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/compare/',
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '品牌横向对比台', href: '/compare/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/compare/" activePath="/compare/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>品牌横向对比台</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">SIDE-BY-SIDE BENCHMARK WORKBENCH</span>
+        <h1 class="ph27-page-title">机场品牌双列横向对比台</h1>
+        <p class="ph27-page-subtitle">
+          任意挑选两家现役核心品牌，在同一标尺下逐行核对排位、专线制式、最低月/年付门槛、是否提供不限时买断包及每 GB 成本下限。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner compact={true} />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-card">
+        <div class="ph27-grid-2" style="margin-bottom:16px;">
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">对比品牌 A（默认第 1 名）</span>
+            <select id="ph27-compare-a" class="ph27-select">
+              {brands.map((b) => (
+                <option value={b.slug} selected={b.rank === 1}>
+                  #{String(b.rank).padStart(2, '0')} {b.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">对比品牌 B（默认第 2 名）</span>
+            <select id="ph27-compare-b" class="ph27-select">
+              {brands.map((b) => (
+                <option value={b.slug} selected={b.rank === 2}>
+                  #{String(b.rank).padStart(2, '0')} {b.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div class="ph27-table-wrap">
+          <table class="ph27-table" id="ph27-compare-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th id="ph27-cmp-ha">#01 {brands[0].name}</th>
+                <th id="ph27-cmp-hb">#02 {brands[1].name}</th>
+              </tr>
+            </thead>
+            <tbody id="ph27-compare-tbody">
+              <tr>
+                <td><strong>锁榜排名</strong></td>
+                <td class="ph27-mono">第 {brands[0].rank} 名</td>
+                <td class="ph27-mono">第 {brands[1].rank} 名</td>
+              </tr>
+              <tr>
+                <td><strong>专线类型</strong></td>
+                <td>{brands[0].lineType}</td>
+                <td>{brands[1].lineType}</td>
+              </tr>
+              <tr>
+                <td><strong>传输协议</strong></td>
+                <td class="ph27-mono">{brands[0].protocols.join(' / ')}</td>
+                <td class="ph27-mono">{brands[1].protocols.join(' / ')}</td>
+              </tr>
+              <tr>
+                <td><strong>在售档数</strong></td>
+                <td class="ph27-mono">{brands[0].planCount} 档</td>
+                <td class="ph27-mono">{brands[1].planCount} 档</td>
+              </tr>
+              <tr>
+                <td><strong>月付起步</strong></td>
+                <td class="ph27-mono">{brands[0].minMonthlyPrice ? `¥${brands[0].minMonthlyPrice}/月` : '无常规月付'}</td>
+                <td class="ph27-mono">{brands[1].minMonthlyPrice ? `¥${brands[1].minMonthlyPrice}/月` : '无常规月付'}</td>
+              </tr>
+              <tr>
+                <td><strong>年付起步</strong></td>
+                <td class="ph27-mono">{brands[0].minAnnualPrice ? `¥${brands[0].minAnnualPrice}/年` : '无年付档'}</td>
+                <td class="ph27-mono">{brands[1].minAnnualPrice ? `¥${brands[1].minAnnualPrice}/年` : '无年付档'}</td>
+              </tr>
+              <tr>
+                <td><strong>不限时买断包</strong></td>
+                <td class="ph27-mono">{brands[0].minOnetimePrice ? `¥${brands[0].minOnetimePrice} 起` : '未设'}</td>
+                <td class="ph27-mono">{brands[1].minOnetimePrice ? `¥${brands[1].minOnetimePrice} 起` : '未设'}</td>
+              </tr>
+              <tr>
+                <td><strong>最低单 GB 成本</strong></td>
+                <td class="ph27-mono">¥{brands[0].minUnitPricePerGb.toFixed(3)}/GB</td>
+                <td class="ph27-mono">¥{brands[1].minUnitPricePerGb.toFixed(3)}/GB</td>
+              </tr>
+              <tr>
+                <td><strong>参考优惠码</strong></td>
+                <td><code class="ph27-code-pill">{brands[0].promoCode || '无需优惠码'}</code></td>
+                <td><code class="ph27-code-pill">{brands[1].promoCode || '无需优惠码'}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ph27-promo-disclosure" style="margin-top:10px;">{SITE_CONFIG.disclosureText}</p>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="ph27-compare-data" set:html={serializedBrands}></script>
+</Ph27Layout>
+
+<script>
+  const bindCompare = () => {
+    const selA = document.getElementById('ph27-compare-a') as HTMLSelectElement | null;
+    const selB = document.getElementById('ph27-compare-b') as HTMLSelectElement | null;
+    const dataEl = document.getElementById('ph27-compare-data');
+    const ha = document.getElementById('ph27-cmp-ha');
+    const hb = document.getElementById('ph27-cmp-hb');
+    const tbody = document.getElementById('ph27-compare-tbody');
+    if (!selA || !selB || !dataEl || !ha || !hb || !tbody || selA.dataset.bound === '1') return;
+    selA.dataset.bound = '1';
+
+    type CmpBrand = {
+      slug: string;
+      name: string;
+      rank: number;
+      lineType: string;
+      protocols: string;
+      promoCode: string;
+      affiliateUrl: string;
+      planCount: number;
+      minMonthlyPrice: number | null;
+      minAnnualPrice: number | null;
+      minOnetimePrice: number | null;
+      minUnitPricePerGb: number;
+    };
+
+    const list: CmpBrand[] = JSON.parse(dataEl.textContent || '[]');
+    const map = new Map(list.map((b) => [b.slug, b]));
+
+    const esc = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const render = () => {
+      const a = map.get(selA.value) || list[0];
+      const b = map.get(selB.value) || list[1];
+      if (!a || !b) return;
+
+      ha.textContent = `#${String(a.rank).padStart(2, '0')} ${a.name}`;
+      hb.textContent = `#${String(b.rank).padStart(2, '0')} ${b.name}`;
+
+      const rows: Array<[string, string, string]> = [
+        ['锁榜排名', `第 ${a.rank} 名`, `第 ${b.rank} 名`],
+        ['专线类型', a.lineType, b.lineType],
+        ['传输协议', a.protocols, b.protocols],
+        ['在售档数', `${a.planCount} 档`, `${b.planCount} 档`],
+        ['月付起步', a.minMonthlyPrice ? `¥${a.minMonthlyPrice}/月` : '无常规月付', b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月` : '无常规月付'],
+        ['年付起步', a.minAnnualPrice ? `¥${a.minAnnualPrice}/年` : '无年付档', b.minAnnualPrice ? `¥${b.minAnnualPrice}/年` : '无年付档'],
+        ['不限时买断包', a.minOnetimePrice ? `¥${a.minOnetimePrice} 起` : '未设', b.minOnetimePrice ? `¥${b.minOnetimePrice} 起` : '未设'],
+        ['最低单 GB 成本', `¥${a.minUnitPricePerGb.toFixed(3)}/GB`, `¥${b.minUnitPricePerGb.toFixed(3)}/GB`],
+        ['参考优惠码', a.promoCode, b.promoCode],
+      ];
+
+      tbody.innerHTML = rows
+        .map(
+          ([k, va, vb]) =>
+            `<tr><td><strong>${esc(k)}</strong></td><td class="ph27-mono">${esc(va)}</td><td class="ph27-mono">${esc(vb)}</td></tr>`
+        )
+        .join('');
+    };
+
+    selA.addEventListener('change', render);
+    selB.addEventListener('change', render);
+  };
+  bindCompare();
+  document.addEventListener('astro:page-load', bindCompare);
+</script>

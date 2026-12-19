@@ -1,0 +1,265 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getAllPlansWithBrand } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const plans = getAllPlansWithBrand();
+const cycleZh: Record<string, string> = {
+  monthly: '月度循环',
+  annual: '年度分期',
+  onetime: '长效买断',
+  custom: '弹性年包',
+};
+const serializedPlans = JSON.stringify(
+  plans.map((p) => ({
+    brandSlug: p.brandSlug,
+    brandName: p.brandName,
+    rank: p.rank,
+    name: p.name,
+    cycle: p.cycle,
+    priceCny: p.priceCny,
+    trafficGb: p.trafficGb,
+    effectiveTotalGb: p.effectiveTotalGb,
+    unitPriceCnyPerGb: p.unitPriceCnyPerGb,
+    affiliateUrl: p.affiliateUrl,
+    promoCode: p.promoCode,
+  }))
+);
+
+const pageTitle = '机场套餐单 GB 成本精算器 — 机场排行2027';
+const pageDesc =
+  '输入每月预计使用流量（GB）与使用周期偏好，实时在 78 档参考套餐中筛出单 GB 成本最低的候选方案，直观对比月付、年付与不限时流量包。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/tools/calculator/',
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '单 GB 资费精算器', href: '/tools/calculator/' },
+  ]),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/tools/calculator/" activePath="/tools/calculator/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>单 GB 资费精算器</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 单 GB 实时精算</span>
+        <h1 class="ph27-page-title">机场流量与单 GB 资费精算器</h1>
+        <p class="ph27-page-subtitle">
+          输入您每月的实际流量需求，自动测算月均花费与每 GB 实际支出。本工具基于全站 78 档核验参考资费离线计算，不收集任何个人隐私数据。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner compact={true} />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-card">
+        <div class="ph27-grid-2" style="margin-bottom:18px;">
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">每月预计消耗流量（GB）：</span>
+            <input
+              id="ph27-calc-gb"
+              class="ph27-input"
+              type="number"
+              min="5"
+              max="2000"
+              step="5"
+              value="120"
+            />
+          </label>
+          <label class="ph27-field-stack">
+            <span class="ph27-field-label">计费方式过滤：</span>
+            <select id="ph27-calc-cycle" class="ph27-select">
+              <option value="all">全部周期混合比价</option>
+              <option value="monthly">仅看月付方案</option>
+              <option value="annual">仅看年付方案</option>
+              <option value="onetime">仅看一次性不限时包</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="ph27-calc-summary" class="ph27-prose" style="margin-bottom:14px;font-weight:600;color:var(--ph27-cobalt-dark);">
+          当前条件：月均需求 120 GB，已为您从 78 档参考套餐中筛出最匹配的 Top 10 低单价候选。
+        </p>
+
+        <div class="ph27-table-wrap">
+          <table class="ph27-table">
+            <thead>
+              <tr>
+                <th>品牌（榜位）</th>
+                <th>匹配套餐</th>
+                <th>周期</th>
+                <th>标称价格</th>
+                <th>月均可用 / 总配额</th>
+                <th>单 GB 折算</th>
+                <th>月需求估算月费</th>
+                <th>直达</th>
+              </tr>
+            </thead>
+            <tbody id="ph27-calc-tbody">
+              {plans
+                .filter((p) => p.trafficGb >= 100)
+                .slice(0, 10)
+                .map((p) => (
+                  <tr>
+                    <td>
+                      <a href={`/brands/${p.brandSlug}/`} style="font-weight:700;color:var(--ph27-ink);text-decoration:none;">
+                        {p.brandName} (#{p.rank})
+                      </a>
+                    </td>
+                    <td>{p.name}</td>
+                    <td class="ph27-mono">{cycleZh[p.cycle] || p.cycle}</td>
+                    <td class="ph27-mono">¥{p.priceCny}</td>
+                    <td class="ph27-mono">{p.trafficGb} GB</td>
+                    <td class="ph27-mono">¥{p.unitPriceCnyPerGb.toFixed(3)}</td>
+                    <td class="ph27-mono">¥{(120 * p.unitPriceCnyPerGb).toFixed(2)}</td>
+                    <td>
+                      <a href={p.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="ph27-btn ph27-btn-sm ph27-btn-outline">
+                        访问 ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      <p class="ph27-promo-disclosure" style="margin-top:10px;">{SITE_CONFIG.disclosureText}</p>
+
+      <article class="ph27-card ph27-prose" style="margin-top:18px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">如何利用本精算器识别“低单价陷阱”与最佳性价比档位</h2>
+        <p>
+          单纯追求最低单 GB 数字很容易掉入过度购买陷阱：某些超大流量档位虽然均摊到每 GB 看似低至几分钱，但如果您每月实际仅消耗六七十 GB，月底自动清零的闲置配额依然属于无效支出。建议在上方输入框先填入近三个月手机和电脑的真实流量均值，再结合“月需求估算月费”一列排序结果，优先挑选总量略高于自身峰值两成、同时总花费贴近预算心理线的方案。例如月用百 GB 左右的开发或外贸用户，对比十九元的轻享月付和八十九至九十六元的年度合约后，往往能直观看出短期试跑与长期锁价的差距。
+        </p>
+      </article>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="ph27-calc-data" set:html={serializedPlans}></script>
+</Ph27Layout>
+
+<script>
+  const bindCalc = () => {
+    const gbInput = document.getElementById('ph27-calc-gb') as HTMLInputElement | null;
+    const cySelect = document.getElementById('ph27-calc-cycle') as HTMLSelectElement | null;
+    const summaryEl = document.getElementById('ph27-calc-summary');
+    const tbody = document.getElementById('ph27-calc-tbody');
+    const dataEl = document.getElementById('ph27-calc-data');
+    if (!gbInput || !cySelect || !summaryEl || !tbody || !dataEl || gbInput.dataset.bound === '1') return;
+    gbInput.dataset.bound = '1';
+
+    type CalcPlan = {
+      brandSlug: string;
+      brandName: string;
+      rank: number;
+      name: string;
+      cycle: string;
+      priceCny: number;
+      trafficGb: number;
+      effectiveTotalGb: number;
+      unitPriceCnyPerGb: number;
+      affiliateUrl: string;
+    };
+
+    const allPlans: CalcPlan[] = JSON.parse(dataEl.textContent || '[]');
+    const cycleMap: Record<string, string> = {
+      monthly: '月度循环',
+      annual: '年度分期',
+      onetime: '长效买断',
+      custom: '弹性年包',
+    };
+
+    const update = () => {
+      const needGb = Math.max(5, Number(gbInput.value) || 120);
+      const cy = cySelect.value;
+
+      const filtered = allPlans
+        .filter((p) => (cy === 'all' ? true : p.cycle === cy))
+        .filter((p) => p.trafficGb >= Math.min(needGb, 60) || p.cycle === 'onetime')
+        .sort((a, b) => {
+          if (Math.abs(a.unitPriceCnyPerGb - b.unitPriceCnyPerGb) > 0.002) {
+            return a.unitPriceCnyPerGb - b.unitPriceCnyPerGb;
+          }
+          return a.rank - b.rank;
+        })
+        .slice(0, 12);
+
+      summaryEl.textContent = `当前条件：每月 ${needGb} GB（${cy === 'all' ? '全周期' : cy}），共命中 ${filtered.length} 档高性价比候选方案（按单 GB 成本升序）。`;
+      tbody.replaceChildren();
+      for (const p of filtered) {
+        const tr = document.createElement('tr');
+
+        const tdBrand = document.createElement('td');
+        const brandLink = document.createElement('a');
+        brandLink.href = `/brands/${encodeURIComponent(p.brandSlug)}/`;
+        brandLink.style.cssText = 'font-weight:700;color:var(--ph27-ink);text-decoration:none;';
+        brandLink.textContent = `${p.brandName} (#${p.rank})`;
+        tdBrand.appendChild(brandLink);
+
+        const tdPlan = document.createElement('td');
+        tdPlan.textContent = p.name;
+
+        const tdCycle = document.createElement('td');
+        tdCycle.className = 'ph27-mono';
+        tdCycle.textContent = cycleMap[p.cycle] || p.cycle;
+
+        const tdPrice = document.createElement('td');
+        tdPrice.className = 'ph27-mono';
+        tdPrice.textContent = `¥${p.priceCny}`;
+
+        const tdGb = document.createElement('td');
+        tdGb.className = 'ph27-mono';
+        tdGb.textContent = `${p.trafficGb} GB`;
+
+        const tdUnit = document.createElement('td');
+        tdUnit.className = 'ph27-mono';
+        tdUnit.textContent = `¥${p.unitPriceCnyPerGb.toFixed(3)}`;
+
+        const tdEst = document.createElement('td');
+        tdEst.className = 'ph27-mono';
+        tdEst.textContent = `¥${(needGb * p.unitPriceCnyPerGb).toFixed(2)}`;
+
+        const tdAction = document.createElement('td');
+        const affLink = document.createElement('a');
+        affLink.href = p.affiliateUrl;
+        affLink.target = '_blank';
+        affLink.rel = 'nofollow sponsored noopener noreferrer';
+        affLink.className = 'ph27-btn ph27-btn-sm ph27-btn-outline';
+        affLink.textContent = '访问 ↗';
+        tdAction.appendChild(affLink);
+
+        tr.append(tdBrand, tdPlan, tdCycle, tdPrice, tdGb, tdUnit, tdEst, tdAction);
+        tbody.appendChild(tr);
+      }
+    };
+
+    gbInput.addEventListener('input', update);
+    gbInput.addEventListener('change', update);
+    cySelect.addEventListener('change', update);
+    update();
+  };
+  bindCalc();
+  document.addEventListener('astro:page-load', bindCalc);
+</script>

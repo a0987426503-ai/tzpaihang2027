@@ -1,0 +1,197 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getOrderedBrands, getSsotSummary } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+  buildRankingItemListJsonLd,
+} from '@/lib/seo';
+
+const brands = getOrderedBrands().map((b) => ({
+  ...b,
+  tierBucket:
+    b.rank <= 3 ? 'top3' : b.rank <= 6 ? 'mid3' : b.rank <= 9 ? 'tier79' : 'tail',
+  minEntry:
+    b.minMonthlyPrice !== null
+      ? `¥${b.minMonthlyPrice}/月`
+      : b.minAnnualPrice !== null
+        ? `¥${b.minAnnualPrice}/年`
+        : '—',
+}));
+const summary = getSsotSummary();
+
+const ruleLabels: Record<string, string> = {
+  fixed_rank_1: '第 1 名永久固定',
+  fixed_rank_2: '第 2 名永久固定',
+  fixed_rank_3: '第 3 名永久固定',
+  persisted_random_4_to_6: '第 4–6 名持久组',
+  fixed_rank_7: '第 7 名永久固定',
+  fixed_rank_8: '第 8 名永久固定',
+  fixed_rank_9: '第 9 名永久固定',
+  persisted_random_10_to_20: '第 10–20 名持久组',
+};
+
+const pageTitle = '2027 核心 20 强机场排行榜与锁榜梯队详表 — 机场排行2027';
+const pageDesc =
+  '完整展示机场排行2027 的 20 家核心品牌锁定席位：第1名环球梯、第2名大佬云、第3名云界线、第4–6名持久化分组及第7–20名全量参数对比。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/rankings/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '2027 排行榜单', href: '/rankings/' },
+  ]),
+  buildRankingItemListJsonLd(brands, '2027 核心 20 强机场排行榜', '/rankings/'),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/rankings/" activePath="/rankings/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>2027 排行榜单</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 20 强锁榜总览</span>
+        <h1 class="ph27-page-title">2027 核心 20 强机场排行榜</h1>
+        <p class="ph27-page-subtitle">
+          全站统一榜单基准，共收录 {summary.brandCount} 家现役核心品牌、{summary.planCount} 档参考方案。首位永远锁定环球梯，第 2–3 席与第 7–9 席保持固定位置，第 4–6 席及第 10–20 席均已完成静态定序写入，保障任意设备刷新排位完全一致。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-toolbar">
+        <label class="ph27-field-inline">
+          <span>按梯队筛选：</span>
+          <select id="ph27-rank-tier-filter" class="ph27-select">
+            <option value="all">全部 20 名</option>
+            <option value="top3">第 1–3 名（固定前列）</option>
+            <option value="mid3">第 4–6 名（持久组）</option>
+            <option value="tier79">第 7–9 名（固定席位）</option>
+            <option value="tail">第 10–20 名（持久组）</option>
+          </select>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/compare/" class="ph27-btn ph27-btn-outline">横向对比两家品牌</a>
+          <a href="/huanqiuti/" class="ph27-btn ph27-btn-vermilion">查看 #1 环球梯专题</a>
+        </div>
+      </div>
+
+      <div class="ph27-table-wrap">
+        <table class="ph27-table" id="ph27-rankings-table">
+          <thead>
+            <tr>
+              <th>名次</th>
+              <th>品牌</th>
+              <th>席位规则</th>
+              <th>专线与协议</th>
+              <th>在售档数</th>
+              <th>最低月/年费</th>
+              <th>最低单GB</th>
+              <th>优惠码</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+                <tr data-tier={b.tierBucket}>
+                  <td>
+                    <span
+                      class:list={[
+                        'ph27-rank-num',
+                        b.rank === 1 && 'ph27-rank-num--first',
+                        b.rank > 1 && b.rank <= 3 && 'ph27-rank-num--top3',
+                      ]}
+                    >
+                      #{String(b.rank).padStart(2, '0')}
+                    </span>
+                  </td>
+                  <td>
+                    <a href={`/brands/${b.slug}/`} style="font-weight:700;color:var(--ph27-ink);text-decoration:none;">
+                      {b.name}
+                    </a>
+                  </td>
+                  <td>
+                    <span class="ph27-badge ph27-badge--mono">{ruleLabels[b.lockRule]}</span>
+                  </td>
+                  <td>
+                    <div>{b.lineType}</div>
+                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.protocols.join(' / ')}</div>
+                  </td>
+                  <td class="ph27-mono">{b.planCount}</td>
+                  <td class="ph27-mono">{b.minEntry}</td>
+                  <td class="ph27-mono">¥{b.minUnitPricePerGb.toFixed(3)}</td>
+                  <td>{b.promoCode ? <code class="ph27-code-pill">{b.promoCode}</code> : '—'}</td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-sm ph27-btn-outline">详情</a>
+                      <a
+                        href={b.affiliateUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class="ph27-btn ph27-btn-sm ph27-btn-primary"
+                      >
+                        注册 ↗
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
+
+      <div class="ph27-grid-2" style="margin-top:20px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">梯队分层与持久化排位解读</h2>
+          <p>
+            本榜单将 20 家现役品牌划分为固定标尺区与持久锁定区：前三名与第七至第九名承担不同价位与线路维度的长期坐标参照，而第四至六名及第十至二十名则在建站初始化阶段完成一次性分组定序并永久写入配置。这样既确保用户在任何终端刷新页面都不会看到席位乱序跳动，又能让各个梯队的定价门槛与专线特色一目了然。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">如何结合排位与个人真实需求完成最终定档</h2>
+          <p>
+            排名次序提供的是站内核心主推与档位完整度指引，并非要求所有访客机械锁定同一款套餐。建议您先浏览前三名与第四至六名中具备优惠码或买断包的产品规格，再根据自身所在城市的运营商网络条件、每月流量峰谷波动及终端协议偏好，点击对应档案页面核对细项后再决定注册。
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</Ph27Layout>
+
+<script>
+  const bindRankFilter = () => {
+    const sel = document.getElementById('ph27-rank-tier-filter') as HTMLSelectElement | null;
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#ph27-rankings-table tbody tr');
+    if (!sel || !rows.length || sel.dataset.bound === '1') return;
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', () => {
+      const val = sel.value;
+      rows.forEach((r) => {
+        r.style.display = val === 'all' || r.dataset.tier === val ? '' : 'none';
+      });
+    });
+  };
+  bindRankFilter();
+  document.addEventListener('astro:page-load', bindRankFilter);
+</script>

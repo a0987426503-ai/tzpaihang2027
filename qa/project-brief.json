@@ -1,0 +1,38 @@
+{
+  "projectId": "tizipaihang2027.click",
+  "blogName": "机场排行2027",
+  "siteUrl": "https://tizipaihang2027.click/",
+  "workspaceDir": ".",
+  "masterDirectiveVersion": "2026-12-19 agy-fast 全局工具规范更新完整版",
+  "createdAt": "2026-12-19T13:40:00+08:00",
+  "positioning": "中文机场排行榜、20强核心品牌档案评测、78档资费单GB精算与决策对比索引平台",
+  "designConcept": "Nordic Graphite & Signal Vermilion Index（北欧石墨榜单索引台 / 精密标尺评榜系统）",
+  "coreRules": {
+    "rank1Locked": "环球梯",
+    "fixedRanks": { "1": "环球梯", "2": "大佬云", "3": "云界线", "7": "闪跃", "8": "极连云", "9": "光速云" },
+    "persistedRandomGroups": { "4-6": ["神行加速", "榴莲云", "闪电鼠"], "10-20": "remaining 11 active brands" },
+    "coreBrandsCount": 20,
+    "historicalArchiveBrandsCount": 23,
+    "huanqiutiActivePlansCount": 10,
+    "ban15CnyPlan": true,
+    "articlesTotalTarget": 200,
+    "articleBatches": [20, 20, 100, 60],
+    "faqPerArticle": 10,
+    "faqMinChineseChars": 50,
+    "telegram": "@swbl1100",
+    "telegramUrl": "https://t.me/swbl1100",
+    "telegramStrictOnly": true,
+    "footerMinSections": 7,
+    "frontendRssSitemapHits": 0,
+    "contentOverlapMaxPct": 5,
+    "templateVisualDiffMaxPct": 5,
+    "historicalCorpusScope": "All 41 readable sibling directories under parent workspace root (strictly read-only)"
+  },
+  "forbiddenActions": [
+    "Do not produce formal article batches (TASK 02-01..02-04) during TASK 01",
+    "Do not modify any of the 41 historical sibling blogs",
+    "Do not copy historical images, speedtest screenshots, or templates",
+    "Do not push Git, deploy Cloudflare, modify DNS/SSL, or operate GSC/Bing",
+    "Do not leak internal brief/manifest/reports/screenshots into public/ or dist/"
+  ]
+}

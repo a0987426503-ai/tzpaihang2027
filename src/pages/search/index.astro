@@ -1,0 +1,114 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import { getOrderedBrands } from '@/data/ssot';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo';
+
+const topBrands = getOrderedBrands().slice(0, 6);
+const pageTitle = '全站检索中心（20强品牌、78档资费与客户端指南） — 机场排行2027';
+const pageDesc =
+  '通过 Pagefind 本地索引即时检索机场排行2027 收录的 20 家核心机场、78 档套餐价位、优惠码口令与六大专题。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/search/',
+    type: 'WebPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '全站检索', href: '/search/' },
+  ]),
+];
+---
+
+<Ph27Layout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath="/search/"
+  activePath="/search/"
+  noindex={true}
+  schemas={schemas}
+>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>全站检索中心</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PAGEFIND WASM FULL-TEXT SEARCH</span>
+        <h1 class="ph27-page-title">全站品牌、资费与专题即时检索</h1>
+        <p class="ph27-page-subtitle">
+          输入品牌名称（如“环球梯”“大佬云”“闪跃”）、优惠码（如“HQ66”）或协议关键词（如“VLESS”“IEPL”），即刻定位对应页面。本页已设置不进入索引清单，避免站内搜索结果页污染自然收录。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-card">
+        <div id="ph27-pagefind-root"></div>
+        <noscript>
+          <p class="ph27-prose">当前浏览器未启用脚本，请直接浏览以下高频品牌与专题入口。</p>
+        </noscript>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--ph27-line);">
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">热门索引直达</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            {topBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-sm ph27-btn-outline">
+                #{String(b.rank).padStart(2, '0')} {b.name}
+              </a>
+            ))}
+            <a href="/plans/" class="ph27-btn ph27-btn-sm ph27-btn-primary">78 档资费全量表</a>
+            <a href="/clients/" class="ph27-btn ph27-btn-sm ph27-btn-outline">八大客户端指南</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function initSearch() {
+      var mount = document.getElementById('ph27-pagefind-root');
+      if (!mount || mount.dataset.mounted === '1') return;
+      if (typeof window.PagefindUI !== 'function') {
+        mount.innerHTML =
+          '<p style="color:#4B5565;font-size:0.9375rem;">静态搜索索引尚未生成或正在加载，请先使用下方直达入口浏览品牌与套餐。</p>';
+        return;
+      }
+      mount.dataset.mounted = '1';
+      new window.PagefindUI({
+        element: '#ph27-pagefind-root',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入品牌名、套餐价位、优惠码或客户端关键词…',
+          zero_results: '未找到与“[SEARCH_TERM]”匹配的页面，可尝试简化关键词。',
+          many_results: '共找到 [COUNT] 条与“[SEARCH_TERM]”相关的页面',
+          one_result: '共找到 1 条与“[SEARCH_TERM]”相关的页面',
+        },
+      });
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('q');
+      if (q) {
+        var inp = mount.querySelector('.pagefind-ui__search-input');
+        if (inp) {
+          inp.value = q;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    })();
+  </script>
+</Ph27Layout>

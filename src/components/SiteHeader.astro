@@ -1,0 +1,169 @@
+---
+import BrandMark from '@/components/BrandMark.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import { PRIMARY_NAV } from '@/data/navigation';
+
+interface Props {
+  activePath?: string;
+}
+
+const { activePath = '/' } = Astro.props;
+
+function isNavActive(itemHref: string): boolean {
+  if (itemHref === '/') return activePath === '/';
+  return activePath === itemHref || activePath.startsWith(itemHref);
+}
+---
+
+<header class="ph27-header">
+  <div class="ph27-topbar">
+    <div class="ph27-container ph27-topbar-inner">
+      <div class="ph27-topbar-status">
+        <span class="ph27-status-dot" aria-hidden="true"></span>
+        <span>
+          <strong>{SITE_CONFIG.siteName}</strong> · 20强锁定榜单与78档单GB资费标尺（核验基准 {SITE_CONFIG.baselineUpdatedAt}）
+        </span>
+      </div>
+      <div class="ph27-topbar-links">
+        <a href="/compare/">横向对比台</a>
+        <a href="/tools/calculator/">单GB计算器</a>
+        <a href={SITE_CONFIG.telegram.url} target="_blank" rel="noopener noreferrer">
+          TG {SITE_CONFIG.telegram.handle}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph27-masthead">
+    <div class="ph27-container ph27-masthead-inner">
+      <a class="ph27-brand-link" href="/" aria-label={`${SITE_CONFIG.siteName} 首页`}>
+        <BrandMark size={38} decorative={true} />
+        <span class="ph27-brand-text">
+          <span class="ph27-brand-title">{SITE_CONFIG.siteName}</span>
+          <span class="ph27-brand-sub">tizipaihang2027.click · Nordic Graphite Index</span>
+        </span>
+      </a>
+
+      <div class="ph27-masthead-actions">
+        <a class="ph27-search-pill" href="/search/" aria-label="站内检索机场品牌与套餐">
+          <span aria-hidden="true">⌕</span>
+          <span class="ph27-search-pill-label">检索品牌、优惠码与指南</span>
+        </a>
+        <button
+          type="button"
+          class="ph27-mobile-toggle"
+          id="ph27-drawer-toggle"
+          data-mobile-menu-toggle
+          data-drawer-toggle
+          aria-controls="ph27-mobile-drawer"
+          aria-expanded="false"
+        >
+          菜单 ☰
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="ph27-nav-bar" aria-label="主导航栏目">
+    <div class="ph27-container ph27-nav-inner">
+      <ul class="ph27-nav-list">
+        <li class="ph27-nav-item">
+          <a href="/" class:list={['ph27-nav-pill', activePath === '/' && 'is-active']}>
+            首页总览
+          </a>
+        </li>
+        {PRIMARY_NAV.map((item) => (
+          <li class="ph27-nav-item">
+            <a
+              href={item.href}
+              class:list={[
+                'ph27-nav-pill',
+                item.id === 'huanqiuti' && 'ph27-nav-pill--vermilion',
+                isNavActive(item.href) && 'is-active',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span class="ph27-nav-meta">20 Brands · 78 Tiers · 200 Planned</span>
+    </div>
+  </nav>
+</header>
+
+<div class="ph27-drawer-backdrop" id="ph27-drawer-backdrop" aria-hidden="true"></div>
+<aside
+  id="ph27-mobile-drawer"
+  class="ph27-mobile-drawer"
+  aria-label="移动端导航菜单"
+  aria-hidden="true"
+>
+  <div class="ph27-drawer-header">
+    <strong>{SITE_CONFIG.siteName} 栏目导览</strong>
+    <button type="button" class="ph27-drawer-close" id="ph27-drawer-close" aria-label="关闭导航菜单">
+      关闭 ✕
+    </button>
+  </div>
+  <nav class="ph27-drawer-nav" aria-label="移动端链接列表">
+    <a href="/" class:list={['ph27-drawer-link', activePath === '/' && 'is-active']}>
+      <span>首页总览</span>
+      <span>→</span>
+    </a>
+    {PRIMARY_NAV.map((item) => (
+      <a
+        href={item.href}
+        class:list={['ph27-drawer-link', isNavActive(item.href) && 'is-active']}
+      >
+        <span>{item.label}</span>
+        <span>→</span>
+      </a>
+    ))}
+    <a href="/search/" class:list={['ph27-drawer-link', activePath === '/search/' && 'is-active']}>
+      <span>全站检索</span>
+      <span>⌕</span>
+    </a>
+    <a
+      href={SITE_CONFIG.telegram.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ph27-drawer-link"
+    >
+      <span>Telegram {SITE_CONFIG.telegram.handle}</span>
+      <span>↗</span>
+    </a>
+  </nav>
+</aside>
+
+<script>
+  const initDrawer = () => {
+    const toggle = document.getElementById('ph27-drawer-toggle');
+    const closeBtn = document.getElementById('ph27-drawer-close');
+    const drawer = document.getElementById('ph27-mobile-drawer');
+    const backdrop = document.getElementById('ph27-drawer-backdrop');
+    if (!toggle || !drawer || !backdrop || toggle.dataset.bound === '1') return;
+    toggle.dataset.bound = '1';
+
+    const setOpen = (open: boolean) => {
+      drawer.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+    };
+
+    toggle.addEventListener('click', () => {
+      const next = !drawer.classList.contains('is-open');
+      setOpen(next);
+    });
+    closeBtn?.addEventListener('click', () => setOpen(false));
+    backdrop.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+  };
+  initDrawer();
+  document.addEventListener('astro:page-load', initDrawer);
+</script>

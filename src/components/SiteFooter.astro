@@ -1,0 +1,63 @@
+---
+import BrandMark from '@/components/BrandMark.astro';
+import { SITE_CONFIG } from '@/data/site-config';
+import { FOOTER_SECTIONS } from '@/data/navigation';
+---
+
+<footer class="ph27-footer">
+  <div class="ph27-container">
+    <div class="ph27-footer-top">
+      <div class="ph27-footer-brand">
+        <div class="ph27-footer-brand-row">
+          <BrandMark size={34} variant="dark" decorative={true} />
+          <span class="ph27-footer-brand-name">{SITE_CONFIG.siteName}</span>
+        </div>
+        <p class="ph27-footer-summary">
+          专注中文机场排行榜、20家核心品牌独立建档、78档参考套餐单GB成本精算与客户端配置指南。商业锁榜排位与实测连通数据严格区分标注；{SITE_CONFIG.disclosureText}
+        </p>
+      </div>
+
+      <div class="ph27-footer-tg">
+        <span class="ph27-footer-tg-label">官方唯一 Telegram 联络入口</span>
+        <a
+          class="ph27-footer-tg-link"
+          href={SITE_CONFIG.telegram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Telegram {SITE_CONFIG.telegram.handle}</span>
+          <span>↗</span>
+        </a>
+        <span class="ph27-footer-note">用于资费变更勘误反馈与商务联络</span>
+      </div>
+    </div>
+
+    <div class="ph27-footer-grid" aria-label="页脚栏目导航">
+      {FOOTER_SECTIONS.map((sec) => (
+        <section class="ph27-footer-col" data-footer-section aria-labelledby={`footer-sec-${sec.id}`}>
+          <h2 id={`footer-sec-${sec.id}`} class="ph27-footer-col-title">
+            {sec.title}
+          </h2>
+          <ul class="ph27-footer-list">
+            {sec.links.map((lnk) => (
+              <li>
+                {lnk.isExternal ? (
+                  <a href={lnk.href} target="_blank" rel="noopener noreferrer">
+                    {lnk.label} ↗
+                  </a>
+                ) : (
+                  <a href={lnk.href}>{lnk.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="ph27-footer-bottom">
+      <span>{SITE_CONFIG.copyrightText}</span>
+      <span>数据基准日期：{SITE_CONFIG.baselineUpdatedAt} · 核心 20 强 / 历史归档 23 家隔离</span>
+    </div>
+  </div>
+</footer>

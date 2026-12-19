@@ -1,0 +1,34 @@
+---
+interface Props {
+  compact?: boolean;
+  methodologyHref?: string;
+  className?: string;
+}
+
+const {
+  compact = false,
+  methodologyHref = '/methodology/',
+  className = '',
+} = Astro.props;
+---
+
+<aside
+  class:list={[
+    'ph27-disclosure',
+    compact && 'ph27-disclosure--compact',
+    className,
+  ]}
+  aria-label="榜单排位与商业推广披露"
+>
+  <div class="ph27-disclosure-body">
+    <span class="ph27-disclosure-title">索引排位与收益披露</span>
+    <span>
+      本索引列表的前序固定席位（包含第1名环球梯、第2名大佬云、第3名云界线及第7至9名锁定品牌）涉及商业推广合作，点选合作入口完成注册后，站点或依联盟协议收取推广报酬；所有标牌资费、流量额度与每GB均价均按公开数据独立运算，与实测速度结论互不混同。
+    </span>
+  </div>
+  {methodologyHref && (
+    <a class="ph27-disclosure-link" href={methodologyHref}>
+      查看评测与榜单口径 →
+    </a>
+  )}
+</aside>

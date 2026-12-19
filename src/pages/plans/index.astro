@@ -1,0 +1,191 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import { getAllPlansWithBrand, getSsotSummary } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildBreadcrumbJsonLd,
+  buildDatasetJsonLd,
+} from '@/lib/seo';
+
+const plans = getAllPlansWithBrand();
+const summary = getSsotSummary();
+
+const cycleLabels: Record<string, string> = {
+  monthly: '月度循环',
+  annual: '年度分期',
+  onetime: '长效买断',
+  custom: '弹性年包',
+};
+
+const pageTitle = '78 档机场套餐价格数据库与单 GB 成本榜 — 机场排行2027';
+const pageDesc =
+  '汇总机场排行2027 全站 20 家核心品牌共 78 档参考套餐，支持按月付/年付/不限时周期与预算实时过滤，自动折算每 GB 流量单价。';
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: pageTitle,
+    description: pageDesc,
+    url: '/plans/',
+    type: 'CollectionPage',
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '78 档资费全量表', href: '/plans/' },
+  ]),
+  buildDatasetJsonLd({
+    name: '2027 机场排行 78 档参考资费数据集',
+    description: pageDesc,
+    url: '/plans/',
+  }),
+];
+---
+
+<Ph27Layout title={pageTitle} description={pageDesc} canonicalPath="/plans/" activePath="/plans/" schemas={schemas}>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>78 档资费全量表</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-page-hero">
+        <span class="ph27-section-eyebrow">PH27 · 78 档资费台账</span>
+        <h1 class="ph27-page-title">全站 78 档机场套餐价格与单 GB 折算总表</h1>
+        <p class="ph27-page-subtitle">
+          按统一指标汇编 {summary.brandCount} 家现役品牌共计 {summary.planCount} 档方案（核定基准 2026-12），当前全库入门月付低至 ¥{summary.minMonthlyPriceAcrossAll}、年付入门 ¥{summary.minAnnualPriceAcrossAll}、最低每 GB 均价 ¥{summary.minUnitPriceAcrossAll.toFixed(3)}。
+        </p>
+      </div>
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <DisclosureBanner compact={true} />
+    </section>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-toolbar">
+        <label class="ph27-field-inline">
+          <span>计费周期：</span>
+          <select id="ph27-plan-cycle" class="ph27-select">
+            <option value="all">全部 78 档</option>
+            <option value="monthly">月付套餐</option>
+            <option value="annual">年付套餐（月度重置）</option>
+            <option value="onetime">一次性不限时包</option>
+            <option value="custom">弹性全年总量包</option>
+          </select>
+        </label>
+
+        <label class="ph27-field-inline">
+          <span>标价上限：</span>
+          <select id="ph27-plan-budget" class="ph27-select">
+            <option value="9999">不限预算</option>
+            <option value="25">≤ ¥25</option>
+            <option value="50">≤ ¥50</option>
+            <option value="100">≤ ¥100</option>
+          </select>
+        </label>
+
+        <a href="/tools/calculator/" class="ph27-btn ph27-btn-primary">按月消耗流量精算 →</a>
+      </div>
+
+      <div class="ph27-table-wrap">
+        <table class="ph27-table" id="ph27-plans-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>服务商</th>
+              <th>方案称号</th>
+              <th>周期</th>
+              <th>标牌价</th>
+              <th>折算总流量</th>
+              <th>每GB均价</th>
+              <th>折扣口令</th>
+              <th>直达</th>
+            </tr>
+          </thead>
+          <tbody>
+            {plans.map((p) => (
+              <tr data-cycle={p.cycle} data-price={String(p.priceCny)}>
+                <td class="ph27-mono">#{String(p.rank).padStart(2, '0')}</td>
+                <td>
+                  <a href={`/brands/${p.brandSlug}/`} style="font-weight:700;color:var(--ph27-ink);text-decoration:none;">
+                    {p.brandName}
+                  </a>
+                </td>
+                <td>{p.name}</td>
+                <td><span class="ph27-badge ph27-badge--mono">{cycleLabels[p.cycle]}</span></td>
+                <td class="ph27-mono">¥{p.priceCny}</td>
+                <td class="ph27-mono">{p.effectiveTotalGb} GB</td>
+                <td class="ph27-mono">¥{p.unitPriceCnyPerGb.toFixed(3)}</td>
+                <td>{p.promoCode ? <code class="ph27-code-pill">{p.promoCode}</code> : '—'}</td>
+                <td>
+                  <a
+                    href={p.affiliateUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="ph27-btn ph27-btn-sm ph27-btn-outline"
+                  >
+                    注册 ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
+
+      <div class="ph27-grid-3" style="margin-top:24px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">一、十元至二十元轻量门槛区间的取舍逻辑</h2>
+          <p>
+            低门槛入口档位并不意味着单一标准：部分方案主打低总价快速验证节点可用性（例如月付十元以下的小额度尝鲜包），另一些则以十九元至二十二元提供百 GB 级常规配额。若您的日常使用主要集中在网页检索、即时通讯与开发文档拉取，建议直接对比每月实际刚需流量，避免为用不完的溢价冗余配额埋单。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">二、年度合约与月度续订之间的资金与容错平衡</h2>
+          <p>
+            把全年费用分摊到每个结算周期后，多数品牌的年度合约能把单月持有成本压低到十元以内，显著拉低长期每 GB 支出。但在首月接入陌生机场时，先采购一周期的月度循环档位观察本地宽带晚高峰连通情况，确认线路稳定后再切换年度周期，远比一次性锁定整年合约更稳妥。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">三、长效买断流量池作为双线容灾的核心价值</h2>
+          <p>
+            买断制流量池在结算设计上不设月度到期清零线，虽然表面折算到每 GB 的标价通常高于大流量月付档，却能够把低频访问或主线路临时波动时的备用损耗降到最低。将一只小额买断池配置在客户端备用分组内，遇到主力机场节点例行维护时即可零中断接管关键工作流。
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</Ph27Layout>
+
+<script>
+  const bindPlansFilter = () => {
+    const cycleSel = document.getElementById('ph27-plan-cycle') as HTMLSelectElement | null;
+    const budgetSel = document.getElementById('ph27-plan-budget') as HTMLSelectElement | null;
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#ph27-plans-table tbody tr');
+    if (!cycleSel || !budgetSel || !rows.length || cycleSel.dataset.bound === '1') return;
+    cycleSel.dataset.bound = '1';
+
+    const apply = () => {
+      const cy = cycleSel.value;
+      const maxP = Number(budgetSel.value || 9999);
+      rows.forEach((r) => {
+        const matchCycle = cy === 'all' || r.dataset.cycle === cy;
+        const matchPrice = Number(r.dataset.price || 0) <= maxP;
+        r.style.display = matchCycle && matchPrice ? '' : 'none';
+      });
+    };
+
+    cycleSel.addEventListener('change', apply);
+    budgetSel.addEventListener('change', apply);
+  };
+  bindPlansFilter();
+  document.addEventListener('astro:page-load', bindPlansFilter);
+</script>

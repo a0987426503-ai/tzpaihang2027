@@ -1,0 +1,820 @@
+/* ==========================================================================
+   机场排行2027 (tizipaihang2027.click)
+   Component Library: Cards, Tables, Promo Pill, FAQ, Disclosure, Workbench
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Buttons & Interactive Pills (>=40px touch height)
+   -------------------------------------------------------------------------- */
+.ph27-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--ph27-radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--ph27-dur-fast) var(--ph27-ease), border-color var(--ph27-dur-fast) var(--ph27-ease), color var(--ph27-dur-fast) var(--ph27-ease), transform var(--ph27-dur-fast) var(--ph27-ease);
+  white-space: nowrap;
+}
+
+.ph27-btn:active {
+  transform: translateY(1px);
+}
+
+.ph27-btn-primary {
+  background: var(--ph27-cobalt);
+  color: #FFFFFF;
+}
+
+.ph27-btn-primary:hover {
+  background: var(--ph27-cobalt-dark);
+  color: #FFFFFF;
+}
+
+.ph27-btn-vermilion {
+  background: var(--ph27-vermilion);
+  color: #FFFFFF;
+}
+
+.ph27-btn-vermilion:hover {
+  background: var(--ph27-vermilion-dark);
+  color: #FFFFFF;
+}
+
+.ph27-btn-outline {
+  background: var(--ph27-surface);
+  color: var(--ph27-ink);
+  border-color: var(--ph27-line-strong);
+}
+
+.ph27-btn-outline:hover {
+  background: var(--ph27-mist);
+  border-color: var(--ph27-ink-2);
+  color: var(--ph27-ink);
+}
+
+.ph27-btn-soft {
+  background: var(--ph27-cobalt-soft);
+  color: var(--ph27-cobalt-dark);
+  border-color: var(--ph27-cobalt-border);
+}
+
+.ph27-btn-soft:hover {
+  background: var(--ph27-cobalt);
+  color: #FFFFFF;
+  border-color: var(--ph27-cobalt);
+}
+
+.ph27-btn-block {
+  width: 100%;
+}
+
+/* Badges */
+.ph27-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--ph27-radius-xs);
+  font-size: var(--ph27-text-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.ph27-badge-vermilion {
+  background: var(--ph27-vermilion-soft);
+  color: var(--ph27-vermilion-dark);
+  border-color: var(--ph27-vermilion-border);
+}
+
+.ph27-badge-cobalt {
+  background: var(--ph27-cobalt-soft);
+  color: var(--ph27-cobalt-dark);
+  border-color: var(--ph27-cobalt-border);
+}
+
+.ph27-badge-emerald {
+  background: var(--ph27-emerald-soft);
+  color: var(--ph27-emerald);
+  border-color: var(--ph27-emerald-border);
+}
+
+.ph27-badge-amber {
+  background: var(--ph27-amber-soft);
+  color: var(--ph27-amber);
+  border-color: var(--ph27-amber-border);
+}
+
+.ph27-badge-slate {
+  background: var(--ph27-slate-soft);
+  color: var(--ph27-slate-badge);
+  border-color: var(--ph27-line);
+}
+
+/* --------------------------------------------------------------------------
+   2. Cards & Podium Units
+   -------------------------------------------------------------------------- */
+.ph27-card {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+  padding: 18px;
+  box-shadow: var(--ph27-shadow-xs);
+  min-width: 0;
+}
+
+.ph27-card--interactive {
+  transition: border-color var(--ph27-dur-fast) var(--ph27-ease), box-shadow var(--ph27-dur-fast) var(--ph27-ease), transform var(--ph27-dur-fast) var(--ph27-ease);
+}
+
+.ph27-card--interactive:hover {
+  border-color: var(--ph27-cobalt);
+  box-shadow: var(--ph27-shadow-md);
+  transform: translateY(-2px);
+}
+
+.ph27-card-rank1 {
+  border-color: var(--ph27-vermilion-border);
+  border-left: 4px solid var(--ph27-vermilion);
+}
+
+.ph27-card-podium {
+  border-top: 3px solid var(--ph27-cobalt);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ph27-brand-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ph27-brand-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ph27-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--ph27-radius-xs);
+  background: var(--ph27-obsidian);
+  color: #FFFFFF;
+  font-family: var(--ph27-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ph27-text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ph27-rank-num--first {
+  background: var(--ph27-vermilion);
+}
+
+.ph27-rank-num--top3 {
+  background: var(--ph27-cobalt);
+}
+
+.ph27-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ph27-kv-item {
+  background: var(--ph27-canvas);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-xs);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.ph27-kv-label {
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-ink-3);
+}
+
+.ph27-kv-val {
+  font-family: var(--ph27-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  color: var(--ph27-ink);
+  margin-top: 2px;
+}
+
+.ph27-article-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ph27-article-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ph27-article-card-title a {
+  color: var(--ph27-ink);
+  text-decoration: none;
+}
+
+.ph27-article-card-title a:hover {
+  color: var(--ph27-cobalt);
+  text-decoration: underline;
+}
+
+.ph27-article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   3. Precision Index Table (with 320px Safe Scroll Wrapper)
+   -------------------------------------------------------------------------- */
+.ph27-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+  box-shadow: var(--ph27-shadow-xs);
+}
+
+.ph27-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ph27-text-sm);
+  text-align: left;
+  min-width: 680px;
+}
+
+.ph27-table thead th {
+  background: var(--ph27-mist);
+  color: var(--ph27-ink);
+  font-size: var(--ph27-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ph27-line);
+  white-space: nowrap;
+}
+
+.ph27-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ph27-line);
+  vertical-align: middle;
+  color: var(--ph27-ink-2);
+}
+
+.ph27-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ph27-table tbody tr:hover {
+  background: var(--ph27-canvas);
+}
+
+.ph27-table tbody tr.is-rank1 {
+  background: var(--ph27-vermilion-soft);
+}
+
+.ph27-table tbody tr.is-rank1:hover {
+  background: #FFECE0;
+}
+
+.ph27-table-brand {
+  font-weight: 700;
+  color: var(--ph27-ink);
+  text-decoration: none;
+}
+
+.ph27-table-brand:hover {
+  color: var(--ph27-cobalt);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   4. Promo Action Card & Clipboard Copy Pill
+   -------------------------------------------------------------------------- */
+.ph27-promo-card {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-cobalt-border);
+  border-radius: var(--ph27-radius-md);
+  padding: 18px;
+  box-shadow: var(--ph27-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ph27-promo-card--vermilion {
+  border-color: var(--ph27-vermilion-border);
+  background: linear-gradient(180deg, var(--ph27-vermilion-soft) 0%, #FFFFFF 45%);
+}
+
+.ph27-promo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ph27-promo-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--ph27-ink);
+}
+
+.ph27-promo-price {
+  font-family: var(--ph27-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  color: var(--ph27-vermilion-dark);
+}
+
+.ph27-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ph27-promo-code-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 6px 4px 12px;
+  background: var(--ph27-canvas);
+  border: 1px dashed var(--ph27-line-strong);
+  border-radius: var(--ph27-radius-sm);
+  max-width: 100%;
+}
+
+.ph27-promo-code-text {
+  font-family: var(--ph27-font-mono);
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  color: var(--ph27-ink);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.ph27-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--ph27-radius-xs);
+  border: 1px solid var(--ph27-cobalt-border);
+  background: var(--ph27-cobalt-soft);
+  color: var(--ph27-cobalt-dark);
+  font-size: var(--ph27-text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ph27-copy-btn:hover {
+  background: var(--ph27-cobalt);
+  color: #FFFFFF;
+}
+
+.ph27-copy-btn.is-copied {
+  background: var(--ph27-emerald-soft);
+  border-color: var(--ph27-emerald-border);
+  color: var(--ph27-emerald);
+}
+
+.ph27-copy-feedback {
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-emerald);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.ph27-promo-note {
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-ink-2);
+}
+
+.ph27-promo-disclosure {
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-ink-3);
+  padding-top: 8px;
+  border-top: 1px solid var(--ph27-line);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   5. Disclosure Banner
+   -------------------------------------------------------------------------- */
+.ph27-disclosure {
+  background: var(--ph27-mist);
+  border: 1px solid var(--ph27-line);
+  border-left: 4px solid var(--ph27-cobalt);
+  border-radius: var(--ph27-radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ph27-disclosure--compact {
+  padding: 10px 14px;
+}
+
+.ph27-disclosure-body {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: var(--ph27-text-xs);
+  color: var(--ph27-ink-2);
+  line-height: 1.6;
+}
+
+.ph27-disclosure-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ph27-ink);
+  margin-right: 6px;
+}
+
+.ph27-disclosure-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--ph27-radius-sm);
+  border: 1px solid var(--ph27-line-strong);
+  background: var(--ph27-surface);
+  color: var(--ph27-ink);
+  font-size: var(--ph27-text-xs);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ph27-disclosure-link:hover {
+  border-color: var(--ph27-cobalt);
+  color: var(--ph27-cobalt-dark);
+}
+
+/* --------------------------------------------------------------------------
+   6. FAQ Accordion Panel (Matches FAQPage JSON-LD 1:1)
+   -------------------------------------------------------------------------- */
+.ph27-faq-panel {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: var(--ph27-shadow-xs);
+}
+
+.ph27-faq-head {
+  margin-bottom: 16px;
+}
+
+.ph27-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ph27-faq-item {
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-sm);
+  background: var(--ph27-canvas);
+  transition: border-color var(--ph27-dur-fast) var(--ph27-ease);
+}
+
+.ph27-faq-item[open] {
+  background: var(--ph27-surface);
+  border-color: var(--ph27-cobalt-border);
+}
+
+.ph27-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 16px;
+  font-size: var(--ph27-text-base);
+  font-weight: 700;
+  color: var(--ph27-ink);
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.45;
+}
+
+.ph27-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.ph27-faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ph27-radius-xs);
+  background: var(--ph27-mist);
+  color: var(--ph27-ink-2);
+  font-family: var(--ph27-font-mono);
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform var(--ph27-dur-fast) var(--ph27-ease), background var(--ph27-dur-fast) var(--ph27-ease);
+}
+
+.ph27-faq-item[open] .ph27-faq-icon {
+  background: var(--ph27-cobalt-soft);
+  color: var(--ph27-cobalt-dark);
+  transform: rotate(45deg);
+}
+
+.ph27-faq-ans {
+  padding: 0 16px 16px;
+  font-size: var(--ph27-text-sm);
+  color: var(--ph27-ink-2);
+  line-height: 1.7;
+  border-top: 1px solid var(--ph27-line);
+  padding-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Filter Bars & Interactive Workbench Panels
+   -------------------------------------------------------------------------- */
+.ph27-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.ph27-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ph27-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--ph27-radius-pill);
+  border: 1px solid var(--ph27-line);
+  background: var(--ph27-canvas);
+  color: var(--ph27-ink-2);
+  font-size: var(--ph27-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--ph27-dur-fast) var(--ph27-ease);
+}
+
+.ph27-chip:hover {
+  border-color: var(--ph27-cobalt);
+  color: var(--ph27-cobalt-dark);
+}
+
+.ph27-chip.is-active,
+.ph27-chip[aria-pressed="true"] {
+  background: var(--ph27-cobalt);
+  border-color: var(--ph27-cobalt);
+  color: #FFFFFF;
+}
+
+.ph27-input,
+.ph27-select {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--ph27-radius-sm);
+  border: 1px solid var(--ph27-line-strong);
+  background: var(--ph27-surface);
+  color: var(--ph27-ink);
+  font-size: var(--ph27-text-sm);
+  max-width: 100%;
+}
+
+.ph27-input:focus,
+.ph27-select:focus {
+  border-color: var(--ph27-cobalt);
+  outline: 2px solid var(--ph27-cobalt-soft);
+}
+
+/* Tool Workbench */
+.ph27-workbench {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-lg);
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: var(--ph27-shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+
+.ph27-workbench > * {
+  min-width: 0;
+}
+
+.ph27-workbench-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--ph27-canvas);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+}
+
+.ph27-workbench-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ph27-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  color: var(--ph27-ink);
+  margin-bottom: 6px;
+}
+
+.ph27-slider {
+  width: 100%;
+  accent-color: var(--ph27-cobalt);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.ph27-meter-track {
+  width: 100%;
+  height: 8px;
+  background: var(--ph27-mist);
+  border-radius: var(--ph27-radius-pill);
+  overflow: hidden;
+}
+
+.ph27-meter-fill {
+  height: 100%;
+  background: var(--ph27-cobalt);
+  border-radius: var(--ph27-radius-pill);
+}
+
+.ph27-meter-fill--vermilion {
+  background: var(--ph27-vermilion);
+}
+
+/* --------------------------------------------------------------------------
+   8. Answer Box, Callouts, TOC & Pagination
+   -------------------------------------------------------------------------- */
+.ph27-answer-box {
+  background: var(--ph27-cobalt-soft);
+  border: 1px solid var(--ph27-cobalt-border);
+  border-left: 4px solid var(--ph27-cobalt);
+  border-radius: var(--ph27-radius-md);
+  padding: 16px 18px;
+  font-size: var(--ph27-text-sm);
+  color: var(--ph27-ink);
+  line-height: 1.65;
+}
+
+.ph27-callout {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-left: 4px solid var(--ph27-vermilion);
+  border-radius: var(--ph27-radius-md);
+  padding: 14px 16px;
+  font-size: var(--ph27-text-sm);
+  color: var(--ph27-ink-2);
+}
+
+.ph27-toc {
+  background: var(--ph27-surface);
+  border: 1px solid var(--ph27-line);
+  border-radius: var(--ph27-radius-md);
+  padding: 16px;
+}
+
+.ph27-toc-title {
+  font-size: var(--ph27-text-sm);
+  font-weight: 800;
+  color: var(--ph27-ink);
+  margin-bottom: 10px;
+}
+
+.ph27-toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ph27-toc-list a {
+  display: block;
+  padding: 4px 0;
+  font-size: var(--ph27-text-sm);
+  color: var(--ph27-ink-2);
+  text-decoration: none;
+}
+
+.ph27-toc-list a:hover {
+  color: var(--ph27-cobalt);
+  text-decoration: underline;
+}
+
+.ph27-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ph27-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--ph27-radius-sm);
+  border: 1px solid var(--ph27-line);
+  background: var(--ph27-surface);
+  color: var(--ph27-ink);
+  font-family: var(--ph27-font-mono);
+  font-size: var(--ph27-text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ph27-page-btn:hover {
+  border-color: var(--ph27-cobalt);
+  color: var(--ph27-cobalt-dark);
+}
+
+.ph27-page-btn.is-current {
+  background: var(--ph27-cobalt);
+  border-color: var(--ph27-cobalt);
+  color: #FFFFFF;
+}
+
+@media (max-width: 860px) {
+  .ph27-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

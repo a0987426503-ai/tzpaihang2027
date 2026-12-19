@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tizipaihang2027.click/sitemap-index.xml
