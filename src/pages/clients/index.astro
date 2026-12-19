@@ -8,9 +8,9 @@ import {
   buildBreadcrumbJsonLd,
 } from '@/lib/seo';
 
-const pageTitle = '八大主流代理客户端安装、订阅导入与排错指南 — 机场排行2027';
+const pageTitle = '八大主流代理客户端架构选型、订阅配置与排障手册 — 机场排行2027';
 const pageDesc =
-  '整理 Clash Verge Rev、Mihomo、FlClash、Shadowrocket、Stash、v2rayN、v2rayNG 与 sing-box 八大客户端的平台适配、导入步骤及常见排错要点。';
+  '从底层转发核心、路由规则引擎、用户态虚拟网卡到时钟同步校验，系统梳理八款主流代理客户端的部署方式与常见排障准则。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -23,7 +23,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '主流客户端指南', href: '/clients/' },
+    { name: '客户端架构指南', href: '/clients/' },
   ]),
 ];
 ---
@@ -33,15 +33,15 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <span>客户端与软件指南</span>
+      <span>客户端架构指南</span>
     </nav>
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">PH27 · 客户端选型与导入手册</span>
-        <h1 class="ph27-page-title">八大主流代理客户端导入与排错指南</h1>
+        <span class="ph27-section-eyebrow">PH27 · CLIENT ARCHITECTURE &amp; DIAGNOSTICS</span>
+        <h1 class="ph27-page-title">八大代理客户端底层架构与工程排障手册</h1>
         <p class="ph27-page-subtitle">
-          不同操作系统与协议栈对客户端内核的要求各有侧重。本页汇总八款主流客户端的内核机制、订阅导入方式与系统时间/TUN 模式避坑建议，不预设未经验证的特定品牌兼容结论。
+          不同操作系统网络栈与加密传输封装对转发引擎提出了差异化要求。本手册依据开源内核演化脉络、规则覆写机制与本地排障实务展开客观梳理，不绑架任何未经当地实测的兼容结论。
         </p>
       </div>
     </section>
@@ -49,30 +49,45 @@ const schemas = [
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-grid-2" style="margin-bottom:18px;">
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">客户端选型基本准则：先核对内核，再选图形壳</h2>
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">内核先行原则：图形外壳之外的真正分水岭</h2>
           <p>
-            决定机场订阅导入成功率和分流准确性的底层要素并非软件界面皮肤，而是背后驱动的代理核心（如 Mihomo、Xray-core 或 sing-box）。在为新设备安装软件之前，应先确认机场后台面板下发的订阅格式属于通用 Clash YAML、原始节点 URI 还是新兴 JSON 规范，再挑选原生对应内核的发行版本，才能减少节点解析失败或规则不生效的排错开销。
+            决定远端配置能否成功解析以及域名分流策略是否精准命中的关键，往往不在于图形界面按钮如何排布，而在于背后承载数据包转发的底层路由引擎。动手安装任何新终端之前，请先在服务商后台核实其默认下发的是通用规则文本、单节点分享串还是新一代结构化配置格式，随后挑选原生契合该解析规范的发行分支，即可省去大量转译折腾成本。
           </p>
         </article>
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">系统代理、虚拟网卡（TUN）与时钟同步三大排错前置项</h2>
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">接管模式、Fake-IP 状态机与授时同步三项排查底线</h2>
           <p>
-            日常遇到“订阅更新成功却无法访问境外网页”时，超过八成故障集中在本地环境：桌面终端软件或游戏进程往往绕过系统代理，需要改用虚拟网卡全局接管；而加密握手对设备系统时钟极为敏感，电脑或手机时间若偏离标准时间超过半分钟，便会引发大面积加密超时报错。逐项排查这三处后再切换节点测试，往往能快速恢复连通。
+            遇到“面板配置同步正常、网页却始终卡死转圈”的状况时，十有八九源自本机环境阻塞：其一，命令行编译工具与特定桌面程序常常忽略常规环境代理变量，须借助用户态虚拟网络适配器实施全量链路接管；其二，现代加密算法自带严格防重放时间窗口，若设备本地钟表与协调世界时产生较大错位，握手阶段便会被远端节点直接拒收；其三，留意清理缓存中的旧版域名映射记录并关闭互斥残留服务。
+          </p>
+        </article>
+      </div>
+
+      <div class="ph27-grid-2" style="margin-bottom:18px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">规则求值序列与地址映射池：为何分流偶尔失准</h2>
+          <p>
+            规则引擎收到出站请求时严格遵循自上而下的短路匹配秩序：精确域名优先于后缀通配，继而校验本地地理地址库，最终兜底落入默认策略组。当开启虚假地址映射机制时，内核向本机应用快速回传保留试验网段内的临时虚地址并同步记录域名映射表，免去本地多次跨境域名查询往返；倘若某些原生程序直接硬编码目标地址而跳过域名请求，则需配合流量嗅探还原原始主机名方能精准分流。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">虚拟网卡环路防呆与双栈套接字切换细节</h2>
+          <p>
+            启用全域虚拟网卡接管后，所有流量都会被注入虚拟接口再经路由内核转发；假如未能正确绑定物理出口网卡或未排除出站服务端自身地址，数据包便会在本地协议栈内部反复回环直至耗尽句柄。笔记本在公司有线网口与随身热点间切换时，开启自动嗅探默认物理网卡并在断开前主动重置旧连接，能大幅减少网页半截卡死与套接字挂起现象。
           </p>
         </article>
       </div>
 
       <article class="ph27-card ph27-prose" style="margin-bottom:18px;">
-        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">八大主流客户端特性与订阅格式速查对比</h2>
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">八款主流代理工具架构特性速览矩阵</h2>
         <div class="ph27-table-wrap" style="margin-top:10px;">
           <table class="ph27-table">
             <thead>
               <tr>
-                <th>客户端</th>
-                <th>内核生态</th>
-                <th>常见订阅格式</th>
-                <th>主力适用平台</th>
-                <th>上手维护难度</th>
+                <th>工具名称</th>
+                <th>核心调度机制</th>
+                <th>传输栈架构特性</th>
+                <th>部署宿主生态</th>
+                <th>定位分类</th>
               </tr>
             </thead>
             <tbody>
@@ -80,8 +95,8 @@ const schemas = [
                 <tr>
                   <td><strong>{c.name}</strong></td>
                   <td class="ph27-mono">{c.coreKernel}</td>
-                  <td>{c.supportedProtocols.slice(0, 3).join(' / ')}</td>
-                  <td>{c.platforms.slice(0, 3).join(' / ')}</td>
+                  <td>{c.supportedProtocols.slice(0, 2).join(' · ')}</td>
+                  <td>{c.platforms.join(' · ')}</td>
                   <td>{c.category}</td>
                 </tr>
               ))}
@@ -95,15 +110,15 @@ const schemas = [
           <article class="ph27-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span class="ph27-badge ph27-badge--emerald">{c.category}</span>
-              <span class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{c.platforms.join(' / ')}</span>
+              <span class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{c.platforms.join(' · ')}</span>
             </div>
             <h2 style="font-size:1.2rem;font-weight:800;margin-top:8px;">{c.name}</h2>
             <p class="ph27-card-copy">{c.overview}</p>
             <div class="ph27-prose" style="font-size:0.875rem;">
-              <p><strong>内核与协议：</strong>{c.coreKernel}（{c.supportedProtocols.join(' / ')}）</p>
-              <p style="margin-top:6px;"><strong>订阅导入：</strong>{c.importMethod}</p>
-              <p style="margin-top:6px;"><strong>适用人群：</strong>{c.recommendedUseCase}</p>
-              <p style="margin-top:8px;"><strong>常见排错要点：</strong></p>
+              <p><strong>调度内核与传输栈：</strong>{c.coreKernel}（{c.supportedProtocols.join(' · ')}）</p>
+              <p style="margin-top:6px;"><strong>配置接入步骤：</strong>{c.importMethod}</p>
+              <p style="margin-top:6px;"><strong>高频适用环境：</strong>{c.recommendedUseCase}</p>
+              <p style="margin-top:8px;"><strong>工程排障要点：</strong></p>
               <ul class="ph27-bullet-list">
                 {c.troubleshootingFocus.map((tf) => <li>{tf}</li>)}
               </ul>

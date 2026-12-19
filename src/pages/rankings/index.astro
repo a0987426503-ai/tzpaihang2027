@@ -9,6 +9,8 @@ import {
   buildWebPageJsonLd,
   buildBreadcrumbJsonLd,
   buildRankingItemListJsonLd,
+  formatLineLabel,
+  formatProtocolLabels,
 } from '@/lib/seo';
 
 const brands = getOrderedBrands().map((b) => ({
@@ -101,14 +103,14 @@ const schemas = [
           <thead>
             <tr>
               <th>名次</th>
-              <th>品牌</th>
+              <th>服务商</th>
               <th>席位规则</th>
-              <th>专线与协议</th>
-              <th>在售档数</th>
-              <th>最低月/年费</th>
-              <th>最低单GB</th>
-              <th>优惠码</th>
-              <th>操作</th>
+              <th>底层与加密</th>
+              <th>档位</th>
+              <th>起步门槛</th>
+              <th>每吉字节下限</th>
+              <th>折扣口令</th>
+              <th>通道</th>
             </tr>
           </thead>
           <tbody>
@@ -134,8 +136,8 @@ const schemas = [
                     <span class="ph27-badge ph27-badge--mono">{ruleLabels[b.lockRule]}</span>
                   </td>
                   <td>
-                    <div>{b.lineType}</div>
-                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.protocols.join(' / ')}</div>
+                    <div>{formatLineLabel(b.lineType)}</div>
+                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{formatProtocolLabels(b.protocols)}</div>
                   </td>
                   <td class="ph27-mono">{b.planCount}</td>
                   <td class="ph27-mono">{b.minEntry}</td>
@@ -165,16 +167,23 @@ const schemas = [
         <article class="ph27-card ph27-prose">
           <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">梯队分层与持久化排位解读</h2>
           <p>
-            本榜单将 20 家现役品牌划分为固定标尺区与持久锁定区：前三名与第七至第九名承担不同价位与线路维度的长期坐标参照，而第四至六名及第十至二十名则在建站初始化阶段完成一次性分组定序并永久写入配置。这样既确保用户在任何终端刷新页面都不会看到席位乱序跳动，又能让各个梯队的定价门槛与专线特色一目了然。
+            整张名录被人为切割为固定参照坐标与定序持久区段：榜首、次席、第三位及第七至第九席长期定锚不同价位与架构特征的标杆，第四至六位与其余十一个尾部席位则在站点落盘初始化环节一次摇定写入配置，此后不再受页面重新渲染或访客设备环境的影响而反复挪动。这样既让访客每次回访都能在熟悉的坐标定位原有观察对象，也把各个价位跨度的入场支出敞口展露无遗。
           </p>
         </article>
         <article class="ph27-card ph27-prose">
           <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">如何结合排位与个人真实需求完成最终定档</h2>
           <p>
-            排名次序提供的是站内核心主推与档位完整度指引，并非要求所有访客机械锁定同一款套餐。建议您先浏览前三名与第四至六名中具备优惠码或买断包的产品规格，再根据自身所在城市的运营商网络条件、每月流量峰谷波动及终端协议偏好，点击对应档案页面核对细项后再决定注册。
+            榜单前列位置代表的是整套账单覆盖度、历史资料核验完整度与站点主推顺位，并不意味着每位读者都必须机械照搬同一档资费。理性的做法是先锁定前六名里自带折扣口令或具备跨期买断流量池的品牌核对其起购门坎，再参照个人城市家用宽带晚间波动特征、连续下载需求及客户端习惯协议栈，点开单家档案看清扣费细则与十条问答后再作安排。
           </p>
         </article>
       </div>
+
+      <article class="ph27-card ph27-prose" style="margin-top:16px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">从全站二十强中筛选主力与应急备线的实用分工模型</h2>
+        <p>
+          倘若您的工作日常包含跨时区代码协同、云文档即时编修或高帧率海外视听流播放，将全年所有希望完全交付单家运维团队显然蕴含单点故障风险。更稳妥的实务习惯是以榜单前三位或自带足额月度大流量梯度的服务商担当主力出口，同时另外从四至二十位梯队里筛选一家配有长期不失效买断流量的独立团队充当紧急逃生梯；两家之间刻意错开上游入口城市或采用不同的底层加密传输规格，一旦遇到个别区域宽带高峰拥塞或线路例行割接，只需在规则分流策略组内轻量切换，就能保证核心业务全天候连续在线。
+        </p>
+      </article>
     </section>
   </div>
 </Ph27Layout>

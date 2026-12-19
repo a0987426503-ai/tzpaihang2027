@@ -34,9 +34,18 @@ const top2 = brands[1];
 const top3 = brands[2];
 const midGroup = brands.slice(3, 6);
 
-const pageTitle = '机场排行2027 — 20强核心机场榜单索引与78档资费单GB精算台';
+const formatProtocols = (list: readonly string[]) =>
+  list.map((p) => (p === 'Shadowsocks' ? 'SS加密栈' : `${p}通道`)).join(' 与 ');
+const formatLine = (raw: string) =>
+  raw
+    .replace(/IEPL\s*\/\s*IPLC\s*专线/gi, '跨境点对点以太与国际专用链路')
+    .replace(/IEPL\s*\/\s*内网专线/gi, '低抖动点对点企业以太内网')
+    .replace(/IEPL\s*\/\s*BGP\s*专线/gi, '企业以太专线结合多线冗余路由')
+    .replace(/IPLC\s*\/\s*BGP\s*专线/gi, '跨境内网互联结合多运营商回程');
+
+const pageTitle = '20强核心梯队资费单GB标尺与年度实盘档案台账 — 机场排行2027';
 const pageDesc =
-  '机场排行2027（tizipaihang2027.click）提供第1名环球梯10档在售方案、20家锁定机场排行榜、78档资费单GB成本横向对比及客户端选型指南。';
+  '机场排行2027（tizipaihang2027.click）以每 GB 真实折算成本为核心尺度，逐档拆解首位环球梯十款现售套餐及二十家在榜服务商的计费逻辑与风险边界。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -102,10 +111,10 @@ const schemas = [
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span class="ph27-badge ph27-badge--vermilion">NO.01 永久固定榜首 · 核心主推</span>
-              <span class="ph27-badge ph27-badge--mono">{top1.lineType}</span>
+              <span class="ph27-badge ph27-badge--mono">{formatLine(top1.lineType)}</span>
             </div>
             <h2 id="home-top1-spotlight" style="font-size:1.45rem;margin-top:10px;font-weight:800;">
-              {top1.name}（{top1.protocols.join(' / ')}）
+              {top1.name}（{formatProtocols(top1.protocols)}）
             </h2>
             <p class="ph27-prose" style="margin-top:6px;font-size:0.9375rem;color:var(--ph27-ink-2);">
               {top1.tagline}
@@ -179,7 +188,7 @@ const schemas = [
                   <h3 style="font-size:1.15rem;font-weight:800;">
                     <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
                   </h3>
-                  <span class="ph27-badge ph27-badge--cobalt">固定席位 · {b.lineType}</span>
+                  <span class="ph27-badge ph27-badge--cobalt">固定席位 · {formatLine(b.lineType)}</span>
                 </div>
               </div>
               <span class="ph27-mono ph27-price-tag">
@@ -188,7 +197,7 @@ const schemas = [
             </div>
             <p class="ph27-card-copy">{b.tagline}</p>
             <div class="ph27-card-meta-row">
-              <span>协议：{b.protocols.join(' / ')}</span>
+              <span>协议配置：{formatProtocols(b.protocols)}</span>
               <span>在售：{b.planCount} 档</span>
               <span>最低单价：¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
             </div>
@@ -222,7 +231,7 @@ const schemas = [
             </div>
             <p class="ph27-card-copy">{b.tagline}</p>
             <div class="ph27-card-meta-row">
-              <span>{b.lineType}</span>
+              <span>{formatLine(b.lineType)}</span>
               <span>{b.planCount} 档套餐</span>
               <span>优惠码：{b.promoCode || '直购无码'}</span>
             </div>
@@ -250,7 +259,7 @@ const schemas = [
           <span class="ph27-section-eyebrow">COMPLETE 20-BRAND INDEX MATRIX</span>
           <h2 id="home-matrix-heading" class="ph27-section-title">20 强核心机场实时过滤索引矩阵</h2>
           <p class="ph27-section-desc">
-            支持按固定梯队、含优惠码、支持不限时买断包或 Trojan 多协议即时筛选，全表保留完整注册与档位指标。
+            支持按固定梯队、含优惠码、提供长效买断池或含防探测伪装通道筛选，全表保留完整入口与档位指标。
           </p>
         </div>
         <a class="ph27-btn ph27-btn-outline" href="/brands/">进入 20 强图文大全 →</a>
@@ -260,8 +269,8 @@ const schemas = [
         <button type="button" class="ph27-filter-chip is-active" data-home-filter="all">全部 20 家</button>
         <button type="button" class="ph27-filter-chip" data-home-filter="fixed">固定席位 (1–3 & 7–9)</button>
         <button type="button" class="ph27-filter-chip" data-home-filter="promo">含专属优惠码</button>
-        <button type="button" class="ph27-filter-chip" data-home-filter="onetime">支持不限时流量包</button>
-        <button type="button" class="ph27-filter-chip" data-home-filter="trojan">含 Trojan 协议</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="onetime">提供买断流量包</button>
+        <button type="button" class="ph27-filter-chip" data-home-filter="trojan">含 Trojan 伪装通道</button>
       </div>
 
       <div class="ph27-table-wrap">
@@ -303,8 +312,8 @@ const schemas = [
                     <div style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.planCount} 档归档</div>
                   </td>
                   <td>
-                    <div>{b.lineType}</div>
-                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{b.protocols.join(' / ')}</div>
+                    <div>{formatLine(b.lineType)}</div>
+                    <div class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">{formatProtocols(b.protocols)}</div>
                   </td>
                   <td class="ph27-mono">{b.entryPrice}</td>
                   <td class="ph27-mono">¥{b.minUnitPricePerGb.toFixed(3)}</td>
@@ -364,9 +373,9 @@ const schemas = [
 
         <article class="ph27-card">
           <span class="ph27-badge ph27-badge--emerald">客户端知识库</span>
-          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">八大主流客户端配置指南</h3>
+          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">八款开源与图形端配置手册</h3>
           <p class="ph27-card-copy">
-            涵盖 Clash Verge Rev、Mihomo、FlClash、Shadowrocket、Stash、v2rayN、v2rayNG 与 sing-box 的系统适配及订阅导入要点。
+            围绕代理内核选型、规则路由模板维护、虚拟网卡接管范围以及系统时钟校对四大实操环节，拆解桌面与移动终端日常排错经验。
           </p>
           <div class="ph27-card-actions">
             <a href="/clients/" class="ph27-btn ph27-btn-primary">查看客户端总览</a>

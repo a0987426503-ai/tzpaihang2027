@@ -9,6 +9,8 @@ import {
   buildWebPageJsonLd,
   buildBreadcrumbJsonLd,
   buildRankingItemListJsonLd,
+  formatLineLabel,
+  formatProtocolLabels,
 } from '@/lib/seo';
 
 const brands = getOrderedBrands().map((b) => ({
@@ -56,7 +58,7 @@ const schemas = [
         <span class="ph27-section-eyebrow">20 CORE BRAND PROFILES</span>
         <h1 class="ph27-page-title">20 家核心机场品牌档案与资费总览</h1>
         <p class="ph27-page-subtitle">
-          每家现役品牌均设有独立档案页面，统一呈现专线制式、协议栈、全档位参考资费与 10 条独立问答。早期 {HISTORICAL_23_ARCHIVE.totalArchivedCount} 家历史归档目录中的停运或旧款记录与本表严格隔离。
+          本名录完整归集现役 20 家服务商的档位细目、入口链路制式、核验折扣码及十问精解；早期沉淀的 {HISTORICAL_23_ARCHIVE.totalArchivedCount} 份历史存档名单严格置入独立冷备文件，不参与任何当期排位与成本演算。
         </p>
       </div>
     </section>
@@ -97,7 +99,7 @@ const schemas = [
                       <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
                     </h2>
                     <div style="font-size:0.75rem;color:var(--ph27-ink-3);">
-                      {b.lineType} · {b.protocols.join(' / ')}
+                      {formatLineLabel(b.lineType)} · {formatProtocolLabels(b.protocols)}
                     </div>
                   </div>
                 </div>
@@ -107,9 +109,9 @@ const schemas = [
               <p class="ph27-card-copy">{b.tagline}</p>
 
               <div class="ph27-card-meta-row">
-                <span>套餐：{b.planCount} 档</span>
-                <span>最低单价：¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
-                <span>优惠码：{b.promoCode || '直购免码'}</span>
+                <span>收录：{b.planCount} 档方案</span>
+                <span>每GB折算下限：¥{b.minUnitPricePerGb.toFixed(3)}</span>
+                <span>折扣口令：{b.promoCode || '无门槛直购'}</span>
               </div>
 
               <div class="ph27-card-actions">
@@ -126,6 +128,21 @@ const schemas = [
               <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
             </article>
         ))}
+      </div>
+
+      <div class="ph27-grid-2" style="margin-top:20px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">二十强阵营的价格带分化与容灾配对规律</h2>
+          <p>
+            横向审视全部二十家在榜服务商的阶梯报价表可以发现，当前市场明显切分为两条演化路径：第一类以首位环球梯、大佬云与闪跃为代表，借助十元末至二十元出头的入门门槛叠加百吉字节级大额配额，并通过长效买断池填补低频出海人士的痛点；第二类则像光年梯、梯子云或快狸那样，压低首年订阅总支出以换取稳定的长周期续费黏性。理性的选型做法并非死守某单一服务商，而是用主力月度订阅处理白天高频会话，另备小体量买断额度兜底突发线路波动。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">读懂品牌档案卡片中的口径边界与折算意义</h2>
+          <p>
+            档案卡页标注的“每GB折算下限”均由该服务商当下最高性价比的常规在售档位（面额除以折算总吉字节数）推算得出，意在标示长期高频用户的单位流量天花板成本，而不代表最低月付入场券的真实单价。点击任意品牌进入详细页面后，您可以在明晰的全档位算术表里看到各个计费周期各自的均摊数值、扣费细节以及适用设备场景分析，结合专属折扣码再完成决策。
+          </p>
+        </article>
       </div>
     </section>
   </div>

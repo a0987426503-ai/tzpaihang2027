@@ -8,9 +8,9 @@ import {
   buildBreadcrumbJsonLd,
 } from '@/lib/seo';
 
-const pageTitle = '联系我们与套餐勘误反馈（Telegram @swbl1100） — 机场排行2027';
+const pageTitle = `信息纠偏与联络通道（${SITE_CONFIG.telegram.handle}） — 机场排行2027`;
 const pageDesc =
-  '机场排行2027 唯一对外联络入口为 Telegram @swbl1100（https://t.me/swbl1100），受理品牌资费变更勘误、优惠码更新提示与站点合作咨询。';
+  '机场排行2027 对外联络与勘误入口统一指向 @swbl1100（https://t.me/swbl1100），用于接收二十强套餐变更纠错、折扣口令状态提示与站点合作沟通。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -51,10 +51,10 @@ const schemas = [
         <article class="ph27-card ph27-card--accent-cobalt">
           <span class="ph27-badge ph27-badge--cobalt">唯一指定联络账号</span>
           <h2 style="font-size:1.35rem;font-weight:800;margin-top:10px;">
-            Telegram：{SITE_CONFIG.telegram.handle}
+            即时联络入口：{SITE_CONFIG.telegram.handle}
           </h2>
           <p class="ph27-card-copy">
-            点击下方链接跳转至 Telegram 官方会话界面，或点击复制账号句柄后在客户端内检索联络。该通道用于受理数据勘误与商务对接，不代表任何第三方机场官方客服或售后承诺。
+            借助下方按键可直接拉起对话窗口，亦可复制账号标识前往客户端查找联系。此处仅受理机场排行2027 站内档案勘误与合规合作沟通，不干涉也无法代为处置任意第三方机场用户的账户退款、续订纠纷或工单排错请求。
           </p>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
@@ -64,7 +64,7 @@ const schemas = [
               rel="noopener noreferrer"
               class="ph27-btn ph27-btn-primary"
             >
-              打开 Telegram {SITE_CONFIG.telegram.handle} ↗
+              打开联络窗口 {SITE_CONFIG.telegram.handle} ↗
             </a>
             <button
               type="button"

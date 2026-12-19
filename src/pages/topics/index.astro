@@ -8,9 +8,9 @@ import {
   buildBreadcrumbJsonLd,
 } from '@/lib/seo';
 
-const pageTitle = '六大核心机场选型专题集群 — 机场排行2027';
+const pageTitle = '六大核心购买决策与工程选型专题库 — 机场排行2027';
 const pageDesc =
-  '覆盖月付 vs 年付精算、不限时备用包、IEPL/IPLC 专线解析、流媒体与 AI 工具使用指南、优惠码核验台账及避坑清单六大专题。';
+  '围绕周期现金流精算、非周期冷备冗余、跨境物理专线架构、高敏应用分流调优、优惠口令审计与采购风控防线构建六大深度研究专题。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -23,7 +23,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '核心选型专题', href: '/topics/' },
+    { name: '选型决策专题库', href: '/topics/' },
   ]),
 ];
 ---
@@ -33,27 +33,34 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <span>六大选型专题</span>
+      <span>六大决策专题库</span>
     </nav>
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">TOPIC PILLARS · 6 GUIDES</span>
-        <h1 class="ph27-page-title">机场排行2027 六大核心选型专题</h1>
+        <span class="ph27-section-eyebrow">DECISION PILLARS · 6 ANALYTICAL GUIDES</span>
+        <h1 class="ph27-page-title">机场排行2027 六大深度选型与风控专题</h1>
         <p class="ph27-page-subtitle">
-          每个专题聚焦一个明确购买决策任务，提供比较矩阵、实操标准与品牌入口联动，辅助访客快速对应到合适梯队。
+          摒弃空泛赞美与模板化罗列，每一篇专题均紧扣一项真实采购难题，串联量化比价表格、工程实操规则以及关联梯队品牌直达索引。
         </p>
       </div>
     </section>
 
     <section class="ph27-section ph27-section--tight">
+      <article class="ph27-card ph27-prose" style="margin-bottom:18px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">六维分析框架说明：先定财务与链路约束，再挑具体品牌</h2>
+        <p>
+          科学筛选跨境网络服务应当遵循自顶向下的约束收敛顺序：首先在“周期精算”与“非周期买断池”两篇内厘清自身月吞吐均值及资金锁定期承受力；其次结合“跨境专线工程拆解”与“高敏感场景调优”排查本地运营商入口适应性与规则策略组设置；最后通过“口令核验台账”与“采购风控守则”核实真实折扣有效性并剔除高风险诱饵，由此锁定的候选品牌往往能长期服役且极少返工。
+        </p>
+      </article>
+
       <div class="ph27-grid-2">
         {TOPIC_PILLARS.map((t) => (
           <article class="ph27-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span class="ph27-badge ph27-badge--cobalt">{t.badge}</span>
               <span class="ph27-mono" style="font-size:0.75rem;color:var(--ph27-ink-3);">
-                约 {t.readingMinutes} 分钟阅读 · {t.faqs.length} 条问答
+                精读约 {t.readingMinutes} 分钟 · 含 {t.faqs.length} 组问答
               </span>
             </div>
             <h2 style="font-size:1.2rem;font-weight:800;margin-top:10px;">
@@ -61,7 +68,7 @@ const schemas = [
             </h2>
             <p class="ph27-card-copy">{t.summary}</p>
             <div class="ph27-card-actions">
-              <a href={`/topics/${t.slug}/`} class="ph27-btn ph27-btn-primary">进入专题正文 →</a>
+              <a href={`/topics/${t.slug}/`} class="ph27-btn ph27-btn-primary">阅读专题全文 →</a>
             </div>
           </article>
         ))}

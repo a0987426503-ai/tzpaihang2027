@@ -8,6 +8,8 @@ import {
   buildWebsiteJsonLd,
   buildWebPageJsonLd,
   buildBreadcrumbJsonLd,
+  formatLineLabel,
+  formatProtocolLabels,
 } from '@/lib/seo';
 
 const brands = getOrderedBrands();
@@ -16,8 +18,8 @@ const serializedBrands = JSON.stringify(
     slug: b.slug,
     name: b.name,
     rank: b.rank,
-    lineType: b.lineType,
-    protocols: b.protocols.join(' / '),
+    lineType: formatLineLabel(b.lineType),
+    protocols: formatProtocolLabels(b.protocols),
     promoCode: b.promoCode || '无需优惠码',
     inviteCode: b.inviteCode,
     affiliateUrl: b.affiliateUrl,
@@ -61,10 +63,10 @@ const schemas = [
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">SIDE-BY-SIDE BENCHMARK WORKBENCH</span>
-        <h1 class="ph27-page-title">机场品牌双列横向对比台</h1>
+        <span class="ph27-section-eyebrow">PH27 · 双列精算比对矩阵</span>
+        <h1 class="ph27-page-title">二十强双列横向比对工作台</h1>
         <p class="ph27-page-subtitle">
-          任意挑选两家现役核心品牌，在同一标尺下逐行核对排位、专线制式、最低月/年付门槛、是否提供不限时买断包及每 GB 成本下限。
+          任意点选两家在榜服务商，在同一参照维度下并排检视固定排位顺位、加密底层架构、月度与整年入场门槛、长效买断容量配置以及每吉字节折算下限。
         </p>
       </div>
     </section>
@@ -77,21 +79,21 @@ const schemas = [
       <div class="ph27-card">
         <div class="ph27-grid-2" style="margin-bottom:16px;">
           <label class="ph27-field-stack">
-            <span class="ph27-field-label">对比品牌 A（默认第 1 名）</span>
+            <span class="ph27-field-label">左栏观察对象（默认锁定首位）</span>
             <select id="ph27-compare-a" class="ph27-select">
               {brands.map((b) => (
                 <option value={b.slug} selected={b.rank === 1}>
-                  #{String(b.rank).padStart(2, '0')} {b.name}
+                  第 {b.rank} 席 · {b.name}
                 </option>
               ))}
             </select>
           </label>
           <label class="ph27-field-stack">
-            <span class="ph27-field-label">对比品牌 B（默认第 2 名）</span>
+            <span class="ph27-field-label">右栏对照对象（默认第二席）</span>
             <select id="ph27-compare-b" class="ph27-select">
               {brands.map((b) => (
                 <option value={b.slug} selected={b.rank === 2}>
-                  #{String(b.rank).padStart(2, '0')} {b.name}
+                  第 {b.rank} 席 · {b.name}
                 </option>
               ))}
             </select>
@@ -114,14 +116,14 @@ const schemas = [
                 <td class="ph27-mono">第 {brands[1].rank} 名</td>
               </tr>
               <tr>
-                <td><strong>专线类型</strong></td>
-                <td>{brands[0].lineType}</td>
-                <td>{brands[1].lineType}</td>
+                <td><strong>加密链路</strong></td>
+                <td>{formatLineLabel(brands[0].lineType)}</td>
+                <td>{formatLineLabel(brands[1].lineType)}</td>
               </tr>
               <tr>
-                <td><strong>传输协议</strong></td>
-                <td class="ph27-mono">{brands[0].protocols.join(' / ')}</td>
-                <td class="ph27-mono">{brands[1].protocols.join(' / ')}</td>
+                <td><strong>握手暗号栈</strong></td>
+                <td class="ph27-mono">{formatProtocolLabels(brands[0].protocols)}</td>
+                <td class="ph27-mono">{formatProtocolLabels(brands[1].protocols)}</td>
               </tr>
               <tr>
                 <td><strong>在售档数</strong></td>
@@ -129,27 +131,27 @@ const schemas = [
                 <td class="ph27-mono">{brands[1].planCount} 档</td>
               </tr>
               <tr>
-                <td><strong>月付起步</strong></td>
+                <td><strong>按期月付起步</strong></td>
                 <td class="ph27-mono">{brands[0].minMonthlyPrice ? `¥${brands[0].minMonthlyPrice}/月` : '无常规月付'}</td>
                 <td class="ph27-mono">{brands[1].minMonthlyPrice ? `¥${brands[1].minMonthlyPrice}/月` : '无常规月付'}</td>
               </tr>
               <tr>
-                <td><strong>年付起步</strong></td>
+                <td><strong>整年合约门槛</strong></td>
                 <td class="ph27-mono">{brands[0].minAnnualPrice ? `¥${brands[0].minAnnualPrice}/年` : '无年付档'}</td>
                 <td class="ph27-mono">{brands[1].minAnnualPrice ? `¥${brands[1].minAnnualPrice}/年` : '无年付档'}</td>
               </tr>
               <tr>
-                <td><strong>不限时买断包</strong></td>
+                <td><strong>跨期买断流量池</strong></td>
                 <td class="ph27-mono">{brands[0].minOnetimePrice ? `¥${brands[0].minOnetimePrice} 起` : '未设'}</td>
                 <td class="ph27-mono">{brands[1].minOnetimePrice ? `¥${brands[1].minOnetimePrice} 起` : '未设'}</td>
               </tr>
               <tr>
-                <td><strong>最低单 GB 成本</strong></td>
+                <td><strong>折算每吉字节下限</strong></td>
                 <td class="ph27-mono">¥{brands[0].minUnitPricePerGb.toFixed(3)}/GB</td>
                 <td class="ph27-mono">¥{brands[1].minUnitPricePerGb.toFixed(3)}/GB</td>
               </tr>
               <tr>
-                <td><strong>参考优惠码</strong></td>
+                <td><strong>站内验证口令</strong></td>
                 <td><code class="ph27-code-pill">{brands[0].promoCode || '无需优惠码'}</code></td>
                 <td><code class="ph27-code-pill">{brands[1].promoCode || '无需优惠码'}</code></td>
               </tr>
@@ -158,6 +160,28 @@ const schemas = [
         </div>
         <p class="ph27-promo-disclosure" style="margin-top:10px;">{SITE_CONFIG.disclosureText}</p>
       </div>
+
+      <div class="ph27-grid-2" style="margin-top:18px;">
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">双品牌对照台的核心比较顺序与避坑提示</h2>
+          <p>
+            利用本对比台筛查两家备选服务商时，切忌只盯着单行出现的最低每吉字节成本数字做决定，因为极低的单位花费往往源自高额年付或大容量高配月包。合理的操作路径是：首先比对两家在您自身每月能实际消化完的流量区间里的标牌价格差；其次检验是否存在买断型备用流量包来承接临时性大文件拉取或短期出行需求；接着核查各自的折扣码是否有首单与周期使用限制；最后点击品牌名进入各自详细十问中排查计费重置日及退款规则，如此即可绕开大多数账单预期偏差。
+          </p>
+        </article>
+        <article class="ph27-card ph27-prose">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">跨梯队配对原则：用主用周期搭配独立备用容灾</h2>
+          <p>
+            对长时间依靠跨境链路进行软件构建、云文档协作与学术查重的人而言，把全年的开支押在一家运维商并不明智。可行的策略是利用上方下拉选择器，在左侧定位梯队完整度较高的首位标尺或前排常驻运维方，右侧有意勾挑设有跨期买断流量池、采用不同握手加密栈或定位轻量保活的独立小众服务方，重在比照彼此的架构差异与试错门槛，借由极低冗保花费搭好真正彼此隔离的双路备用接力网。
+          </p>
+        </article>
+      </div>
+
+      <article class="ph27-card ph27-prose" style="margin-top:16px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">表格三项关键数值的真实工程含义说明</h2>
+        <p>
+          双列比对过程中，许多初次查阅资费矩阵的读者容易把“入门起步价”与“全周期均摊底价”互相混淆：前者反映的是您在不愿提前锁定整年预算时，掏出最小一笔现钱检验线路连通所需的试错本金；而后者通常出现在超大流量高配月包或一次性大额买断档上，用来衡量重度多媒体传输或家庭多人共担后的边际摊薄极值。至于加密链路与握手暗号栈两栏，则提醒您在更换家宽网络环境或升级终端软路由固件前，率先核实所选两边服务方是否保留了至少两种以上异构通讯协议，避免单种底层传输规则因本地电信策略收紧而同时波动。
+        </p>
+      </article>
     </section>
   </div>
   <script type="application/json" id="ph27-compare-data" set:html={serializedBrands}></script>
@@ -205,14 +229,14 @@ const schemas = [
 
       const rows: Array<[string, string, string]> = [
         ['锁榜排名', `第 ${a.rank} 名`, `第 ${b.rank} 名`],
-        ['专线类型', a.lineType, b.lineType],
-        ['传输协议', a.protocols, b.protocols],
+        ['加密链路', a.lineType, b.lineType],
+        ['握手暗号栈', a.protocols, b.protocols],
         ['在售档数', `${a.planCount} 档`, `${b.planCount} 档`],
-        ['月付起步', a.minMonthlyPrice ? `¥${a.minMonthlyPrice}/月` : '无常规月付', b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月` : '无常规月付'],
-        ['年付起步', a.minAnnualPrice ? `¥${a.minAnnualPrice}/年` : '无年付档', b.minAnnualPrice ? `¥${b.minAnnualPrice}/年` : '无年付档'],
-        ['不限时买断包', a.minOnetimePrice ? `¥${a.minOnetimePrice} 起` : '未设', b.minOnetimePrice ? `¥${b.minOnetimePrice} 起` : '未设'],
-        ['最低单 GB 成本', `¥${a.minUnitPricePerGb.toFixed(3)}/GB`, `¥${b.minUnitPricePerGb.toFixed(3)}/GB`],
-        ['参考优惠码', a.promoCode, b.promoCode],
+        ['按期月付起步', a.minMonthlyPrice ? `¥${a.minMonthlyPrice}/月` : '无常规月付', b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月` : '无常规月付'],
+        ['整年合约门槛', a.minAnnualPrice ? `¥${a.minAnnualPrice}/年` : '无年付档', b.minAnnualPrice ? `¥${b.minAnnualPrice}/年` : '无年付档'],
+        ['跨期买断流量池', a.minOnetimePrice ? `¥${a.minOnetimePrice} 起` : '未设', b.minOnetimePrice ? `¥${b.minOnetimePrice} 起` : '未设'],
+        ['折算每吉字节下限', `¥${a.minUnitPricePerGb.toFixed(3)}/GB`, `¥${b.minUnitPricePerGb.toFixed(3)}/GB`],
+        ['站内验证口令', a.promoCode, b.promoCode],
       ];
 
       tbody.innerHTML = rows

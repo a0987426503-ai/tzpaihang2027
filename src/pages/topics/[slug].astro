@@ -38,7 +38,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '选型专题', href: '/topics/' },
+    { name: '决策专题库', href: '/topics/' },
     { name: topic.shortTitle, href: `/topics/${topic.slug}/` },
   ]),
   buildFaqPageJsonLd(faqs),
@@ -56,7 +56,7 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <a href="/topics/">六大选型专题</a>
+      <a href="/topics/">六大决策专题</a>
       <span aria-hidden="true">/</span>
       <span>{topic.shortTitle}</span>
     </nav>
@@ -67,15 +67,15 @@ const schemas = [
           <div class="ph27-page-hero">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span class="ph27-badge ph27-badge--cobalt">{topic.badge}</span>
-              <span class="ph27-badge ph27-badge--mono">基准日期 {topic.updatedAt}</span>
-              <span class="ph27-badge ph27-badge--mono">{topic.readingMinutes} 分钟精读</span>
+              <span class="ph27-badge ph27-badge--mono">核验基线 {topic.updatedAt}</span>
+              <span class="ph27-badge ph27-badge--mono">预计 {topic.readingMinutes} 分钟读完</span>
             </div>
             <h1 class="ph27-page-title">{topic.title}</h1>
             <p class="ph27-page-subtitle">{topic.subtitle}</p>
           </div>
 
           <div class="ph27-answer-box" style="margin-top:16px;">
-            <strong style="display:block;margin-bottom:6px;">要点先看：本专题核心判断</strong>
+            <strong style="display:block;margin-bottom:6px;">核心判断摘要：阅读本篇前先看这三条结论</strong>
             <ul class="ph27-bullet-list">
               {topic.keyTakeaways.map((kt) => <li>{kt}</li>)}
             </ul>
@@ -126,12 +126,12 @@ const schemas = [
 
         <aside class="ph27-sidebar-sticky">
           <div class="ph27-card">
-            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">关联核心品牌入口</h2>
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">延伸核验：关联梯队样本</h2>
             <div style="display:flex;flex-direction:column;gap:10px;">
               {topic.relatedBrands.map((rb) => (
                 <div style="padding-bottom:10px;border-bottom:1px solid var(--ph27-line);">
                   <a href={`/brands/${rb.slug}/`} style="font-weight:700;color:var(--ph27-cobalt-dark);text-decoration:none;">
-                    {rb.name} 品牌档案 →
+                    查阅 {rb.name} 完整档案 →
                   </a>
                   <p style="font-size:0.8125rem;color:var(--ph27-ink-2);margin-top:4px;">{rb.reason}</p>
                 </div>
@@ -140,7 +140,7 @@ const schemas = [
           </div>
 
           <div class="ph27-card">
-            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">配套精算工具</h2>
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">决策辅助运算工具</h2>
             <div style="display:flex;flex-direction:column;gap:8px;">
               {topic.relatedTools.map((rt) => (
                 <a href={rt.href} class="ph27-btn ph27-btn-outline" style="justify-content:space-between;">
@@ -157,8 +157,8 @@ const schemas = [
     <section class="ph27-section">
       <FaqPanel
         id={`topic-faq-${topic.slug}`}
-        title={`${topic.shortTitle} 常见问答`}
-        subtitle="针对本专题核心决策要点的独立问答。"
+        title={`${topic.shortTitle} · 疑难深度释疑`}
+        subtitle="围绕本专题核验逻辑提炼的四组独立实操问答。"
         items={faqs}
       />
     </section>

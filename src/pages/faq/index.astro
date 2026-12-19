@@ -14,9 +14,9 @@ import {
 const brands = getOrderedBrands();
 const faqs = FAQ_HUB_EXTRA_FAQS.map((f) => ({ question: f.q, answer: f.a }));
 
-const pageTitle = '全站 FAQ 问答中心与 20 家品牌问答索引 — 机场排行2027';
+const pageTitle = '全站问答知识中枢与 20 强品牌专档问答直达索引 — 机场排行2027';
 const pageDesc =
-  '解答机场计费周期、协议原理、优惠码使用、商业披露等 12 个通用核心问题，并汇总通往 20 家核心品牌各自 10 条专属问答档案的快速导航。';
+  '汇总跨品牌通用计费准则、线路协议原理、优惠口令防伪规范等 12 组独立问答，并提供直达 20 家在售品牌各自 10 条专属档案的快捷导航。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -29,7 +29,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '全站 FAQ 中心', href: '/faq/' },
+    { name: '问答知识中枢', href: '/faq/' },
   ]),
   buildFaqPageJsonLd(faqs),
 ];
@@ -40,36 +40,36 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <span>全站 FAQ 中心</span>
+      <span>问答知识中枢</span>
     </nav>
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">PH27 · 问答总库与结构化对齐</span>
-        <h1 class="ph27-page-title">机场排行2027 常见问题知识中心</h1>
+        <span class="ph27-section-eyebrow">PH27 · KNOWLEDGE HUB &amp; STRUCTURED Q&amp;A</span>
+        <h1 class="ph27-page-title">机场排行2027 跨品牌规则释疑与问答总索引</h1>
         <p class="ph27-page-subtitle">
-          本页汇总 12 条通用选购与计费问答（与首页 10 问、环球梯专题 10 问及 20 家品牌共 200 问完全去重隔离），方便快速定位所需答案。
+          本中枢集中解答十二组跨品牌通用的周期计费、并发风控与协议排错疑问，内容与首页十问、环球梯主推十问及二十家独立品牌两百条档案问答互不重叠。
         </p>
       </div>
     </section>
 
     <section class="ph27-section ph27-section--tight">
       <article class="ph27-card ph27-prose" style="margin-bottom:16px;">
-        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">全站四层问答架构说明：如何快速找到精准解答</h2>
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">四级分层问答体系：按排查颗粒度直击问题核心</h2>
         <p>
-          本站将高频疑问按检索颗粒度拆分为四个互不重合的层次：若您关注排位锁定逻辑与单 GB 计算公式，请直接查阅首页问答区；若重点考量第 1 名环球梯十档档位取舍与学生档细则，可前往环球梯主推专题页；下方 12 组问答聚焦跨品牌计费周期、多设备防风控与客户端排错通用守则；如需核对某一家机场的特定套餐折扣码与协议适配细节，点击页面底部的品牌专属链接即可直达对应 10 问档案。
+          为了避免相同疑问在全站各处反复冗余堆砌，本站把释疑内容按决策层级严谨切分为四个独立板块：首页问答聚焦排位锁榜机理与单 GB 会计折算准则；环球梯主推专题页拆解第一名十档阶梯的精细取舍与优惠叠加顺序；本页面下方十二组条目专攻跨品牌通行的周期陷阱、多终端防风控与客户端排障守则；如欲查询具体某家服务商的专属细节，则可从页面底部索引直奔对应的十问品牌档案。
         </p>
       </article>
       <FaqPanel
         id="hub-faq"
-        title="通用选型与计费规则 12 问"
-        subtitle="所有问答与页面内置 FAQPage 结构化数据保持严格一致。"
+        title="通用采购准则与技术排障 12 问"
+        subtitle="页面展示正文与结构化 JSON-LD 问答数据严格保持逐字同步。"
         items={faqs}
       />
     </section>
 
     <section class="ph27-section ph27-section--tight">
-      <h2 class="ph27-section-title" style="margin-bottom:12px;">直达 20 家品牌各自 10 条专属问答</h2>
+      <h2 class="ph27-section-title" style="margin-bottom:12px;">逐家直达：20 强核心品牌各自十条专属档案问答</h2>
       <div class="ph27-grid-4">
         {brands.map((b) => (
           <a href={`/brands/${b.slug}/#brand-faq-${b.slug}`} class="ph27-btn ph27-btn-outline" style="justify-content:space-between;">

@@ -12,6 +12,8 @@ import {
   buildWebPageJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqPageJsonLd,
+  formatLineLabel,
+  formatProtocolLabels,
 } from '@/lib/seo';
 
 interface BrandFaqGroup {
@@ -64,8 +66,16 @@ const neighbors = allBrands
   .filter((b) => b.slug !== brand.slug && (b.rank <= 3 || Math.abs(b.rank - brand.rank) <= 2))
   .slice(0, 4);
 
-const pageTitle = `${brand.name} 品牌档案评测（#${brand.rank}）：套餐价格、专线协议与 10 问 — 机场排行2027`;
-const pageDesc = `${brand.name}在机场排行2027 位列第 ${brand.rank} 名，采用 ${brand.lineType} 与 ${brand.protocols.join('/')} 协议，收录 ${brand.planCount} 档参考套餐与 10 条专属问答。`;
+const monthlyPlans = brand.plans.filter((p) => p.cycle === 'monthly');
+const annualPlans = brand.plans.filter((p) => p.cycle === 'annual' || p.cycle === 'custom');
+const onetimePlans = brand.plans.filter((p) => p.cycle === 'onetime');
+const costSpreadNote =
+  monthlyPlans.length >= 2
+    ? `${brand.name} 在月度订阅序列里共拉开 ${monthlyPlans.length} 个阶梯跨度，起步配额 ${monthlyPlans[0].trafficGb} GB 至高配 ${monthlyPlans[monthlyPlans.length - 1].trafficGb} GB，大流量阶梯较入门档进一步压低了单位带宽支出；${onetimePlans.length ? `同时还额外设计了 ${onetimePlans.length} 档长效买断容量池，适合跨周期弹性消耗。` : '目前专注按期清零计费模型，选购前宜结合近两月实耗容量合理定档。'}`
+    : `${brand.name} 将重心收敛在 ${brand.planCount} 款精简方案内${annualPlans.length ? `（涵盖 ${annualPlans.length} 项长周期优惠组合）` : ''}，省去了繁琐的档位对比过程，适合明确知道自身带宽刚需的人群快速锁定。`;
+
+const pageTitle = `${brand.name}（第${brand.rank}席）资费拆解、档案实录与10条专属问答 — 机场排行2027`;
+const pageDesc = `${brand.name}在机场排行2027 榜单稳居第 ${brand.rank} 名，搭载 ${formatLineLabel(brand.lineType)}与 ${formatProtocolLabels(brand.protocols)}，收录 ${brand.planCount} 档公开套餐明细及十问精解。`;
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -114,10 +124,10 @@ const schemas = [
               >
                 NO.{String(brand.rank).padStart(2, '0')} · {lockRuleLabels[brand.lockRule]}
               </span>
-              <span class="ph27-badge ph27-badge--mono">{brand.lineType}</span>
-              <span class="ph27-badge ph27-badge--mono">{brand.protocols.join(' / ')}</span>
+              <span class="ph27-badge ph27-badge--mono">{formatLineLabel(brand.lineType)}</span>
+              <span class="ph27-badge ph27-badge--mono">{formatProtocolLabels(brand.protocols)}</span>
             </div>
-            <h1 class="ph27-page-title">{brand.name} 资费拆解与选型索引（2027 实盘录）</h1>
+            <h1 class="ph27-page-title">{brand.name}（第 {brand.rank} 席）账单口径拆解与选型档案</h1>
             <p class="ph27-page-subtitle">{brand.summary}</p>
 
             <div class="ph27-hero-metrics" style="margin-top:16px;">
@@ -192,13 +202,14 @@ const schemas = [
           </div>
 
           <div class="ph27-card" style="margin-top:16px;">
-            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">典型适用人群与使用场景</h2>
+            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">{brand.name} 阶梯结构与实用适配评估</h2>
+            <p class="ph27-prose" style="margin-bottom:10px;color:var(--ph27-ink-2);">{costSpreadNote}</p>
             <ul class="ph27-bullet-list">
               {brand.bestFor.map((bf) => <li>{bf}</li>)}
             </ul>
             {brand.officialUrl && (
               <p class="ph27-prose" style="margin-top:10px;font-size:0.875rem;color:var(--ph27-ink-2);">
-                已核实独立无参官网域：<a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a>（与右侧带邀请参数的注册入口分字段保存）。
+                已核实独立主域入口：<a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a>（与右侧带推广参数的注册直达链接相互独立存储）。
               </p>
             )}
           </div>

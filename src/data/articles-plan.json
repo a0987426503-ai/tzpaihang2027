@@ -43,12 +43,17 @@
       "id": "PH-001",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "2027好用的机场排行榜单：20强梯队席位与78档资费单GB总览",
+      "title": "2027口碑服务商梯队榜：二十强席位分布与七十八款资费折合单价总览",
       "slug": "2027-airport-rankings-full-index",
-      "primaryKeyword": "本年度服务商榜单榜",
+      "primaryKeyword": "2027梯队服务商总榜",
       "pillar": "rankings",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -56,12 +61,14 @@
       "id": "PH-002",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "环球梯2027全系10档在售套餐精算：学生年付、月付与四档不限时包拆解",
+      "title": "环球梯全系十款在售档位全拆解：学生专享、按月订阅与四款长效量包精算",
       "slug": "huanqiuti-10-plans-2027-breakdown",
-      "primaryKeyword": "环球梯套餐价格表",
+      "primaryKeyword": "环球梯十款资费明细",
       "pillar": "huanqiuti",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti"],
+      "relatedBrands": [
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -69,12 +76,18 @@
       "id": "PH-003",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "2027高性价比月付机场推荐：9.9元至28元入门档位单GB横评",
+      "title": "平价按月订阅服务商严选：十元档至二十八元入门档位单位流量测算",
       "slug": "2027-budget-monthly-airports-guide",
-      "primaryKeyword": "高性价比低门槛月付优选",
+      "primaryKeyword": "低预算月租节点精选",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["jilianyun", "shanyue", "guangsuyun", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "shanyue",
+        "guangsuyun",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -82,12 +95,18 @@
       "id": "PH-004",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "百元以内年付机场怎么选：89元光年梯梯子云对比90元速界与96元主力阵营",
+      "title": "百元预算全年方案怎么挑：光年梯梯子云八十九元档PK速界九十元及九十六元档",
       "slug": "annual-airports-under-100-cny-comparison",
-      "primaryKeyword": "百元年付机场推荐",
+      "primaryKeyword": "百元内全年订阅选型",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["guangnianti", "tiziyun", "sujie", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "guangnianti",
+        "tiziyun",
+        "sujie",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -95,12 +114,18 @@
       "id": "PH-005",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "2027买断按量计费流量包横评：环球梯、大佬云、灵动云与梯子云买断单价对比",
+      "title": "买断按量计费服务横评：环球梯、大佬云、灵动云及梯子云单价透视",
       "slug": "2027-onetime-traffic-packs-comparison",
-      "primaryKeyword": "长效买断包机场推荐",
+      "primaryKeyword": "按量买断型服务对比",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun", "tiziyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun",
+        "tiziyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -108,12 +133,17 @@
       "id": "PH-006",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "IEPL与IPLC专线机场入门科普：为什么晚高峰体验不止看专线标签",
+      "title": "跨境国际私有专线入门科普：为何晚高峰表现不能只看机房标签",
       "slug": "iepl-vs-iplc-airport-lines-explained",
-      "primaryKeyword": "IEPL和IPLC专线区别",
+      "primaryKeyword": "跨境私有专线原理科普",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -121,12 +151,17 @@
       "id": "PH-007",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "2027 AI办公与流媒体机场选型：ChatGPT防风控策略组与4K流量配额估算",
+      "title": "海外智能对话与高清影音办公选型：出口风控分组及超清月耗量测算",
       "slug": "2027-ai-streaming-airport-selection",
-      "primaryKeyword": "ChatGPT稳定机场推荐",
+      "primaryKeyword": "海外AI办公防风控选型",
       "pillar": "ai-streaming-guide",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -134,12 +169,18 @@
       "id": "PH-008",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "2027机场有效优惠码汇总核验：HQ66、dly88、yjx888及留空品牌台账",
+      "title": "本年度实测有效折扣口令全核验：HQ66、dly88、yjx888与无码品牌台账",
       "slug": "2027-verified-airport-promo-codes",
-      "primaryKeyword": "2027机场优惠码汇总",
+      "primaryKeyword": "实测可用折扣口令台账",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "guangsuyun", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "guangsuyun",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -152,7 +193,11 @@
       "primaryKeyword": "机场选型避坑指南",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "guangsuyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -160,12 +205,16 @@
       "id": "PH-010",
       "batch": "TASK 02-01",
       "shard": 1,
-      "title": "Clash Verge Rev全平台配置教程：订阅导入、TUN模式与规则覆写实战",
+      "title": "桌面图形分流客户端全端上手：订阅拉取、虚拟网卡接管与本地规则覆写",
       "slug": "clash-verge-rev-complete-setup-guide",
-      "primaryKeyword": "Clash Verge Rev配置教程",
+      "primaryKeyword": "桌面图形分流端上手指南",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -173,12 +222,16 @@
       "id": "PH-011",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "Shadowrocket小火箭2027新手使用手册：订阅拉取与高效分流规则设置",
+      "title": "苹果移动端小火箭新手上手手册：导入配置与轻量分流策略设置",
       "slug": "shadowrocket-ios-setup-handbook-2027",
-      "primaryKeyword": "Shadowrocket小火箭教程",
+      "primaryKeyword": "苹果小火箭配置手册",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shanyue", "jilianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -188,10 +241,16 @@
       "shard": 2,
       "title": "大流量400GB至1200GB月付机场盘点：4K家庭影音与开发团队容量优选",
       "slug": "high-traffic-400gb-1200gb-monthly-plans",
-      "primaryKeyword": "大流量月付机场推荐",
+      "primaryKeyword": "400GB以上高配月租清单",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun", "dalaoyun", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun",
+        "dalaoyun",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -199,12 +258,16 @@
       "id": "PH-013",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "VLESS与Trojan双协议机场对比：老旧路由器与传统客户端该选哪三家",
+      "title": "新老双代传输协议兼容服务商盘点：旧款路由与传统端该挑哪三家",
       "slug": "vless-vs-trojan-compatible-airports",
-      "primaryKeyword": "支持Trojan协议的机场",
+      "primaryKeyword": "旧设备兼容协议服务商",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "comparison",
-      "relatedBrands": ["jilianyun", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -212,12 +275,17 @@
       "id": "PH-014",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "双机场主备容灾搭配方案：主力月付搭配39元至199元不限时备用包实操",
+      "title": "双通道主备容灾组合：月租主力配三十九元到近两百元长效副卡",
       "slug": "dual-airport-backup-redundancy-strategy",
-      "primaryKeyword": "备用机场搭配方案",
+      "primaryKeyword": "双服务商主备容灾组合",
       "pillar": "onetime-backup-plans",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -225,12 +293,16 @@
       "id": "PH-015",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "sing-box官方客户端与Mihomo内核对比：2027代理工具迁移选型建议",
+      "title": "新式通用转发引擎与开源分流核心比照：今年端侧迁移路线参考",
       "slug": "sing-box-vs-mihomo-client-selection",
-      "primaryKeyword": "sing-box和Mihomo对比",
+      "primaryKeyword": "通用核心与开源分流内核对照",
       "pillar": "clients",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "shenxingjiasu", "shandianshu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -238,12 +310,17 @@
       "id": "PH-016",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "学生党低预算机场怎么挑：9.9元极连云、8元闪跃Mini与96元学生年付比拼",
+      "title": "高校学生低预算怎么挑：9.9元极连云、8元闪跃Mini与96元校园包年比拼",
       "slug": "student-budget-airport-plans-2027",
-      "primaryKeyword": "学生党高性价比低门槛机场",
+      "primaryKeyword": "高校学生低门槛订阅挑法",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "jilianyun", "shanyue", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "shanyue",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -253,10 +330,16 @@
       "shard": 2,
       "title": "40元档位中坚月付机场横评：暮光加速300GB、神行260GB、榴莲云与闪电鼠",
       "slug": "40-cny-midtier-monthly-airports-review",
-      "primaryKeyword": "40元月付机场对比",
+      "primaryKeyword": "四十元档中坚月租横评",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["muguangjiasu", "shenxingjiasu", "liulianyun", "shandianshu", "dalaoyun"],
+      "relatedBrands": [
+        "muguangjiasu",
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -269,7 +352,11 @@
       "primaryKeyword": "全年总流量机场套餐",
       "pillar": "monthly-vs-annual",
       "searchIntent": "informational",
-      "relatedBrands": ["shanyue", "muguangjiasu", "lingdongyun"],
+      "relatedBrands": [
+        "shanyue",
+        "muguangjiasu",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -277,12 +364,16 @@
       "id": "PH-019",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "2027榜单第4至第6名对比：神行加速、榴莲云与闪电鼠资费结构差异",
+      "title": "总榜中游三强深度对照：神行加速、榴莲云和闪电鼠阶梯定价结构差异",
       "slug": "rank-4-to-6-shenxing-liulian-shandianshu",
       "primaryKeyword": "神行加速榴莲云闪电鼠对比",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["shenxingjiasu", "liulianyun", "shandianshu"],
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -290,12 +381,16 @@
       "id": "PH-020",
       "batch": "TASK 02-01",
       "shard": 2,
-      "title": "机场单GB成本精算方法论：月折合价、重置周期与倍率的正确换算公式",
+      "title": "每GB折合单价精算方法论：均摊月费、刷新日与扣除倍率的换算公式",
       "slug": "airport-per-gb-cost-calculation-methodology",
       "primaryKeyword": "机场单GB价格怎么算",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "sujie", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -303,12 +398,14 @@
       "id": "PH-021",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "环球梯 2027 深度档案：首位锁榜 10 档套餐、HQ66 优惠码与选档建议",
+      "title": "环球梯全面实测报告：首位锁榜十档全览、HQ66折扣与选档指引",
       "slug": "brand-review-huanqiuti-2027",
       "primaryKeyword": "环球梯怎么样",
       "pillar": "huanqiuti",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti"],
+      "relatedBrands": [
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -316,12 +413,14 @@
       "id": "PH-022",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "大佬云 2027 品牌评测：7档阶梯、闲云悠云不限时包与dly88折扣攻略",
+      "title": "大佬云品牌实测：七档资费阶梯、闲云悠云长效包及dly88用码攻略",
       "slug": "brand-review-dalaoyun-2027",
       "primaryKeyword": "大佬云机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["dalaoyun"],
+      "relatedBrands": [
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -329,12 +428,14 @@
       "id": "PH-023",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "云界线 2027 深度解析：22元150GB月付与96元年付双档极简之选",
+      "title": "云界线全维度拆解：22元150GB月租配96元全年双档精简结构",
       "slug": "brand-review-yunjixiexian-2027",
       "primaryKeyword": "云界线机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["yunjixiexian"],
+      "relatedBrands": [
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -342,12 +443,14 @@
       "id": "PH-024",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "神行加速 2027 全面评测：四档IEPL/IPLC方案与sx0077口令实操",
+      "title": "神行加速全面实测：四款跨境专线档位与sx0077折扣口令实操",
       "slug": "brand-review-shenxingjiasu-2027",
       "primaryKeyword": "神行加速机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["shenxingjiasu"],
+      "relatedBrands": [
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -360,7 +463,9 @@
       "primaryKeyword": "榴莲云机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["liulianyun"],
+      "relatedBrands": [
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -373,7 +478,9 @@
       "primaryKeyword": "闪电鼠机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["shandianshu"],
+      "relatedBrands": [
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -381,12 +488,14 @@
       "id": "PH-027",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "闪跃 2027 独立评测：8元微光Mini入门到134元1TB跃迁总量包攻略",
+      "title": "闪跃独立实测：由八元体验微光档迈向年度1TB大盘的选档全解",
       "slug": "brand-review-shanyue-2027",
       "primaryKeyword": "闪跃机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["shanyue"],
+      "relatedBrands": [
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -394,12 +503,14 @@
       "id": "PH-028",
       "batch": "TASK 02-02",
       "shard": 1,
-      "title": "极连云 2027 品牌观察：9.9元轻量月付与Trojan/VLESS双协议兼容",
+      "title": "极连云品牌观察：9.9元轻量入门档及新老双代传输协议兼容表现",
       "slug": "brand-review-jilianyun-2027",
       "primaryKeyword": "极连云机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["jilianyun"],
+      "relatedBrands": [
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -412,7 +523,9 @@
       "primaryKeyword": "光速云机场官网评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["guangsuyun"],
+      "relatedBrands": [
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -425,7 +538,9 @@
       "primaryKeyword": "速界机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["sujie"],
+      "relatedBrands": [
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -433,12 +548,14 @@
       "id": "PH-031",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "光年梯 新年度档位拆解：18元110GB月付与89元年付GNT80口令用法",
+      "title": "光年梯新年度档位全拆解：18元110GB按月档及八十九元包年GNT80用法",
       "slug": "brand-review-guangnianti-2027",
       "primaryKeyword": "光年梯机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["guangnianti"],
+      "relatedBrands": [
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -446,12 +563,14 @@
       "id": "PH-032",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "可信云 2027 品牌档案：25元基础150GB与kxy80八折向优惠实测指引",
+      "title": "可信云实测档案：25元基础150GB入门配kxy80八折口令指引",
       "slug": "brand-review-kexinyun-2027",
       "primaryKeyword": "可信云机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["kexinyun"],
+      "relatedBrands": [
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -459,12 +578,14 @@
       "id": "PH-033",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "梯子云 2027 资费剖析：89元60GB/月保活年付与169元不限时包价值",
+      "title": "梯子云资费剖析：89元保活全年档与169元长效按量包性价比评估",
       "slug": "brand-review-tiziyun-2027",
       "primaryKeyword": "梯子云机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["tiziyun"],
+      "relatedBrands": [
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -477,7 +598,9 @@
       "primaryKeyword": "飞V机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["feiv"],
+      "relatedBrands": [
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -485,12 +608,14 @@
       "id": "PH-035",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "暮光加速 2027 评估：40元300GB标准月付与IPLC/BGP混合路由分析",
+      "title": "暮光加速评估：40元300GB标准档及跨境专线混合多线路由实况",
       "slug": "brand-review-muguangjiasu-2027",
       "primaryKeyword": "暮光加速机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["muguangjiasu"],
+      "relatedBrands": [
+        "muguangjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -498,12 +623,14 @@
       "id": "PH-036",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "浪网 2027 品牌测评：BGP多线、Trojan双协议与119元80GB/月年付",
+      "title": "浪网品牌测评：动态多线入口、传统兼容双协议与119元全年高配档",
       "slug": "brand-review-langwang-2027",
       "primaryKeyword": "浪网机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["langwang"],
+      "relatedBrands": [
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -511,12 +638,14 @@
       "id": "PH-037",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "快狸 2027 档案解析：120元IPLC年付专线定位与30GB下限精算口径",
+      "title": "快狸专档解析：120元跨境内网专线包年定位及最低30GB月均精算口径",
       "slug": "brand-review-kuaili-2027",
       "primaryKeyword": "快狸机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["kuaili"],
+      "relatedBrands": [
+        "kuaili"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -524,12 +653,14 @@
       "id": "PH-038",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "边缘节点 2027 分析：22元120GB月付、IPLC/VLESS与xk808口令",
+      "title": "边缘节点实测分析：22元120GB入门档、轻量化跨境内网与xk808口令",
       "slug": "brand-review-bianyuanjiedian-2027",
       "primaryKeyword": "边缘节点机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["bianyuanjiedian"],
+      "relatedBrands": [
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -537,12 +668,14 @@
       "id": "PH-039",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "隐形人 2027 深度测评：48元黄金360GB与109元80GB/月高配年付对比",
+      "title": "隐形人全维实测：48元360GB黄金租约同109元高配年约精细比算",
       "slug": "brand-review-yinxingren-2027",
       "primaryKeyword": "隐形人机场评测",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["yinxingren"],
+      "relatedBrands": [
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -550,12 +683,14 @@
       "id": "PH-040",
       "batch": "TASK 02-02",
       "shard": 2,
-      "title": "灵动云 2027 全览：199元150GB不限时买断优势与双协议兼容解析",
+      "title": "灵动云全览：199元150GB无期限买断包优势及双协议兼容特性",
       "slug": "brand-review-lingdongyun-2027",
       "primaryKeyword": "灵动云机场怎么样",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["lingdongyun"],
+      "relatedBrands": [
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -565,10 +700,13 @@
       "shard": 1,
       "title": "10元以下机场套餐还有哪些真能用：闪跃8元Mini与极连云9.9元月付实测对比",
       "slug": "airports-under-10-cny-monthly-2027",
-      "primaryKeyword": "10元以下便宜机场",
+      "primaryKeyword": "十元以内入门订阅对比",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["shanyue", "jilianyun"],
+      "relatedBrands": [
+        "shanyue",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -581,7 +719,13 @@
       "primaryKeyword": "20元左右月付机场",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["jilianyun", "guangsuyun", "guangnianti", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "guangnianti",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -594,7 +738,14 @@
       "primaryKeyword": "25元以内150GB机场",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["yunjixiexian", "shandianshu", "bianyuanjiedian", "shenxingjiasu", "liulianyun", "dalaoyun"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "shandianshu",
+        "bianyuanjiedian",
+        "shenxingjiasu",
+        "liulianyun",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -607,7 +758,11 @@
       "primaryKeyword": "200GB月付机场推荐",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["guangsuyun", "jilianyun", "guangnianti"],
+      "relatedBrands": [
+        "guangsuyun",
+        "jilianyun",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -620,7 +775,12 @@
       "primaryKeyword": "50元大流量机场推荐",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "feiv", "lingdongyun", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "lingdongyun",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -633,7 +793,13 @@
       "primaryKeyword": "600GB月付机场对比",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "shandianshu", "shenxingjiasu", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shandianshu",
+        "shenxingjiasu",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -646,7 +812,12 @@
       "primaryKeyword": "1TB月付机场推荐",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -654,12 +825,18 @@
       "id": "PH-048",
       "batch": "TASK 02-03",
       "shard": 1,
-      "title": "每月7.5元至8元的年付机场合集：89元、90元与96元年付档位深度排榜",
+      "title": "月均不到八元的包年阵营合集：八十九、九十与九十六元全年档排榜",
       "slug": "8-cny-per-month-annual-airport-plans",
       "primaryKeyword": "每月8元年付机场",
       "pillar": "monthly-vs-annual",
       "searchIntent": "commercial",
-      "relatedBrands": ["guangnianti", "tiziyun", "sujie", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "guangnianti",
+        "tiziyun",
+        "sujie",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -672,7 +849,10 @@
       "primaryKeyword": "80GB每月年付机场",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["yinxingren", "langwang"],
+      "relatedBrands": [
+        "yinxingren",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -680,12 +860,18 @@
       "id": "PH-050",
       "batch": "TASK 02-03",
       "shard": 1,
-      "title": "单GB低至0.107元的秘密：揭秘全站单价最低的五款在售机场套餐",
+      "title": "单位成本下探至一毛钱区间：全站每G均价最低的五款在售档位盘点",
       "slug": "lowest-cost-per-gb-airport-plans-2027",
       "primaryKeyword": "单GB最便宜的机场",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "sujie", "yinxingren", "dalaoyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "yinxingren",
+        "dalaoyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -693,12 +879,15 @@
       "id": "PH-051",
       "batch": "TASK 02-03",
       "shard": 2,
-      "title": "环球梯 vs 大佬云全面对决：No.1与No.2在月付、年付及不限时包上的核心差异",
+      "title": "环球梯对决大佬云：冠亚军在月租、包年和买断量包上的核心分野",
       "slug": "huanqiuti-vs-dalaoyun-comparison-2027",
       "primaryKeyword": "环球梯和大佬云哪个好",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -711,7 +900,10 @@
       "primaryKeyword": "大佬云和云界线对比",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -724,7 +916,10 @@
       "primaryKeyword": "神行加速和闪电鼠对比",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["shenxingjiasu", "shandianshu"],
+      "relatedBrands": [
+        "shenxingjiasu",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -732,12 +927,15 @@
       "id": "PH-054",
       "batch": "TASK 02-03",
       "shard": 2,
-      "title": "榴莲云 vs 闪跃深度对比：常规大流量月付阶梯与弹性1TB总量包的抉择",
+      "title": "榴莲云PK闪跃：按月阶梯高配包同1TB年度大盘怎么挑选",
       "slug": "liulianyun-vs-shanyue-comparison",
       "primaryKeyword": "榴莲云和闪跃哪个好",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["liulianyun", "shanyue"],
+      "relatedBrands": [
+        "liulianyun",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -750,7 +948,10 @@
       "primaryKeyword": "极连云和光速云对比",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["jilianyun", "guangsuyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -763,7 +964,10 @@
       "primaryKeyword": "速界和可信云哪个好",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["sujie", "kexinyun"],
+      "relatedBrands": [
+        "sujie",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -776,7 +980,10 @@
       "primaryKeyword": "飞V和隐形人对比",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["feiv", "yinxingren"],
+      "relatedBrands": [
+        "feiv",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -789,7 +996,10 @@
       "primaryKeyword": "暮光加速和灵动云对比",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["muguangjiasu", "lingdongyun"],
+      "relatedBrands": [
+        "muguangjiasu",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -802,7 +1012,10 @@
       "primaryKeyword": "光年梯和梯子云对比",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["guangnianti", "tiziyun"],
+      "relatedBrands": [
+        "guangnianti",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -810,12 +1023,15 @@
       "id": "PH-060",
       "batch": "TASK 02-03",
       "shard": 2,
-      "title": "浪网 vs 边缘节点对比：BGP双协议多面手与IPLC/VLESS极简专精派之别",
+      "title": "浪网PK边缘节点：动态多线兼容全能型与极简专线轻量派的区别",
       "slug": "langwang-vs-bianyuanjiedian-comparison",
       "primaryKeyword": "浪网和边缘节点对比",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "comparison",
-      "relatedBrands": ["langwang", "bianyuanjiedian"],
+      "relatedBrands": [
+        "langwang",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -823,12 +1039,15 @@
       "id": "PH-061",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "百元以内买断长效买断包选购：环球39元、99元对比大佬云99元闲云包",
+      "title": "百元门槛内买断长效包筛选：环球梯39元和99元PK大佬云闲云包",
       "slug": "onetime-packs-under-100-cny-guide",
       "primaryKeyword": "百元内长效买断包",
       "pillar": "onetime-backup-plans",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -836,12 +1055,17 @@
       "id": "PH-062",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "两百元级不限时买断包横评：梯子云169元、飞V189元与大佬云灵动云199元",
+      "title": "两百元价位无期限买断包横评：梯子云、飞V、大佬云与灵动云对比",
       "slug": "200-cny-onetime-traffic-packs-review",
       "primaryKeyword": "200元左右不限时机场",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["tiziyun", "feiv", "dalaoyun", "lingdongyun"],
+      "relatedBrands": [
+        "tiziyun",
+        "feiv",
+        "dalaoyun",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -849,12 +1073,14 @@
       "id": "PH-063",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "大容量不限时包值不值得买：环球299元400GB与688元1000GB回本周期测算",
+      "title": "大额买断长效包何时算值：环球梯400GB与1000GB回本账单推演",
       "slug": "large-onetime-400gb-1000gb-roi-analysis",
       "primaryKeyword": "1000GB长效买断包",
       "pillar": "onetime-backup-plans",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti"],
+      "relatedBrands": [
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -867,7 +1093,11 @@
       "primaryKeyword": "低频使用买什么机场",
       "pillar": "onetime-backup-plans",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -875,12 +1105,16 @@
       "id": "PH-065",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "怎样给不限时备用包配置客户端策略组，防止后台测速悄悄耗尽宝贵流量",
+      "title": "如何给备用买断包设置分流策略，避免后台轮询测速偷跑可用配额",
       "slug": "prevent-background-healthcheck-drain-onetime",
       "primaryKeyword": "备用机场防止偷跑流量",
       "pillar": "onetime-backup-plans",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "lingdongyun", "muguangjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "lingdongyun",
+        "muguangjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -888,12 +1122,16 @@
       "id": "PH-066",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "浪网239元180GB与隐形人229元160GB、暮光219元150GB买断细节比较",
+      "title": "两百余元长效买断档细比：浪网180GB、隐形人160GB与暮光150GB",
       "slug": "219-to-239-cny-onetime-packs-comparison",
       "primaryKeyword": "买断长效配额对比",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["langwang", "yinxingren", "muguangjiasu"],
+      "relatedBrands": [
+        "langwang",
+        "yinxingren",
+        "muguangjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -901,12 +1139,17 @@
       "id": "PH-067",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "不限时包与年付轻量包该如何取舍：用满一年和不设期限的真实边界",
+      "title": "无期限按量包对决轻度包年档：全年高频用与低频备用的真实分界",
       "slug": "onetime-vs-lightweight-annual-decision",
       "primaryKeyword": "不限时包和年付哪个划算",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "muguangjiasu", "lingdongyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "muguangjiasu",
+        "lingdongyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -919,7 +1162,12 @@
       "primaryKeyword": "短期用一个月机场推荐",
       "pillar": "onetime-backup-plans",
       "searchIntent": "commercial",
-      "relatedBrands": ["jilianyun", "shanyue", "huanqiuti", "guangsuyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "shanyue",
+        "huanqiuti",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -927,12 +1175,18 @@
       "id": "PH-069",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "全站12档在售一次性不限时套餐单GB成本排行榜（0.69元至1.46元）",
+      "title": "全站十二款无过期买断包每G单价排座次（0.69元到1.46元区间）",
       "slug": "all-12-onetime-plans-per-gb-leaderboard",
-      "primaryKeyword": "一次性不限时套餐排行",
+      "primaryKeyword": "长效按量买断档位排名",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun", "langwang", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun",
+        "langwang",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -940,12 +1194,16 @@
       "id": "PH-070",
       "batch": "TASK 02-03",
       "shard": 3,
-      "title": "双机场热备切换演练：主力节点维护期间如何10秒内切到备用不限时订阅",
+      "title": "双通道热备容灾演练：主用线路维护时如何快速接管备用长效订阅",
       "slug": "dual-airport-failover-10-second-switch",
       "primaryKeyword": "双机场快速切换教程",
       "pillar": "onetime-backup-plans",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -953,12 +1211,16 @@
       "id": "PH-071",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "ChatGPT与Claude频繁提示异常验证怎么办：固定出口国家分流策略详解",
+      "title": "海外对话助手频弹人机核验如何化解：固定单一落地国家策略",
       "slug": "fix-chatgpt-claude-captcha-sticky-region",
-      "primaryKeyword": "ChatGPT频繁人机验证解决",
+      "primaryKeyword": "AI对话工具频繁验证修复",
       "pillar": "ai-streaming-guide",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "feiv", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -966,12 +1228,16 @@
       "id": "PH-072",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "Gemini与主流辅助编程软件的分流规则配置模板思路",
+      "title": "海外代码助手与辅助编程工具的专属规则组编排思路",
       "slug": "ai-coding-ide-routing-rules-guide",
       "primaryKeyword": "AI编程工具代理分流规则",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -979,12 +1245,17 @@
       "id": "PH-073",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "4K Netflix与Disney+每月要买多少GB流量才不慌：码率与时长实算表",
+      "title": "超高清海外剧集平台月耗流量精算表：码率换算与观影时长对照",
       "slug": "4k-streaming-monthly-traffic-calculator",
       "primaryKeyword": "看4K流媒体需要多少流量",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "liulianyun", "shandianshu", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "liulianyun",
+        "shandianshu",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -992,12 +1263,17 @@
       "id": "PH-074",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "YouTube 4K免缓冲与晚高峰吞吐保障：如何挑选300GB以上中大流量月付",
+      "title": "超清视频晚高峰流畅播放不卡顿：三百GB以上中大型月租挑选门道",
       "slug": "youtube-4k-high-bandwidth-monthly-airports",
-      "primaryKeyword": "看YouTube 4K机场推荐",
+      "primaryKeyword": "超清视频大流量服务商",
       "pillar": "ai-streaming-guide",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "muguangjiasu", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "muguangjiasu",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1007,10 +1283,14 @@
       "shard": 4,
       "title": "跨境电商运营与多店铺后台管理需要注意的代理隔离与节点稳定性要点",
       "slug": "cross-border-ecommerce-proxy-isolation-tips",
-      "primaryKeyword": "跨境电商机场使用注意",
+      "primaryKeyword": "跨境店铺运营代理隔离要点",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1018,12 +1298,16 @@
       "id": "PH-076",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "GitHub克隆、npm包拉取与容器镜像加速的终端代理环境变量配置法",
+      "title": "代码库拉取、组件包下载及容器镜像的终端出口变量设定法",
       "slug": "developer-cli-git-docker-proxy-config",
-      "primaryKeyword": "Git和Docker终端代理设置",
+      "primaryKeyword": "命令行开发拉取代理配置",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "guangsuyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1036,7 +1320,12 @@
       "primaryKeyword": "科研查文献机场推荐",
       "pillar": "ai-streaming-guide",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "sujie", "tiziyun", "guangnianti"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "tiziyun",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1044,12 +1333,16 @@
       "id": "PH-078",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "TikTok与海外短视频运营分流：独立策略组与DNS防定位泄漏检查清单",
+      "title": "跨境短视频运营隔离分流：独立出口规则组及域名解析防露检测清单",
       "slug": "short-video-dns-leak-check-checklist",
       "primaryKeyword": "海外短视频节点分流设置",
       "pillar": "ai-streaming-guide",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "shenxingjiasu", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1057,12 +1350,16 @@
       "id": "PH-079",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "Telegram语音通话、大文件群组下载消耗多少流量：桌面缓存清理与配额估算",
+      "title": "海外即时通讯语音与大文件群组流量消耗实算：本地缓存清理与配额控制",
       "slug": "telegram-media-cache-and-traffic-usage",
-      "primaryKeyword": "Telegram消耗流量估算",
+      "primaryKeyword": "即时通讯软件流量消耗估算",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["yunjixiexian", "guangsuyun", "bianyuanjiedian"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "guangsuyun",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1070,12 +1367,17 @@
       "id": "PH-080",
       "batch": "TASK 02-03",
       "shard": 4,
-      "title": "跨国远程视频会议（Zoom/Teams/Meet）如何选低抖动专线与避开高丢包时段",
+      "title": "跨国远程线上会议如何挑选低抖动专线与避开晚间高丢包波段",
       "slug": "remote-video-meeting-low-jitter-lines",
       "primaryKeyword": "跨国远程会议低延迟机场",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1083,12 +1385,15 @@
       "id": "PH-081",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "Clash Verge Rev全局扩展脚本入门：不改动机场原始订阅实现自定义AI分流",
+      "title": "桌面图形分流工具全局扩展脚本入门：不动原配置实现AI独立分流",
       "slug": "clash-verge-rev-global-override-script",
-      "primaryKeyword": "Clash Verge Rev覆写脚本",
+      "primaryKeyword": "桌面代理端全局覆写脚本",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1096,12 +1401,15 @@
       "id": "PH-082",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "Mihomo内核Fake-IP与Redir-Host模式深度对比：各自适用环境与排错方法",
+      "title": "开源分流内核虚假地址映射与真实域名解析双模式对比及适用场景",
       "slug": "mihomo-fake-ip-vs-redir-host-explained",
-      "primaryKeyword": "Mihomo Fake-IP和Redir-Host区别",
+      "primaryKeyword": "开源内核双解析模式区别",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1109,12 +1417,16 @@
       "id": "PH-083",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "FlClash跨平台体验与WebDAV订阅同步实战：Windows与Android无缝联动",
+      "title": "轻量跨端代理工具云端配置同步实战：电脑与手机多端配置无缝衔接",
       "slug": "flclash-webdav-sync-cross-platform",
-      "primaryKeyword": "FlClash配置与WebDAV同步",
+      "primaryKeyword": "跨端代理端云同步配置法",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["dalaoyun", "guangsuyun", "shandianshu"],
+      "relatedBrands": [
+        "dalaoyun",
+        "guangsuyun",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1122,12 +1434,15 @@
       "id": "PH-084",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "Shadowrocket小火箭自定义场景与Wi-Fi/蜂窝网络自动策略切换设置",
+      "title": "苹果手机小火箭多场景联动与无线局域网、蜂窝数据自动切换设置",
       "slug": "shadowrocket-scene-auto-switch-wifi-5g",
-      "primaryKeyword": "Shadowrocket场景自动切换",
+      "primaryKeyword": "小火箭Wi-Fi与蜂窝自动切换",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1135,12 +1450,16 @@
       "id": "PH-085",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "Stash苹果全家桶配置指南：iPhone、Mac与Apple TV共鸣同一Clash规则",
+      "title": "苹果多端生态客户端统一配置指南：手机、电脑与电视共享同一套分流规则",
       "slug": "stash-apple-ecosystem-ios-mac-tvos",
-      "primaryKeyword": "Stash苹果客户端教程",
+      "primaryKeyword": "苹果全生态分流端上手指南",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "liulianyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "liulianyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1148,12 +1467,16 @@
       "id": "PH-086",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "v2rayN切换新核心与实际链路握手响应测算：桌面老玩家升级指南",
+      "title": "老牌桌面代理工具升级新内核实测：链路握手耗时对比与迁移指引",
       "slug": "v2rayn-switch-sing-box-core-guide",
-      "primaryKeyword": "v2rayN切换sing-box内核",
+      "primaryKeyword": "老牌桌面代理端切换新核心",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["jilianyun", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1161,12 +1484,16 @@
       "id": "PH-087",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "v2rayNG安卓端防杀后台与分应用绕过白名单设置（兼容主流定制系统）",
+      "title": "安卓轻量代理端防后台查杀及按应用指定绕行名单设法（适配主流系统）",
       "slug": "v2rayng-android-keep-alive-per-app",
-      "primaryKeyword": "v2rayNG后台保活分应用代理",
+      "primaryKeyword": "安卓端代理保活分应用白名单",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["jilianyun", "guangnianti", "tiziyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangnianti",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1174,12 +1501,16 @@
       "id": "PH-088",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "sing-box官方App（SFI/SFM/SFA）导入远程JSON配置文件常见报错排查",
+      "title": "新一代通用内核官方全端应用导入远程配置文件常见报错逐项排查",
       "slug": "sing-box-official-app-json-import-fixes",
-      "primaryKeyword": "sing-box导入配置报错",
+      "primaryKeyword": "通用内核官方端导入报错修复",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "yunjixiexian", "kexinyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1187,12 +1518,16 @@
       "id": "PH-089",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "桌面客户端TUN模式与系统代理模式该如何选：游戏、终端与浏览器实测区别",
+      "title": "PC端虚拟网络接管与常规系统级代理由谁担纲：游戏和网页实测",
       "slug": "tun-mode-vs-system-proxy-explained",
-      "primaryKeyword": "TUN模式和系统代理区别",
+      "primaryKeyword": "虚拟网卡接管与常规系统代理区别",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1200,12 +1535,16 @@
       "id": "PH-090",
       "batch": "TASK 02-03",
       "shard": 5,
-      "title": "客户端节点延迟显示-1或超时但网页能打开？解读自动测速探针原理",
+      "title": "软件测速返回负一或超时却能正常打开网页？拆解探针检测机理",
       "slug": "client-url-test-timeout-but-working",
       "primaryKeyword": "Clash测速超时但能上网",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["yunjixiexian", "sujie", "bianyuanjiedian"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1213,12 +1552,16 @@
       "id": "PH-091",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "为什么2027核心20强机场全面普及VLESS协议：轻量包头与并发调度优势",
+      "title": "为何今年头部二十强广泛采纳轻简无状态传密机制：开销与并发解析",
       "slug": "why-vless-protocol-dominates-2027-airports",
-      "primaryKeyword": "VLESS协议优势解析",
+      "primaryKeyword": "轻简无状态传密机制解读",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1226,12 +1569,17 @@
       "id": "PH-092",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "IEPL专线、IPLC专线与BGP多线入口在技术链路上各自负责哪一段传输",
+      "title": "国际私有专线、跨境内网通道与多线智能接入在传输链路上各自的分工",
       "slug": "iepl-iplc-bgp-network-segments-explained",
-      "primaryKeyword": "BGP多线入口与专线关系",
+      "primaryKeyword": "多线智能接入与专线分工关系",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["feiv", "muguangjiasu", "langwang", "dalaoyun"],
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu",
+        "langwang",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1239,12 +1587,16 @@
       "id": "PH-093",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "电信、联通、移动三大宽带运营商晚上8点跨境路由为什么容易出现差异",
+      "title": "国内三大固网宽带夜间八点跨境出境路由产生明显差异的底层原因",
       "slug": "telecom-unicom-cmcc-peak-hour-routing-diff",
       "primaryKeyword": "三网晚高峰机场表现差异",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "feiv", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1252,12 +1604,16 @@
       "id": "PH-094",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "OpenWrt软路由接入机场订阅实战：OpenClash与Nikki（Mihomo）核心差异",
+      "title": "开源软路由系统接入代理订阅实战：传统图形插件与新代轻核方案差异",
       "slug": "openwrt-openclash-vs-nikki-mihomo-guide",
-      "primaryKeyword": "OpenWrt软路由机场配置",
+      "primaryKeyword": "开源软路由插件分流配置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "jilianyun", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1265,12 +1621,16 @@
       "id": "PH-095",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "校园网与企业内网严格防火墙下，如何判断机场端口与TLS特征是否可用",
+      "title": "高校宿舍与公司严控内网环境下，怎么验证外部端口与加密握手可用性",
       "slug": "campus-and-corporate-firewall-compatibility",
       "primaryKeyword": "校园网机场连接排查",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["guangnianti", "shanyue", "jilianyun"],
+      "relatedBrands": [
+        "guangnianti",
+        "shanyue",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1278,12 +1638,16 @@
       "id": "PH-096",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "香港、日本、新加坡、美国四类热门落地地区在延迟与解锁上的典型分工",
+      "title": "港日新美四大常见落地出口区域在往返时延与服务解锁上的典型分工",
       "slug": "hk-jp-sg-us-node-region-selection-guide",
-      "primaryKeyword": "机场香港日本新加坡美国节点区别",
+      "primaryKeyword": "港日新美四大地区出口差异",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1296,7 +1660,11 @@
       "primaryKeyword": "千兆宽带机场跑不满原因",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shenxingjiasu", "shandianshu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1304,12 +1672,16 @@
       "id": "PH-098",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "家庭多终端并发与路由器科学分流：避免电视盒子占满主力通道带宽",
+      "title": "全家多台终端并发联网与路由器限流策略：不让大屏电视抢占主通道",
       "slug": "home-multi-device-qos-and-tv-routing",
-      "primaryKeyword": "家庭多设备共用机场设置",
+      "primaryKeyword": "全家终端并发限速与分流策略",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1317,12 +1689,16 @@
       "id": "PH-099",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "为什么不建议在日常客户端长期开启“高频自动测速切换”策略",
+      "title": "日常使用为何不推荐长开高频自动跳线策略：损耗与IP漂移副作用",
       "slug": "why-avoid-aggressive-url-test-auto-switch",
       "primaryKeyword": "Clash自动选择节点弊端",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "yunjixiexian", "kexinyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1330,12 +1706,16 @@
       "id": "PH-100",
       "batch": "TASK 02-03",
       "shard": 6,
-      "title": "IPv6网络环境启用后导致分流失效或暴露真实归属地的快速关闭与修正方法",
+      "title": "新代互联网协议开启引发分流漏过与归属地暴露的快速修正步骤",
       "slug": "disable-or-route-ipv6-prevent-leak",
       "primaryKeyword": "机场IPv6分流泄漏修复",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "guangsuyun", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1348,7 +1728,9 @@
       "primaryKeyword": "环球梯优惠码HQ66怎么用",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["huanqiuti"],
+      "relatedBrands": [
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1356,12 +1738,15 @@
       "id": "PH-102",
       "batch": "TASK 02-03",
       "shard": 7,
-      "title": "大佬云dly88与云界线yjx888优惠码实操指南：特价年付能否叠加减免",
+      "title": "大佬云dly88和云界线yjx888口令实操：促销包年是否支持折上减免",
       "slug": "dalaoyun-dly88-yunjixiexian-yjx888-guide",
       "primaryKeyword": "大佬云云界线优惠码用法",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1374,7 +1759,11 @@
       "primaryKeyword": "神行榴莲云闪电鼠优惠码",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["shenxingjiasu", "liulianyun", "shandianshu"],
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1382,12 +1771,16 @@
       "id": "PH-104",
       "batch": "TASK 02-03",
       "shard": 7,
-      "title": "闪跃shanyue、极连云JLY888与光速云AMM优惠码大小写敏感与结账验证提醒",
+      "title": "闪跃shanyue、极连云JLY888与光速云AMM口令字母区分及结账核验提醒",
       "slug": "promo-shanyue-jly888-amm-case-sensitivity",
       "primaryKeyword": "极连云光速云闪跃优惠码",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["shanyue", "jilianyun", "guangsuyun"],
+      "relatedBrands": [
+        "shanyue",
+        "jilianyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1400,7 +1793,13 @@
       "primaryKeyword": "速界可信云光年梯优惠码",
       "pillar": "promo-codes-ledger",
       "searchIntent": "transactional",
-      "relatedBrands": ["sujie", "kexinyun", "guangnianti", "kuaili", "bianyuanjiedian"],
+      "relatedBrands": [
+        "sujie",
+        "kexinyun",
+        "guangnianti",
+        "kuaili",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1408,12 +1807,19 @@
       "id": "PH-106",
       "batch": "TASK 02-03",
       "shard": 7,
-      "title": "为什么飞V、暮光加速、浪网、隐形人、灵动云与梯子云坚持标注无公开优惠码",
+      "title": "飞V、暮光加速、浪网、隐形人、灵动云及梯子云为何不提供公开折扣码",
       "slug": "why-six-brands-list-no-public-promo-code",
       "primaryKeyword": "飞V暮光加速有优惠码吗",
       "pillar": "promo-codes-ledger",
       "searchIntent": "informational",
-      "relatedBrands": ["feiv", "muguangjiasu", "langwang", "yinxingren", "lingdongyun", "tiziyun"],
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu",
+        "langwang",
+        "yinxingren",
+        "lingdongyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1421,12 +1827,16 @@
       "id": "PH-107",
       "batch": "TASK 02-03",
       "shard": 7,
-      "title": "机场套餐“自然月重置”和“购买日起每30天重置”有什么差别？",
+      "title": "按自然月清零与按激活日起每三十天滚动清零两类计费规则有什么区别？",
       "slug": "calendar-month-vs-rolling-30-day-reset",
-      "primaryKeyword": "机场流量重置日怎么算",
+      "primaryKeyword": "配额清零周期两种算法区别",
       "pillar": "monthly-vs-annual",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1436,10 +1846,14 @@
       "shard": 7,
       "title": "月中套餐流量突然耗尽后怎么办：官方重置包、升档补差价与备用包切换对比",
       "slug": "mid-month-traffic-exhausted-solutions",
-      "primaryKeyword": "机场流量提前用完了怎么办",
+      "primaryKeyword": "月中配额耗尽后怎么补救",
       "pillar": "onetime-backup-plans",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "jilianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1452,7 +1866,11 @@
       "primaryKeyword": "机场续费升级套餐注意什么",
       "pillar": "monthly-vs-annual",
       "searchIntent": "informational",
-      "relatedBrands": ["liulianyun", "shenxingjiasu", "shandianshu"],
+      "relatedBrands": [
+        "liulianyun",
+        "shenxingjiasu",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1465,7 +1883,11 @@
       "primaryKeyword": "怎么辨别机场假官网钓鱼站",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["guangsuyun", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "guangsuyun",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1478,7 +1900,10 @@
       "primaryKeyword": "停运机场共同风险特征",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1488,10 +1913,14 @@
       "shard": 8,
       "title": "警惕“全站1倍还是2倍3倍扣流量”猫腻：下单前核实节点流量倍率的方法",
       "slug": "watch-out-for-hidden-traffic-multipliers",
-      "primaryKeyword": "机场节点倍率怎么看",
+      "primaryKeyword": "线路扣费倍率核对方法",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["yunjixiexian", "feiv", "shanyue"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "feiv",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1499,12 +1928,16 @@
       "id": "PH-113",
       "batch": "TASK 02-03",
       "shard": 8,
-      "title": "在线订阅转换工具为什么有泄漏风险：如何用本地客户端覆写替代第三方转换",
+      "title": "外站网页转换器潜藏什么泄露隐患：改为本地规则覆写更稳当",
       "slug": "local-override-instead-of-online-subconverter",
-      "primaryKeyword": "在线订阅转换安全风险",
+      "primaryKeyword": "网页订阅转换器安全隐患",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "kexinyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1512,12 +1945,16 @@
       "id": "PH-114",
       "batch": "TASK 02-03",
       "shard": 8,
-      "title": "机场订阅被他人盗刷流量的常见途径与面板一键重置订阅Token操作指引",
+      "title": "配置地址被别人盗用偷刷流量的常见渠道及后台一键刷新凭证教程",
       "slug": "reset-leaked-subscription-token-immediately",
-      "primaryKeyword": "机场订阅链接泄漏怎么重置",
+      "primaryKeyword": "订阅凭证外泄一键刷新指南",
       "pillar": "airport-risk-checklist",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "guangsuyun", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1530,7 +1967,11 @@
       "primaryKeyword": "一块钱机场靠谱吗",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["jilianyun", "shanyue", "guangnianti"],
+      "relatedBrands": [
+        "jilianyun",
+        "shanyue",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1540,10 +1981,14 @@
       "shard": 8,
       "title": "如何判断某个老牌机场是否在正常维护：官网连通、工单响应与节点更新节奏",
       "slug": "evaluate-airport-maintenance-health-signals",
-      "primaryKeyword": "怎么判断机场是否稳定运营",
+      "primaryKeyword": "辨别服务商持续运维健康度",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "guangsuyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1553,10 +1998,14 @@
       "shard": 8,
       "title": "机场失联应急预案：提前保存发布页、重置订阅备份与临时热点切换方案",
       "slug": "airport-outage-contingency-playbook",
-      "primaryKeyword": "机场官网打不开怎么找回",
+      "primaryKeyword": "主域打不开怎么找回发布页",
       "pillar": "airport-risk-checklist",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["guangsuyun", "huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "guangsuyun",
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1564,12 +2013,16 @@
       "id": "PH-118",
       "batch": "TASK 02-03",
       "shard": 8,
-      "title": "多人合租同一个机场账号为什么容易触发风控封号：设备并发与IP漂移边界",
+      "title": "多人拼单共用单一账号为何易遭封禁风控：在线设备数与地址漂移红线",
       "slug": "why-account-sharing-triggers-airport-ban",
       "primaryKeyword": "机场账号可以几个人共用吗",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1582,7 +2035,11 @@
       "primaryKeyword": "注册机场账号隐私安全注意",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["yunjixiexian", "yinxingren", "bianyuanjiedian"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "yinxingren",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1595,7 +2052,11 @@
       "primaryKeyword": "机场测评商业推广怎么看",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1603,12 +2064,16 @@
       "id": "PH-121",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "Windows 11使用Clash Verge Rev或v2rayN时与游戏加速器、安全卫士端口冲突解决",
+      "title": "电脑分流软件和游戏加速工具、安全卫士碰上本机端口冲突怎样排解",
       "slug": "windows-11-proxy-conflict-with-game-boosters",
-      "primaryKeyword": "Windows机场和游戏加速器冲突",
+      "primaryKeyword": "桌面代理与网游加速器端口冲突",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "shandianshu", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shandianshu",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1616,12 +2081,16 @@
       "id": "PH-122",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "macOS系统下iCloud私人中继、AirDrop与机场增强模式冲突的排查指南",
+      "title": "苹果电脑启用系统代理增强后与云端中继、隔空互传功能互相干扰怎么排错",
       "slug": "macos-icloud-relay-airdrop-proxy-fixes",
       "primaryKeyword": "Mac开启代理隔空投送失灵",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "liulianyun", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "liulianyun",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1629,12 +2098,16 @@
       "id": "PH-123",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "iPhone安装Shadowrocket或Stash指南：美区境外商店账号切换与防锁号提醒",
+      "title": "苹果手机获取海外主流分流应用指引：外区应用商店切换与防封锁提醒",
       "slug": "ios-install-shadowrocket-stash-safely",
       "primaryKeyword": "苹果手机怎么下载小火箭",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "jilianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1642,12 +2115,16 @@
       "id": "PH-124",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "Android与HarmonyOS手机安装FlClash/v2rayNG教程及国产软件直连优化",
+      "title": "安卓与鸿蒙手机部署开源代理端实战及本土应用免绕行直连调优",
       "slug": "android-harmonyos-flclash-v2rayng-setup",
-      "primaryKeyword": "安卓手机机场客户端推荐",
+      "primaryKeyword": "安卓鸿蒙端代理应用部署",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["jilianyun", "guangsuyun", "sujie"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1655,12 +2132,16 @@
       "id": "PH-125",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "Ubuntu与Arch Linux桌面端配置Mihomo/sing-box代理及终端环境变量脚本",
+      "title": "开源桌面发行版部署双代核心实战及命令行出口变量脚本编写",
       "slug": "linux-desktop-mihomo-sing-box-cli-setup",
-      "primaryKeyword": "Linux桌面机场客户端配置",
+      "primaryKeyword": "开源桌面端代理内核配置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "feiv", "bianyuanjiedian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1668,12 +2149,16 @@
       "id": "PH-126",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "Apple TV（tvOS）配合Stash、Shadowrocket或旁路由观看海外流媒体实战",
+      "title": "苹果电视机顶盒搭配生态应用或旁路网关收看海外超清剧集实操",
       "slug": "apple-tv-tvos-stash-shadowrocket-guide",
-      "primaryKeyword": "Apple TV代理配置教程",
+      "primaryKeyword": "电视机顶盒分流代理设置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "liulianyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "liulianyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1681,12 +2166,16 @@
       "id": "PH-127",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "Steam Deck、Switch等掌机接入旁路由或桌面共享代理端口联机加速指南",
+      "title": "便携掌上游戏机连入旁路由或局域网共享端口进行跨区联机加速指南",
       "slug": "steam-deck-switch-lan-proxy-sharing",
       "primaryKeyword": "掌机共享电脑机场代理",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["shandianshu", "shenxingjiasu", "langwang"],
+      "relatedBrands": [
+        "shandianshu",
+        "shenxingjiasu",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1694,12 +2183,16 @@
       "id": "PH-128",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "主流桌面浏览器代理扩展插件与系统全局客户端冲突清理",
+      "title": "网页浏览器内置代理插件与系统层接管客户端规则互相覆盖的清理方法",
       "slug": "browser-proxy-extension-vs-system-client",
-      "primaryKeyword": "浏览器代理插件冲突关闭",
+      "primaryKeyword": "网页插件与系统代理覆盖清理",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["yunjixiexian", "kexinyun", "guangnianti"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "kexinyun",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1709,10 +2202,14 @@
       "shard": 9,
       "title": "iPad随航分屏与移动办公场景下，如何配置小火箭按需自动拉起VPN隧道",
       "slug": "ipad-on-demand-vpn-rule-shadowrocket",
-      "primaryKeyword": "iPad小火箭按需连接设置",
+      "primaryKeyword": "平板端小火箭按需唤醒设置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1720,12 +2217,16 @@
       "id": "PH-130",
       "batch": "TASK 02-03",
       "shard": 9,
-      "title": "换新电脑或手机后怎样快速导出导入本地Clash Verge Rev覆写规则与订阅",
+      "title": "更换新设备后如何完整打包迁移本机代理订阅库与自定义覆写规则",
       "slug": "migrate-clash-verge-rev-profiles-new-pc",
-      "primaryKeyword": "换电脑迁移Clash配置方法",
+      "primaryKeyword": "换新设备迁移代理配置教程",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1733,12 +2234,16 @@
       "id": "PH-131",
       "batch": "TASK 02-03",
       "shard": 10,
-      "title": "南方电信家庭宽带晚高峰跨境选型：为什么优先考虑带多入口的IEPL专线",
+      "title": "南方电信家宽晚高峰跨境选型：为何优选配备多点接入的国际私有专线",
       "slug": "southern-china-telecom-iepl-selection-tips",
       "primaryKeyword": "电信宽带晚上好用的机场",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1746,12 +2251,16 @@
       "id": "PH-132",
       "batch": "TASK 02-03",
       "shard": 10,
-      "title": "北方联通宽带用户选机场技巧：日韩节点响应与BGP多线入口实际体感对照",
+      "title": "北方联通家宽挑选攻略：日韩方向往返时延及动态多线入口实测体验",
       "slug": "northern-unicom-jp-kr-bgp-airport-guide",
       "primaryKeyword": "北方联通选什么机场好",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "commercial",
-      "relatedBrands": ["feiv", "muguangjiasu", "langwang"],
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1764,7 +2273,12 @@
       "primaryKeyword": "移动宽带稳不稳机场推荐",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "feiv", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1777,7 +2291,12 @@
       "primaryKeyword": "自由职业者高性价比机场组合",
       "pillar": "monthly-vs-annual",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "sujie", "tiziyun", "guangnianti"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "tiziyun",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1790,7 +2309,12 @@
       "primaryKeyword": "留学申请短期机场推荐",
       "pillar": "monthly-vs-annual",
       "searchIntent": "commercial",
-      "relatedBrands": ["jilianyun", "guangsuyun", "yunjixiexian", "huanqiuti"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "yunjixiexian",
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1803,7 +2327,12 @@
       "primaryKeyword": "大流量网盘同步机场",
       "pillar": "ai-streaming-guide",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1811,12 +2340,16 @@
       "id": "PH-137",
       "batch": "TASK 02-03",
       "shard": 10,
-      "title": "数字游民高频移动切换酒店Wi-Fi环境：客户端抗断线重连与协议优选建议",
+      "title": "商旅人士频繁更换酒店无线网环境：代理客户端快速重连与协议建议",
       "slug": "digital-nomad-hotel-wifi-roaming-tips",
-      "primaryKeyword": "出差酒店Wi-Fi连机场技巧",
+      "primaryKeyword": "商旅酒店无线网代理重连",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1829,7 +2362,11 @@
       "primaryKeyword": "老人低频使用简单机场",
       "pillar": "onetime-backup-plans",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1837,12 +2374,16 @@
       "id": "PH-139",
       "batch": "TASK 02-03",
       "shard": 10,
-      "title": "小型设计/研发团队3到5人分摊购买大流量月付的可行性与合规注意边界",
+      "title": "三至五人小型工作室合购高配月租方案的可行性与并发风控边界",
       "slug": "small-team-high-quota-plan-boundaries",
       "primaryKeyword": "小团队共用大流量机场",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "feiv", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1855,7 +2396,11 @@
       "primaryKeyword": "新手买机场入门术语科普",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "yunjixiexian", "jilianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1863,12 +2408,14 @@
       "id": "PH-141",
       "batch": "TASK 02-04",
       "shard": 1,
-      "title": "从环球梯轻享110GB升级至畅游280GB或尊享600GB的最佳切换时机分析",
+      "title": "环球梯轻享110GB调升畅游280GB乃至尊享600GB的合理跨档时机",
       "slug": "huanqiuti-tier-upgrade-timing-guide",
       "primaryKeyword": "环球梯套餐升级时机",
       "pillar": "huanqiuti",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti"],
+      "relatedBrands": [
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1876,12 +2423,14 @@
       "id": "PH-142",
       "batch": "TASK 02-04",
       "shard": 1,
-      "title": "大佬云7档套餐全景换算：如何从19.99元月付平滑过渡到96元年付或闲云包",
+      "title": "大佬云全系七档折算：入门19.99元月租怎么平顺转进96元年卡或闲云包",
       "slug": "dalaoyun-plan-transition-strategy",
       "primaryKeyword": "大佬云套餐升级续费",
       "pillar": "brands",
       "searchIntent": "informational",
-      "relatedBrands": ["dalaoyun"],
+      "relatedBrands": [
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1894,7 +2443,11 @@
       "primaryKeyword": "双档精简机场续费对比",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["yunjixiexian", "sujie", "kexinyun"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1907,7 +2460,10 @@
       "primaryKeyword": "神行加速榴莲云续费对比",
       "pillar": "brands",
       "searchIntent": "comparison",
-      "relatedBrands": ["shenxingjiasu", "liulianyun"],
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1915,12 +2471,14 @@
       "id": "PH-145",
       "batch": "TASK 02-04",
       "shard": 1,
-      "title": "闪跃8元微光Mini试水完毕后，升级闪动150GB还是直接买134元1TB跃迁",
+      "title": "闪跃8元微光轻享初体验到期后，转闪动150GB还是直购1TB大盘",
       "slug": "shanyue-after-mini-upgrade-path",
       "primaryKeyword": "闪跃微光Mini后续升级",
       "pillar": "brands",
       "searchIntent": "commercial",
-      "relatedBrands": ["shanyue"],
+      "relatedBrands": [
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1933,7 +2491,11 @@
       "primaryKeyword": "极连云9.9元月付够用吗",
       "pillar": "brands",
       "searchIntent": "informational",
-      "relatedBrands": ["jilianyun", "huanqiuti", "sujie"],
+      "relatedBrands": [
+        "jilianyun",
+        "huanqiuti",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1946,7 +2508,9 @@
       "primaryKeyword": "光速云续费与官网保存",
       "pillar": "promo-codes-ledger",
       "searchIntent": "informational",
-      "relatedBrands": ["guangsuyun"],
+      "relatedBrands": [
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1956,10 +2520,14 @@
       "shard": 1,
       "title": "光年梯、梯子云与边缘节点三家百元以下年付到期前的横向迁徙备选清单",
       "slug": "under-100-cny-annual-renewal-alternatives",
-      "primaryKeyword": "百元以下年付机场备选",
+      "primaryKeyword": "百元档包年服务商替代备选",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["guangnianti", "tiziyun", "bianyuanjiedian"],
+      "relatedBrands": [
+        "guangnianti",
+        "tiziyun",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1972,7 +2540,13 @@
       "primaryKeyword": "飞V隐形人浪网平替推荐",
       "pillar": "brands",
       "searchIntent": "comparison",
-      "relatedBrands": ["feiv", "muguangjiasu", "yinxingren", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu",
+        "yinxingren",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1980,12 +2554,16 @@
       "id": "PH-150",
       "batch": "TASK 02-04",
       "shard": 1,
-      "title": "快狸120元IPLC年付用户想增加月度弹性时该如何组合搭配第二品牌",
+      "title": "快狸一百二十元专线年卡用户若需叠加月度弹性用量该如何选配副卡",
       "slug": "kuaili-annual-pairing-with-monthly-plan",
       "primaryKeyword": "快狸机场搭配第二机场",
       "pillar": "onetime-backup-plans",
       "searchIntent": "informational",
-      "relatedBrands": ["kuaili", "huanqiuti", "jilianyun"],
+      "relatedBrands": [
+        "kuaili",
+        "huanqiuti",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -1998,7 +2576,13 @@
       "primaryKeyword": "每月60GB机场选哪家",
       "pillar": "monthly-vs-annual",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "tiziyun", "jilianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "tiziyun",
+        "jilianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2011,7 +2595,14 @@
       "primaryKeyword": "100GB月付机场排行榜",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "guangsuyun", "guangnianti", "lingdongyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun",
+        "guangnianti",
+        "lingdongyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2024,7 +2615,15 @@
       "primaryKeyword": "150GB月付机场哪家好",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["yunjixiexian", "liulianyun", "shanyue", "dalaoyun", "sujie", "kexinyun", "feiv"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "liulianyun",
+        "shanyue",
+        "dalaoyun",
+        "sujie",
+        "kexinyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2037,7 +2636,14 @@
       "primaryKeyword": "250GB月付机场推荐",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["guangsuyun", "guangnianti", "huanqiuti", "shandianshu", "shenxingjiasu", "liulianyun"],
+      "relatedBrands": [
+        "guangsuyun",
+        "guangnianti",
+        "huanqiuti",
+        "shandianshu",
+        "shenxingjiasu",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2050,7 +2656,14 @@
       "primaryKeyword": "300GB月付机场推荐",
       "pillar": "rankings",
       "searchIntent": "comparison",
-      "relatedBrands": ["muguangjiasu", "dalaoyun", "shanyue", "yinxingren", "feiv", "lingdongyun"],
+      "relatedBrands": [
+        "muguangjiasu",
+        "dalaoyun",
+        "shanyue",
+        "yinxingren",
+        "feiv",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2063,7 +2676,13 @@
       "primaryKeyword": "500GB月付机场性价比",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "liulianyun", "shandianshu", "shenxingjiasu", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "liulianyun",
+        "shandianshu",
+        "shenxingjiasu",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2076,7 +2695,13 @@
       "primaryKeyword": "超大流量机场旗舰套餐",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "liulianyun", "feiv", "shanyue"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "liulianyun",
+        "feiv",
+        "shanyue"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2089,7 +2714,10 @@
       "primaryKeyword": "小容量备用流量包推荐",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2102,7 +2730,14 @@
       "primaryKeyword": "150GB长效买断包对比",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["tiziyun", "feiv", "lingdongyun", "dalaoyun", "yinxingren", "langwang"],
+      "relatedBrands": [
+        "tiziyun",
+        "feiv",
+        "lingdongyun",
+        "dalaoyun",
+        "yinxingren",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2115,7 +2750,11 @@
       "primaryKeyword": "机场流量资费计算器使用",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2128,7 +2767,10 @@
       "primaryKeyword": "客户端地理站点规则更新失败",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2136,12 +2778,15 @@
       "id": "PH-162",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "Clash YAML配置中的远程规则集与sing-box 二进制分流规则集区别浅析",
+      "title": "传统文本格式远程规则集与新型二进制编译分流规则库性能差距解析",
       "slug": "clash-rule-providers-vs-sing-box-srs",
-      "primaryKeyword": "二进制分流规则集优势",
+      "primaryKeyword": "新版编译态分流规则库特点",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2149,12 +2794,16 @@
       "id": "PH-163",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "为什么国内微信图片、网盘下载开启分流后依然变慢：常见DNS污染与分流漏网排查",
+      "title": "启用分流后本土社交图片与云盘下载反而降速：域名解析偏移与漏判排查",
       "slug": "domestic-apps-slow-with-proxy-dns-fix",
-      "primaryKeyword": "开代理后国内软件变慢解决",
+      "primaryKeyword": "开代理后本土应用降速排查",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["yunjixiexian", "guangsuyun", "sujie"],
+      "relatedBrands": [
+        "yunjixiexian",
+        "guangsuyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2162,12 +2811,16 @@
       "id": "PH-164",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "如何为常用生产力工具（Notion、Figma、Linear）写三条极简自定义直连/代理规则",
+      "title": "如何为海外云端协作笔记与设计白板编写三条极简定向分流规则",
       "slug": "custom-routing-rules-for-productivity-apps",
       "primaryKeyword": "生产力软件分流规则写法",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2175,12 +2828,16 @@
       "id": "PH-165",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "订阅链接在客户端提示403、404或SSL证书错误时的五个逐项自检步骤",
+      "title": "拉取订阅地址遇到403拒绝、404失效或证书握手报错的五步自查法",
       "slug": "subscription-fetch-403-404-ssl-fixes",
-      "primaryKeyword": "机场订阅拉取失败403解决",
+      "primaryKeyword": "拉取订阅报错403及证书修复",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["guangsuyun", "kexinyun", "bianyuanjiedian"],
+      "relatedBrands": [
+        "guangsuyun",
+        "kexinyun",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2188,12 +2845,16 @@
       "id": "PH-166",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "同一条机场订阅在不同软件里测速差异大：TCP Ping、HTTPing与真连接区别",
+      "title": "同一个订阅在两款软件测出延迟相差甚远：握手探测与真实连接测法差异",
       "slug": "tcp-ping-vs-httping-vs-url-test-latency",
       "primaryKeyword": "机场真连接延迟和Ping区别",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "shandianshu", "liulianyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shandianshu",
+        "liulianyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2201,12 +2862,16 @@
       "id": "PH-167",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "公司内网需要保留内网OA和GitLab直连：Clash私有网段Bypass规范写法",
+      "title": "企业办公需保留内部OA与私有代码库直连：本地私网地址段放行规范",
       "slug": "corporate-intranet-lan-bypass-cidr-rules",
       "primaryKeyword": "公司内网OA代理绕过设置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2214,12 +2879,16 @@
       "id": "PH-168",
       "batch": "TASK 02-04",
       "shard": 3,
-      "title": "macOS系统更新后无法加载Clash系统代理或TUN虚拟网卡权限被重置的恢复法",
+      "title": "苹果电脑升级系统后系统代理权限与虚拟网卡服务被重置的恢复步骤",
       "slug": "macos-update-tun-helper-permission-reset",
-      "primaryKeyword": "Mac系统更新后Clash失灵",
+      "primaryKeyword": "苹果电脑升级后代理失灵恢复",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "shanyue", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2232,7 +2901,11 @@
       "primaryKeyword": "Clash允许局域网共享教程",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["dalaoyun", "liulianyun", "yinxingren"],
+      "relatedBrands": [
+        "dalaoyun",
+        "liulianyun",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2245,7 +2918,11 @@
       "primaryKeyword": "查看哪个软件消耗机场流量",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "jilianyun", "guangnianti"],
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "guangnianti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2253,12 +2930,16 @@
       "id": "PH-171",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "VLESS或Trojan节点报错TLS 安全握手超时 Timeout：电脑系统时间偏差一键同步法",
+      "title": "加密隧道弹出安全握手超时报错怎么办：同步校准电脑时钟一键处理",
       "slug": "fix-tls-handshake-timeout-system-clock-sync",
-      "primaryKeyword": "TLS握手超时时间同步解决",
+      "primaryKeyword": "安全握手超时时钟校准修复",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "yunjixiexian", "bianyuanjiedian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "bianyuanjiedian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2266,12 +2947,16 @@
       "id": "PH-172",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "Windows下Clash Verge Rev无法安装系统服务模式虚拟网卡服务的修复步骤",
+      "title": "PC桌面端分流软件无法挂载系统服务及虚拟网卡驱动的完整修复流程",
       "slug": "fix-clash-verge-service-mode-install-error",
-      "primaryKeyword": "Clash Verge服务模式安装失败",
+      "primaryKeyword": "桌面代理端服务模式挂载失败",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "shenxingjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shenxingjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2279,12 +2964,16 @@
       "id": "PH-173",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "关闭代理软件后浏览器突然上不了网怎么办：清理残留Windows系统代理开关",
+      "title": "退出分流客户端后网页突然彻底断网怎么修：清除电脑残留端口接管设置",
       "slug": "fix-no-internet-after-closing-proxy-client",
       "primaryKeyword": "关掉代理后电脑上不了网",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["jilianyun", "guangsuyun", "sujie"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2292,12 +2981,16 @@
       "id": "PH-174",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "iPhone小火箭开启后依然打不开海外网页：排查蜂窝权限、DNS缓存与配置文件",
+      "title": "苹果手机打开小火箭开关仍无法访问海外站点：核查蜂窝授权与本地缓存",
       "slug": "fix-shadowrocket-connected-but-no-page-load",
       "primaryKeyword": "小火箭连上但打不开网页",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "shanyue", "kexinyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "kexinyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2310,7 +3003,11 @@
       "primaryKeyword": "导入订阅提示不支持协议",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "feiv", "muguangjiasu"],
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv",
+        "muguangjiasu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2318,12 +3015,16 @@
       "id": "PH-176",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "同一Wi-Fi下手机连机场正常、电脑却全红超时的MTU与杀毒软件拦截排查",
+      "title": "同一无线局域网下手机连通正常而电脑全数超时：最大传输单元与防火墙拦截排查",
       "slug": "pc-nodes-timeout-while-phone-works-same-wifi",
       "primaryKeyword": "手机能用电脑节点全红超时",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["dalaoyun", "liulianyun", "shandianshu"],
+      "relatedBrands": [
+        "dalaoyun",
+        "liulianyun",
+        "shandianshu"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2331,12 +3032,16 @@
       "id": "PH-177",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "海外网页图片加载不全或只转圈：安全传输证书校验、QUIC阻断与UDP转发调节",
+      "title": "海外站点缩略图加载残缺或持续转圈：证书校验、高速传输阻断及UDP转发调优",
       "slug": "fix-partial-image-loading-quic-udp-tuning",
       "primaryKeyword": "开代理后网页图片加载不出来",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "yinxingren", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yinxingren",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2344,12 +3049,16 @@
       "id": "PH-178",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "安卓端开启v2rayNG或FlClash后热点头共享给笔记本电脑无法联网的解决思路",
+      "title": "安卓端启用分流后共享手机热点给便携电脑却无法传输数据的设置",
       "slug": "android-hotspot-tethering-with-proxy-active",
       "primaryKeyword": "安卓开代理开热点电脑无网络",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["jilianyun", "lingdongyun", "tiziyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "lingdongyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2359,10 +3068,14 @@
       "shard": 4,
       "title": "解决命令行推送或拉取请求不走桌面代理窗口：本地环境变量端口快速自检",
       "slug": "cli-terminal-proxy-port-mismatch-fix",
-      "primaryKeyword": "终端不走Clash代理端口排查",
+      "primaryKeyword": "命令行请求不走本地代理排查",
       "pillar": "clients",
       "searchIntent": "troubleshooting",
-      "relatedBrands": ["huanqiuti", "guangsuyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2370,12 +3083,16 @@
       "id": "PH-180",
       "batch": "TASK 02-04",
       "shard": 4,
-      "title": "节点面板显示剩余流量与本地客户端统计存在小幅差异的常见计算原因解读",
+      "title": "服务商后台余量统计与本机软件计费读数存在轻微偏差的常见计算机理",
       "slug": "panel-vs-local-client-traffic-count-diff",
       "primaryKeyword": "机场流量统计和本地不一致",
       "pillar": "monthly-vs-annual",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2388,7 +3105,11 @@
       "primaryKeyword": "停运老机场迁移替代方案",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2401,7 +3122,12 @@
       "primaryKeyword": "便宜机场倒闭后平替推荐",
       "pillar": "airport-risk-checklist",
       "searchIntent": "commercial",
-      "relatedBrands": ["jilianyun", "guangsuyun", "guangnianti", "huanqiuti"],
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "guangnianti",
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2414,7 +3140,12 @@
       "primaryKeyword": "年付机场失联替代清单",
       "pillar": "airport-risk-checklist",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "sujie", "tiziyun", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "tiziyun",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2427,7 +3158,12 @@
       "primaryKeyword": "大流量专线机场迁移对比",
       "pillar": "ai-streaming-guide",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "liulianyun", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "liulianyun",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2440,7 +3176,14 @@
       "primaryKeyword": "在售长效买断包迁移指南",
       "pillar": "onetime-backup-plans",
       "searchIntent": "comparison",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "lingdongyun", "tiziyun", "feiv", "langwang"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "lingdongyun",
+        "tiziyun",
+        "feiv",
+        "langwang"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2448,12 +3191,16 @@
       "id": "PH-186",
       "batch": "TASK 02-04",
       "shard": 5,
-      "title": "仍保留Trojan老设备协议用户的迁入路线：极连云、浪网与灵动云适配对照",
+      "title": "仍在沿用传统木马加密协议的老旧设备迁移路线：极连云、浪网与灵动云对照",
       "slug": "legacy-trojan-device-migration-three-brands",
-      "primaryKeyword": "Trojan旧设备机场迁移",
+      "primaryKeyword": "传统加密协议旧设备迁入路线",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "comparison",
-      "relatedBrands": ["jilianyun", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2461,12 +3208,15 @@
       "id": "PH-187",
       "batch": "TASK 02-04",
       "shard": 5,
-      "title": "清理不再使用的旧机场订阅链接与本地失效规则：保持客户端整洁与快速响应",
+      "title": "彻底剔除废置旧服务商订阅和过期本地分流清单：让客户端保持轻快响应",
       "slug": "cleanup-retired-airport-profiles-and-rules",
       "primaryKeyword": "清理失效机场订阅配置",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2479,7 +3229,10 @@
       "primaryKeyword": "识别停运机场仿冒网站",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["guangsuyun", "huanqiuti"],
+      "relatedBrands": [
+        "guangsuyun",
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2487,12 +3240,16 @@
       "id": "PH-189",
       "batch": "TASK 02-04",
       "shard": 5,
-      "title": "切换新机场品牌后原有AI账号与流媒体观看记录会受影响吗：平稳过渡注意项",
+      "title": "更换新服务商后既有的智能问答账号和影视收藏进度会受波及吗：过渡细节",
       "slug": "switching-airports-impact-on-ai-and-streaming",
-      "primaryKeyword": "换新机场影响ChatGPT账号吗",
+      "primaryKeyword": "更换服务商对AI账号有影响吗",
       "pillar": "ai-streaming-guide",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "yunjixiexian", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2505,7 +3262,11 @@
       "primaryKeyword": "管理多个机场订阅台账方法",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "guangsuyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2515,10 +3276,15 @@
       "shard": 6,
       "title": "2027年机场定价趋势观察：78档在售套餐价格带分布与单GB中位数盘点",
       "slug": "2027-airport-pricing-trends-78-plans-stats",
-      "primaryKeyword": "2027机场套餐价格行情分析",
+      "primaryKeyword": "本年度78款资费行情走势",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2531,7 +3297,12 @@
       "primaryKeyword": "主流机场套餐结构演变",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "feiv", "yinxingren"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv",
+        "yinxingren"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2539,12 +3310,17 @@
       "id": "PH-193",
       "batch": "TASK 02-04",
       "shard": 6,
-      "title": "2027年机场协议演进回顾：VLESS全面普及与Trojan兼容留存的真实图景",
+      "title": "传输协议演进全景回顾：无状态轻量方案成主流与传统兼容协议的留存现状",
       "slug": "2027-protocol-landscape-vless-and-trojan",
-      "primaryKeyword": "2027机场协议使用现状",
+      "primaryKeyword": "本年度主流传输协议格局回顾",
       "pillar": "iepl-iplc-lines",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "jilianyun", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2557,7 +3333,12 @@
       "primaryKeyword": "新手买机场常见十个误区",
       "pillar": "airport-risk-checklist",
       "searchIntent": "informational",
-      "relatedBrands": ["muguangjiasu", "lingdongyun", "shanyue", "huanqiuti"],
+      "relatedBrands": [
+        "muguangjiasu",
+        "lingdongyun",
+        "shanyue",
+        "huanqiuti"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2570,7 +3351,11 @@
       "primaryKeyword": "机场排行2027使用指南",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "guangsuyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2583,7 +3368,12 @@
       "primaryKeyword": "机场计费与选型常见问题",
       "pillar": "monthly-vs-annual",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "sujie", "jilianyun", "tiziyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "sujie",
+        "jilianyun",
+        "tiziyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2596,7 +3386,12 @@
       "primaryKeyword": "机场协议与客户端常见问题",
       "pillar": "clients",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "langwang", "lingdongyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "langwang",
+        "lingdongyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2609,7 +3404,12 @@
       "primaryKeyword": "不同预算全年机场配置方案",
       "pillar": "monthly-vs-annual",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "sujie", "feiv"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "sujie",
+        "feiv"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2622,7 +3422,10 @@
       "primaryKeyword": "机场套餐变动纠错反馈",
       "pillar": "rankings",
       "searchIntent": "informational",
-      "relatedBrands": ["huanqiuti", "guangsuyun"],
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     },
@@ -2635,7 +3438,13 @@
       "primaryKeyword": "年度机场选购核心核对清单",
       "pillar": "rankings",
       "searchIntent": "commercial",
-      "relatedBrands": ["huanqiuti", "dalaoyun", "yunjixiexian", "shanyue", "sujie"],
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "shanyue",
+        "sujie"
+      ],
       "targetFaqCount": 10,
       "status": "planned"
     }

@@ -40,10 +40,10 @@ const schemas = [
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">ABOUT · PRIVACY & ATTRIBUTION</span>
+        <span class="ph27-section-eyebrow">PH27 · 运营准则与零留存说明</span>
         <h1 class="ph27-page-title">关于机场排行2027 与合规运营声明</h1>
         <p class="ph27-page-subtitle">
-          机场排行2027（{SITE_CONFIG.siteUrl}/）是一座专注于中文机场排行榜、20家品牌档案、78档资费单GB精算与主流客户端指南的纯静态索引平台。
+          机场排行2027（{SITE_CONFIG.siteUrl}/）是一座专注于中文服务商梯队标尺、二十家核心档案与七十八档单位流量精算的静态索引平台。
         </p>
       </div>
     </section>
@@ -53,28 +53,28 @@ const schemas = [
         <article class="ph27-card ph27-prose">
           <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">平台核心定位与数据治理</h2>
           <p>
-            全站核心品牌档案、排位锁定、78 档参考套餐及环球梯 10 档在售明细全部由单一权威数据源驱动（核验基准 {summary.verifiedDate}），避免在不同栏目中出现自相矛盾的旧价格或失效优惠口令。
+            本站二十强榜单席位、七十八款在列方案以及首位环球梯十项公开售价统一由唯一数据源自动生成（最近核验日期为 {summary.verifiedDate}），彻底杜绝各栏目各自手写数字导致的旧价残留或优惠口令前后矛盾问题。
           </p>
         </article>
 
         <article class="ph27-card ph27-prose">
           <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">联盟推广关系与出站属性</h2>
           <p>
-            {SITE_CONFIG.disclosureDetail} 站点内全部外部服务商跳转链接均严格执行赞助标记与独立新窗隔离，并且与已核实的品牌无参主域分字段独立维护，保障商业通道与信息归档互不混同。
+            {SITE_CONFIG.disclosureDetail} 站点内所有引导至外部商家开户界面的按钮均默认开启新标签隔离并附注商业赞助属性；已公开确认的无推广参数官网域名也严格分字段保存，保证推广追踪参数不会混入品牌档案的干净主域信息里。
           </p>
         </article>
 
         <article class="ph27-card ph27-prose">
           <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">零账号收集与本地计算隐私</h2>
           <p>
-            机场排行2027 不设用户注册体系，不采集访客真实身份或支付凭据；单 GB 计算器、预算匹配器及 Pagefind 全文搜索均在本地浏览器端离线运算，不向第三方上传个人参数。
+            本站不搭建会员登录体系，不留存访客个人账单凭据或设备信息；页面内嵌的成本算术器、预算选型过滤功能以及基于静态索引分片的站内关键词检索均完全依靠访客浏览器本地算力瞬时演算完成，绝不向任何第三方远端回传查询词或预算参数。
           </p>
         </article>
 
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">时效免责与联络勘误渠道</h2>
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">动态调价时效与纠错反馈方式</h2>
           <p>
-            各第三方服务商的结账价格、流量倍率或节点列表可能随运营策略动态调整，请以下单时官方结账页实显为准。若发现条目变更，请通过唯一官方 Telegram <a href={SITE_CONFIG.telegram.url} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegram.handle}</a> 留言勘误。
+            任何外部网络服务商均可能依据运维负荷或节点成本随时修订现行报价表、调整倍率计费规则或更换专属优惠口令，访问者请以发起付款瞬间商户结算界面的即时显示金额作为唯一交易依据。如您在查阅时察觉站内账单或口令失效，欢迎经由官方联络入口 <a href={SITE_CONFIG.telegram.url} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegram.handle}</a> 留言指正，编辑团队将在复查核实后同步修订全站底层记录。
           </p>
         </article>
       </div>

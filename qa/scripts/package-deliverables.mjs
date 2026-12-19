@@ -193,6 +193,7 @@ function verifyPngHeader(absPath) {
 }
 
 function main() {
+  const skipVisual = process.argv.includes('--skip-visual');
   const fullSha = runGit(['rev-parse', 'HEAD']);
   if (!/^[0-9a-f]{40}$/i.test(fullSha)) {
     throw new Error(`Invalid Git HEAD SHA: ${fullSha}`);
@@ -217,8 +218,11 @@ function main() {
       return { size: Number(m[1]), path: m[2] };
     });
 
-  fs.rmSync(DELIVERABLES_DIR, { recursive: true, force: true });
   fs.mkdirSync(DELIVERABLES_DIR, { recursive: true });
+  for (const existing of fs.readdirSync(DELIVERABLES_DIR)) {
+    if (skipVisual && existing.includes('-visual-')) continue;
+    fs.rmSync(path.join(DELIVERABLES_DIR, existing), { recursive: true, force: true });
+  }
 
   const stageVisual = path.join(ARTIFACTS_DIR, 'stage-visual');
   const stageQa = path.join(ARTIFACTS_DIR, 'stage-qa');
@@ -241,34 +245,52 @@ function main() {
   const sourceZipPath = path.join(DELIVERABLES_DIR, sourceZipName);
   execFileSync('git', ['archive', '--format=zip', '--output', sourceZipPath, fullSha], { cwd: PROJECT_ROOT });
 
-  // 2. Stage & Build Visual Evidence ZIP
-  copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'visual-differentiation-brief.md'), stageVisual, 'visual/qa/visual-differentiation-brief.md');
-  copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'scripts', 'check-template-diff.mjs'), stageVisual, 'visual/qa/scripts/check-template-diff.mjs');
-  copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.json'), stageVisual, 'visual/qa/reports/visual-diff.json');
-  copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.md'), stageVisual, 'visual/qa/reports/visual-diff.md');
-  copyFileIntoStage(path.join(BASELINE_DIR, 'historical-visual-baseline.json'), stageVisual, 'visual/qa/baseline/historical-visual-baseline.json');
-  copyFileIntoStage(path.join(BASELINE_DIR, 'historical-inventory.json'), stageVisual, 'visual/qa/baseline/historical-inventory.json');
-  copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'visual-diff'), stageVisual, 'visual/qa/artifacts/visual-diff', (rel) => rel.toLowerCase().endsWith('.png'));
-  copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'historical-screenshots'), stageVisual, 'visual/qa/artifacts/historical-screenshots', (rel) => rel.toLowerCase().endsWith('.png'));
+  // 2. Stage & Build Visual Evidence ZIP (unless --skip-visual preserves existing unchanged visual archive)
+  let visualZipName;
+  let visualZipPath;
+  let visualManifestEntries = [];
+  let visualExpectedSha = fullSha;
 
-  const visualReadme = [
-    '# 机场排行2027 (tizipaihang2027.click) — TASK 01 Visual Evidence Archive',
-    '',
-    `- **Site URL:** https://tizipaihang2027.click/`,
-    `- **Git Commit SHA:** \`${fullSha}\``,
-    `- **Short SHA:** \`${shortSha}\``,
-    `- **Historical Blogs Compared:** ${visualReport.historicalSitesCompared} / ${histInv.totalDirsScanned}`,
-    `- **Max Visual/Template Similarity:** ${visualReport.maxSimilarityPct}% (Threshold <= 5.00%)`,
-    `- **Closest Historical Site:** ${visualReport.topMatches?.[0]?.site || 'N/A'} (${visualReport.topMatches?.[0]?.similarityPct ?? 'N/A'}%)`,
-    `- **Status:** ${visualReport.passed ? 'PASS' : 'FAIL'}`,
-    '',
-    'This archive includes current desktop (1440x900) and mobile (390x844) screenshots, Top 1-5 and Top 6-10 side-by-side comparison collages against 41 read-only historical sibling sites, visual differentiation brief, visual QA script, and full metrics.',
-    '',
-  ].join('\n');
-  const visualManifestEntries = writeManifestAndChecksums(stageVisual, visualReadme);
-  const visualZipName = `tizipaihang2027-task01-visual-${shortSha}.zip`;
-  const visualZipPath = path.join(DELIVERABLES_DIR, visualZipName);
-  createZipUtf8(stageVisual, visualZipPath);
+  if (skipVisual) {
+    const existingVisual = fs
+      .readdirSync(DELIVERABLES_DIR)
+      .filter((f) => f.includes('-visual-') && f.endsWith('.zip'))
+      .sort();
+    if (existingVisual.length !== 1) {
+      throw new Error(`--skip-visual specified, expected 1 existing visual ZIP, found: ${existingVisual.join(', ')}`);
+    }
+    visualZipName = existingVisual[0];
+    visualZipPath = path.join(DELIVERABLES_DIR, visualZipName);
+    visualExpectedSha = null;
+  } else {
+    copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'visual-differentiation-brief.md'), stageVisual, 'visual/qa/visual-differentiation-brief.md');
+    copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'scripts', 'check-template-diff.mjs'), stageVisual, 'visual/qa/scripts/check-template-diff.mjs');
+    copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.json'), stageVisual, 'visual/qa/reports/visual-diff.json');
+    copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.md'), stageVisual, 'visual/qa/reports/visual-diff.md');
+    copyFileIntoStage(path.join(BASELINE_DIR, 'historical-visual-baseline.json'), stageVisual, 'visual/qa/baseline/historical-visual-baseline.json');
+    copyFileIntoStage(path.join(BASELINE_DIR, 'historical-inventory.json'), stageVisual, 'visual/qa/baseline/historical-inventory.json');
+    copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'visual-diff'), stageVisual, 'visual/qa/artifacts/visual-diff', (rel) => rel.toLowerCase().endsWith('.png'));
+    copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'historical-screenshots'), stageVisual, 'visual/qa/artifacts/historical-screenshots', (rel) => rel.toLowerCase().endsWith('.png'));
+
+    const visualReadme = [
+      '# 机场排行2027 (tizipaihang2027.click) — TASK 01 Visual Evidence Archive',
+      '',
+      `- **Site URL:** https://tizipaihang2027.click/`,
+      `- **Git Commit SHA:** \`${fullSha}\``,
+      `- **Short SHA:** \`${shortSha}\``,
+      `- **Historical Blogs Compared:** ${visualReport.historicalSitesCompared} / ${histInv.totalSites || histInv.totalDirsScanned}`,
+      `- **Max Visual/Template Similarity:** ${visualReport.maxSimilarityPct}% (Threshold <= 5.00%)`,
+      `- **Closest Historical Site:** ${visualReport.topMatches?.[0]?.site || 'N/A'} (${visualReport.topMatches?.[0]?.similarityPct ?? 'N/A'}%)`,
+      `- **Status:** ${visualReport.passed ? 'PASS' : 'FAIL'}`,
+      '',
+      'This archive includes current desktop (1440x900) and mobile (390x844) screenshots, Top 1-5 and Top 6-10 side-by-side comparison collages against 41 read-only historical sibling sites, visual differentiation brief, visual QA script, and full metrics.',
+      '',
+    ].join('\n');
+    visualManifestEntries = writeManifestAndChecksums(stageVisual, visualReadme);
+    visualZipName = `tizipaihang2027-task01-visual-${shortSha}.zip`;
+    visualZipPath = path.join(DELIVERABLES_DIR, visualZipName);
+    createZipUtf8(stageVisual, visualZipPath);
+  }
 
   // 3. Stage & Build QA Evidence ZIP
   copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'project-brief.json'), stageQa, 'qa/project-brief.json');
@@ -282,11 +304,12 @@ function main() {
     `- **Site URL:** https://tizipaihang2027.click/`,
     `- **Git Commit SHA:** \`${fullSha}\``,
     `- **Short SHA:** \`${shortSha}\``,
-    `- **Built Static HTML Pages:** ${qaVerify.htmlPageCount} (Indexable: ${qaVerify.indexableCount}, Sitemap loc: ${qaVerify.sitemapCount})`,
-    `- **FAQ Audit:** ${qaVerify.uniqueFaqQuestions} unique / ${qaVerify.totalRenderedFaqs} rendered (Min Chinese chars: >= 50)`,
-    `- **Content Overlap (41 Historical Sites):** clean site ${origReport.cleanSiteOverlapPct}%, max page ${origReport.cleanMaxPageOverlapPct}%`,
-    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}%`,
-    `- **Browser QA:** ${browserReport.routesTested} routes x ${browserReport.viewportsTested.length} viewports (CSP=${browserReport.cspViolationsCount}, console=${browserReport.consoleErrorsCount}, pageErrors=${browserReport.pageErrorsCount})`,
+    `- **Built Static HTML Pages:** ${qaVerify.summary?.totalHtmlPages ?? 'N/A'} (Indexable: ${qaVerify.summary?.indexablePages ?? 'N/A'}, Sitemap loc: ${qaVerify.summary?.sitemapLocCount ?? 'N/A'})`,
+    `- **FAQ Audit:** ${qaVerify.summary?.uniqueFaqQuestions ?? 'N/A'} unique / ${qaVerify.summary?.totalRenderedFaqs ?? 'N/A'} rendered (Min Chinese chars: >= 50)`,
+    `- **Strict Content Overlap (41 Historical Sites):** clean site ${origReport.metrics?.cleanSiteOverlapPct ?? 'N/A'}%, max page ${origReport.metrics?.cleanMaxPageOverlapPct ?? 'N/A'}%, raw site ${origReport.metrics?.rawSiteOverlapPct ?? 'N/A'}%, synonym max ${origReport.metrics?.synonymMaxPageOverlapPct ?? 'N/A'}%`,
+    `- **Pre-fix Baseline Retained:** qa/reports/originality-baseline-v1.json & originality-baseline-v1.md`,
+    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}% (unchanged visual archive: ${visualZipName})`,
+    `- **Browser QA:** ${browserReport.routesTested} routes x ${browserReport.viewportsTested.length} viewports (CSP=${browserReport.summary?.cspViolationsCount ?? 0}, console=${browserReport.summary?.consoleErrorsCount ?? 0}, pageErrors=${browserReport.summary?.pageErrorsCount ?? 0})`,
     `- **Stop Boundary Confirmed:** TASK 01 complete; 200-article plan generated (0 formal articles published); no remote Git push, no Cloudflare deploy/DNS/SSL, no GSC/Bing actions.`,
     '',
   ].join('\n');
@@ -303,9 +326,9 @@ function main() {
   const verificationResults = [];
 
   for (const spec of [
-    { kind: 'source', name: sourceZipName, zipPath: sourceZipPath, expectedGitFiles: gitTreeFiles },
-    { kind: 'visual', name: visualZipName, zipPath: visualZipPath, expectedManifestEntries: visualManifestEntries },
-    { kind: 'qa', name: qaZipName, zipPath: qaZipPath, expectedManifestEntries: qaManifestEntries },
+    { kind: 'source', name: sourceZipName, zipPath: sourceZipPath, expectedGitFiles: gitTreeFiles, expectedSha: fullSha },
+    { kind: 'visual', name: visualZipName, zipPath: visualZipPath, expectedManifestEntries: visualManifestEntries, expectedSha: visualExpectedSha },
+    { kind: 'qa', name: qaZipName, zipPath: qaZipPath, expectedManifestEntries: qaManifestEntries, expectedSha: fullSha },
   ]) {
     const zipHash = sha256File(spec.zipPath);
     const extractDir = path.join(unzipRoot, spec.kind);
@@ -335,7 +358,7 @@ function main() {
       const manifestRaw = fs.readFileSync(path.join(extractDir, 'MANIFEST.txt'), 'utf8');
       const checksumRaw = fs.readFileSync(path.join(extractDir, 'SHA256SUMS.txt'), 'utf8');
       const readmeRaw = fs.readFileSync(path.join(extractDir, 'README.md'), 'utf8');
-      manifestCheck.shaInReadme = readmeRaw.includes(fullSha);
+      manifestCheck.shaInReadme = spec.expectedSha ? readmeRaw.includes(spec.expectedSha) : /Git Commit SHA[:*\s]*`[0-9a-f]{40}`/i.test(readmeRaw);
 
       const parsedManifest = manifestRaw
         .split(/\r?\n/)

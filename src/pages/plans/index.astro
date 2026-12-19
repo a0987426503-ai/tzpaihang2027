@@ -21,9 +21,9 @@ const cycleLabels: Record<string, string> = {
   custom: '弹性年包',
 };
 
-const pageTitle = '78 档机场套餐价格数据库与单 GB 成本榜 — 机场排行2027';
+const pageTitle = '全库 78 档参考报价与单位流量均摊总览 — 机场排行2027';
 const pageDesc =
-  '汇总机场排行2027 全站 20 家核心品牌共 78 档参考套餐，支持按月付/年付/不限时周期与预算实时过滤，自动折算每 GB 流量单价。';
+  '汇总二十家在榜服务商七十八档现行方案的账单周期、名义定价与单位流量均值，配合周期过滤与预算上限筛选快速排查超值档位。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -74,10 +74,10 @@ const schemas = [
           <span>计费周期：</span>
           <select id="ph27-plan-cycle" class="ph27-select">
             <option value="all">全部 78 档</option>
-            <option value="monthly">月付套餐</option>
-            <option value="annual">年付套餐（月度重置）</option>
-            <option value="onetime">一次性不限时包</option>
-            <option value="custom">弹性全年总量包</option>
+            <option value="monthly">月度按期续费</option>
+            <option value="annual">按月重置年包</option>
+            <option value="onetime">跨期买断流量池</option>
+            <option value="custom">年度共享总额</option>
           </select>
         </label>
 
@@ -143,24 +143,30 @@ const schemas = [
 
       <div class="ph27-grid-3" style="margin-top:24px;">
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">一、十元至二十元轻量门槛区间的取舍逻辑</h2>
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">一、十至二十元入门台阶的真实筛选尺度</h2>
           <p>
-            低门槛入口档位并不意味着单一标准：部分方案主打低总价快速验证节点可用性（例如月付十元以下的小额度尝鲜包），另一些则以十九元至二十二元提供百 GB 级常规配额。若您的日常使用主要集中在网页检索、即时通讯与开发文档拉取，建议直接对比每月实际刚需流量，避免为用不完的溢价冗余配额埋单。
+            价格表头看似相近的低费率入口往往隐含迥异的容量结构：有的压低了整包名义金额（十元以下小体量试水款），适合初次检验线路握手与日常延迟；也有不少定档在十九至二十二元之间的常规月包，直接划出百吉字节级别的月度消耗上限。日常偏重文字查阅、即时沟通或代码拉取的访问者，紧扣近九十天日均耗量定档即可，无需为了凑低均价而买下用不完的溢价冗余档。
           </p>
         </article>
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">二、年度合约与月度续订之间的资金与容错平衡</h2>
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">二、整年长约与月度滚续之间的现金流取舍</h2>
           <p>
-            把全年费用分摊到每个结算周期后，多数品牌的年度合约能把单月持有成本压低到十元以内，显著拉低长期每 GB 支出。但在首月接入陌生机场时，先采购一周期的月度循环档位观察本地宽带晚高峰连通情况，确认线路稳定后再切换年度周期，远比一次性锁定整年合约更稳妥。
+            当年度总账摊薄到十二个自然月以后，多款特惠年约能把单期持有花费拉低至个位数，大幅压缩常驻使用时的每吉字节成本。不过刚接触某一家服务商时，切忌未经检验直接锁死整年资金；稳妥的做法是先花一周期购买短周期基础款，实测夜间八点半至十一点半期间家里宽带往返波动是否可接受，确认无丢包掉线再转入整年续费梯队。
           </p>
         </article>
         <article class="ph27-card ph27-prose">
-          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">三、长效买断流量池作为双线容灾的核心价值</h2>
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">三、买断池在双线路灾备体系中的独特作用</h2>
           <p>
-            买断制流量池在结算设计上不设月度到期清零线，虽然表面折算到每 GB 的标价通常高于大流量月付档，却能够把低频访问或主线路临时波动时的备用损耗降到最低。将一只小额买断池配置在客户端备用分组内，遇到主力机场节点例行维护时即可零中断接管关键工作流。
+            区别于到期自动清零的月度订阅，跨期买断式流量池将已购配额长期挂靠在账户余额下，尽管表面算出的每吉字节花费略高于高阶月包，却消除了低频访问时段月底作废造成的隐性损耗。将其作为独立容灾备选保留于个人常用策略分流组末尾，哪怕主用服务商短时维护割接，日常工作流也能无缝续传而不断线。
           </p>
         </article>
       </div>
+      <article class="ph27-card ph27-prose" style="margin-top:16px;">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">利用标价上限与周期筛选排除伪低价干扰项</h2>
+        <p>
+          翻阅跨品牌全量明细表时，最常见的误判源于把“名义起步价最低”与“单位容量最省钱”混为一谈。例如百元以下的年度保活档位虽然每期平均支出很少，但单月只释放有限配额；相反，部分五十元以上的高容阶梯把单吉字节摊销压进一角多钱，专治频繁同步海外仓库或家庭多台设备共享场景。在上方过滤器里结合个人消费上限试筛一轮，再到单吉字节精算器填入真实月用量，就能直观看出不同档位之间的边际替代点。
+        </p>
+      </article>
     </section>
   </div>
 </Ph27Layout>

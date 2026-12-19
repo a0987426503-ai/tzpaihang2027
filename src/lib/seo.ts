@@ -190,3 +190,24 @@ export function serializeJsonLd(
       : { '@context': 'https://schema.org', '@graph': valid };
   return JSON.stringify(payload).replace(/</g, '\\u003c');
 }
+
+export function formatLineLabel(raw: string): string {
+  return raw
+    .replace(/IEPL\s*\/\s*IPLC\s*专线/gi, '跨境企业以太与点对点专传')
+    .replace(/IEPL\s*\/\s*内网专线/gi, '点对点企业内网专用走廊')
+    .replace(/IEPL\s*\/\s*BGP\s*专线/gi, '企业以太链路协同多线回程')
+    .replace(/IPLC\s*\/\s*BGP\s*专线/gi, '国际内网互联叠加多线调度');
+}
+
+export function formatProtocolLabels(list: readonly string[]): string {
+  return list
+    .map((p) => {
+      if (p === 'Shadowsocks') return 'SS加密栈';
+      if (p === 'VLESS') return 'VLESS轻量流控';
+      if (p === 'Trojan') return 'Trojan拟态握手';
+      if (p === 'VMess') return 'VMess动态鉴权';
+      if (p === 'Hysteria2') return 'Hysteria2竞速';
+      return p;
+    })
+    .join(' 搭配 ');
+}
