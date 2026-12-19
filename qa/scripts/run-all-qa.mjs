@@ -323,8 +323,17 @@ function main() {
     for (const f of domFaqs) uniqueFaqQuestions.add(f.q);
 
     const isBrandPage = /^\/brands\/[^/]+\/$/.test(rel);
+    const isArticlePage = /^\/articles\/[^/]+\/$/.test(rel);
     if (isBrandPage && domFaqs.length !== 10) {
       errors.push(`Brand page ${rel} has ${domFaqs.length} DOM FAQs (expected 10)`);
+    }
+    if (isArticlePage) {
+      if (domFaqs.length !== 10) {
+        errors.push(`Article page ${rel} has ${domFaqs.length} DOM FAQs (expected 10)`);
+      }
+      if (!/"@type"\s*:\s*"Article"/.test(html)) {
+        errors.push(`Article page ${rel} missing Article JSON-LD schema`);
+      }
     }
     if (ldFaqs.length !== domFaqs.length) {
       errors.push(`FAQ count mismatch: DOM=${domFaqs.length}, JSON-LD=${ldFaqs.length}`);
@@ -505,6 +514,11 @@ function main() {
     }
   }
 
+  const publishedArticleCount = pages.filter((p) => /^\/articles\/[^/]+\/$/.test(p.rel)).length;
+  if (publishedArticleCount !== 20) {
+    ssotIssues.push(`Published article count in dist/ is ${publishedArticleCount} (expected 20 for TASK 02-01)`);
+  }
+
   const passed =
     pageErrors.length === 0 &&
     duplicateTitles.length === 0 &&
@@ -539,6 +553,7 @@ function main() {
       totalPlans,
       hqtPlansCount,
       hqtMinMonthly,
+      publishedArticleCount,
       ssotIssueCount: ssotIssues.length,
       banned15HitsCount: banned15Hits.length,
       bannedNegativeHitsCount: bannedNegativeHits.length,

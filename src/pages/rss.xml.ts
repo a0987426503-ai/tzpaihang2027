@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '@/data/site-config';
 import { getOrderedBrands, getSsotSummary } from '@/data/ssot';
 import { TOPIC_PILLARS } from '@/data/topics-clients';
+import { PUBLISHED_ARTICLES } from '@/data/articles-data';
 import { canonicalUrl } from '@/lib/seo';
 
 function escapeXml(str: string): string {
@@ -50,6 +51,12 @@ export const GET: APIRoute = () => {
       link: canonicalUrl(`/brands/${brand.slug}/`),
       guid: canonicalUrl(`/brands/${brand.slug}/`),
       description: `${brand.tagline}｜线路：${brand.lineType}｜协议：${brand.protocols.join(' / ')}｜单GB低至 ¥${brand.minUnitPricePerGb.toFixed(3)}。`,
+    })),
+    ...PUBLISHED_ARTICLES.map((art) => ({
+      title: `[${art.id}] ${art.title}`,
+      link: canonicalUrl(`/articles/${art.slug}/`),
+      guid: canonicalUrl(`/articles/${art.slug}/`),
+      description: art.metaDescription,
     })),
   ];
 

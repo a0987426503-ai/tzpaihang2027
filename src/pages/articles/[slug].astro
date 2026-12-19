@@ -1,0 +1,300 @@
+---
+import Ph27Layout from '@/layouts/Ph27Layout.astro';
+import DisclosureBanner from '@/components/DisclosureBanner.astro';
+import FaqPanel from '@/components/FaqPanel.astro';
+import { PUBLISHED_ARTICLES, type ArticleEntry } from '@/data/articles-data';
+import { getBrandBySlug, type BrandRecord } from '@/data/ssot';
+import { SITE_CONFIG } from '@/data/site-config';
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  buildWebPageJsonLd,
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+  formatLineLabel,
+  formatProtocolLabels,
+} from '@/lib/seo';
+
+export function getStaticPaths() {
+  return PUBLISHED_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+
+const pillarLabels: Record<string, string> = {
+  rankings: '榜单总览',
+  huanqiuti: '环球梯专题',
+  'monthly-vs-annual': '月付及年付',
+  'onetime-backup-plans': '买断容灾包',
+  'iepl-iplc-lines': '跨境专线解析',
+  'ai-streaming-guide': 'AI与影音',
+  'promo-codes-ledger': '优惠口令台账',
+  'airport-risk-checklist': '避坑防雷清单',
+  'brand-review': '单品评测',
+  compare: '横向对比',
+  plans: '资费精算',
+  clients: '客户端实操',
+  network: '线路协议',
+  risk: '风控排错',
+};
+const pillarLabel = pillarLabels[article.pillar] || '专题集群';
+
+const relatedBrandRecords: BrandRecord[] = article.relatedBrands
+  .map((slug) => getBrandBySlug(slug))
+  .filter((b): b is BrandRecord => b !== undefined);
+
+const faqs = article.faqs.map((f) => ({ question: f.q, answer: f.a }));
+const canonicalPath = `/articles/${article.slug}/`;
+
+const schemas = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildWebPageJsonLd({
+    title: article.seoTitle,
+    description: article.metaDescription,
+    url: canonicalPath,
+    dateModified: article.updatedAt,
+    type: 'WebPage',
+  }),
+  buildArticleJsonLd({
+    headline: article.title,
+    description: article.metaDescription,
+    url: canonicalPath,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    keywords: [article.primaryKeyword, ...relatedBrandRecords.map((b) => b.name)],
+    about: relatedBrandRecords.map((b) => b.name),
+    articleSection: pillarLabel,
+  }),
+  buildBreadcrumbJsonLd([
+    { name: '首页', href: '/' },
+    { name: '评测文章库', href: '/articles/' },
+    { name: article.title, href: canonicalPath },
+  ]),
+  buildFaqPageJsonLd(faqs),
+];
+---
+
+<Ph27Layout
+  title={article.seoTitle}
+  description={article.metaDescription}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  activePath="/articles/"
+  schemas={schemas}
+>
+  <div class="ph27-container">
+    <nav class="ph27-breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/articles/">评测文章库</a>
+      <span aria-hidden="true">/</span>
+      <span>{article.title}</span>
+    </nav>
+
+    <section class="ph27-section ph27-section--tight">
+      <div class="ph27-split-layout">
+        <div>
+          <header class="ph27-page-hero">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="ph27-badge ph27-badge-cobalt">{article.batch} · {pillarLabel}</span>
+              <span class="ph27-badge ph27-badge-slate">索引编号 {article.id}</span>
+              <span class="ph27-badge ph27-badge-slate">校准日期 {article.updatedAt}</span>
+              <span class="ph27-badge ph27-badge-slate">预计 {article.readingMinutes} 分钟读完</span>
+            </div>
+            <h1 style="font-size:clamp(1.5rem,3vw,2.125rem);font-weight:800;line-height:1.25;letter-spacing:-0.02em;color:var(--ph27-ink);">
+              {article.title}
+            </h1>
+            <p style="margin-top:10px;font-size:var(--ph27-text-base);color:var(--ph27-ink-2);line-height:1.65;">
+              {article.metaDescription}
+            </p>
+          </header>
+
+          <div class="ph27-answer-box" style="margin-top:16px;">
+            <strong style="display:block;margin-bottom:6px;font-size:0.95rem;">核心直答摘要</strong>
+            <p>{article.aeoDirectAnswer}</p>
+          </div>
+
+          <div class="ph27-card ph27-prose" style="margin-top:16px;">
+            <h2 style="font-size:1.05rem;font-weight:800;margin-top:0;padding-top:0;border-top:none;margin-bottom:8px;">
+              核心结论要点
+            </h2>
+            <ul>
+              {article.keyTakeaways.map((kt) => <li>{kt}</li>)}
+            </ul>
+          </div>
+
+          <div style="margin-top:16px;">
+            <DisclosureBanner compact={true} />
+          </div>
+
+          {article.comparisonTable && (
+            <section style="margin-top:22px;">
+              <h2 class="ph27-section-title" style="margin-bottom:10px;">
+                {article.comparisonTable.caption}
+              </h2>
+              <div class="ph27-table-wrap">
+                <table class="ph27-table">
+                  <thead>
+                    <tr>
+                      {article.comparisonTable.columns.map((col) => <th>{col}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {article.comparisonTable.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, idx) => (
+                          <td class={idx === 0 ? '' : 'ph27-tabular'}>
+                            {idx === 0 ? <strong>{cell}</strong> : cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:22px;">
+            {article.sections.map((sec) => (
+              <article class="ph27-card ph27-prose">
+                <h2 style="font-size:1.18rem;font-weight:800;margin-top:0;padding-top:0;border-top:none;margin-bottom:10px;">
+                  {sec.heading}
+                </h2>
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul>
+                    {sec.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+
+          {relatedBrandRecords.length > 0 && (
+            <section style="margin-top:26px;">
+              <h2 class="ph27-section-title" style="margin-bottom:12px;">
+                本文关联品牌参考卡片
+              </h2>
+              <div class="ph27-grid-2">
+                {relatedBrandRecords.map((b) => (
+                  <article class:list={['ph27-card', b.rank === 1 && 'ph27-card--accent-vermilion']}>
+                    <div class="ph27-card-head">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                        <span
+                          class:list={[
+                            'ph27-rank-num',
+                            b.rank === 1 && 'ph27-rank-num--first',
+                            b.rank > 1 && b.rank <= 3 && 'ph27-rank-num--top3',
+                          ]}
+                        >
+                          #{String(b.rank).padStart(2, '0')}
+                        </span>
+                        <strong style="font-size:1.05rem;">{b.name}</strong>
+                      </div>
+                      {b.promoCode && (
+                        <span class="ph27-badge ph27-badge-vermilion">优惠码 {b.promoCode}</span>
+                      )}
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                      <span class="ph27-badge ph27-badge-cobalt">{formatLineLabel(b.lineType)}</span>
+                      <span class="ph27-badge ph27-badge-slate">{formatProtocolLabels(b.protocols)}</span>
+                    </div>
+
+                    <div class="ph27-kv-grid" style="margin-top:12px;">
+                      <div class="ph27-kv-item">
+                        <div class="ph27-kv-label">参考起步价</div>
+                        <div class="ph27-kv-val ph27-tabular">
+                          {b.minMonthlyPrice !== null
+                            ? `¥${b.minMonthlyPrice}/月起`
+                            : `¥${b.minAnnualPrice}/年起`}
+                        </div>
+                      </div>
+                      <div class="ph27-kv-item">
+                        <div class="ph27-kv-label">最低单 GB 折算</div>
+                        <div class="ph27-kv-val ph27-tabular">¥{b.minUnitPricePerGb.toFixed(3)}</div>
+                      </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+                      <a
+                        href={b.affiliateUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class:list={[
+                          'ph27-btn',
+                          b.rank === 1 ? 'ph27-btn-vermilion' : 'ph27-btn-primary',
+                        ]}
+                      >
+                        访问 {b.name} 注册页 ↗
+                      </a>
+                      <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">
+                        查看档案 →
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <p class="ph27-promo-disclosure" style="margin-top:10px;">{SITE_CONFIG.disclosureText}</p>
+            </section>
+          )}
+        </div>
+
+        <aside class="ph27-sidebar-sticky">
+          <div class="ph27-card">
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">本文索引元数据</h2>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:0.875rem;color:var(--ph27-ink-2);">
+              <div><strong>主检索词：</strong>{article.primaryKeyword}</div>
+              <div><strong>专题归属：</strong>{pillarLabel}</div>
+              <div><strong>发布日期：</strong><span class="ph27-tabular">{article.publishedAt}</span></div>
+              <div><strong>更新校准：</strong><span class="ph27-tabular">{article.updatedAt}</span></div>
+              <div><strong>关联品牌：</strong>{relatedBrandRecords.length} 家</div>
+            </div>
+          </div>
+
+          <div class="ph27-card">
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">延展阅读与工具</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              {article.internalLinks.map((link) => (
+                <div style="padding-bottom:10px;border-bottom:1px solid var(--ph27-line);">
+                  <a
+                    href={link.href}
+                    style="font-weight:700;color:var(--ph27-cobalt-dark);text-decoration:none;display:inline-flex;align-items:center;gap:4px;"
+                  >
+                    <span>{link.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <p style="font-size:0.8125rem;color:var(--ph27-ink-2);margin-top:4px;line-height:1.5;">
+                    {link.note}
+                  </p>
+                </div>
+              ))}
+              <a href="/articles/" class="ph27-btn ph27-btn-outline" style="width:100%;justify-content:center;">
+                返回评测文章库
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ph27-section">
+      <FaqPanel
+        id={`article-faq-${article.slug}`}
+        title={`${article.id} 专属十问详解`}
+        subtitle={`围绕 ${article.id}「${article.primaryKeyword}」整理的 10 条独立问答。`}
+        items={faqs}
+      />
+    </section>
+  </div>
+</Ph27Layout>

@@ -39,6 +39,7 @@ const KEY_ROUTES = [
   '/topics/',
   '/clients/',
   '/articles/',
+  '/articles/huanqiuti-10-plans-2027-breakdown/',
   '/faq/',
   '/search/',
   '/contact/',

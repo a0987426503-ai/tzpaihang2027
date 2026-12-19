@@ -180,6 +180,53 @@ export function buildDatasetJsonLd(opts: {
   };
 }
 
+export function buildArticleJsonLd(opts: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished?: string;
+  dateModified?: string;
+  keywords?: string | readonly string[];
+  about?: readonly string[];
+  articleSection?: string;
+}): Record<string, unknown> {
+  const fullUrl = canonicalUrl(opts.url);
+  const aboutEntities = (opts.about ?? [])
+    .map((name) => normalizeText(name))
+    .filter(Boolean)
+    .map((name) => ({
+      '@type': 'Thing',
+      name,
+    }));
+
+  const keywordsValue =
+    typeof opts.keywords === 'string'
+      ? normalizeText(opts.keywords)
+      : Array.isArray(opts.keywords)
+        ? opts.keywords.map((k) => normalizeText(k)).filter(Boolean).join(', ')
+        : undefined;
+
+  return {
+    '@type': 'Article',
+    '@id': `${fullUrl}#article`,
+    headline: normalizeText(opts.headline),
+    description: normalizeText(opts.description),
+    url: fullUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': fullUrl,
+    },
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    datePublished: opts.datePublished ?? SITE_CONFIG.baselineUpdatedAt,
+    dateModified: opts.dateModified ?? SITE_CONFIG.baselineUpdatedAt,
+    ...(keywordsValue ? { keywords: keywordsValue } : {}),
+    ...(opts.articleSection ? { articleSection: normalizeText(opts.articleSection) } : {}),
+    ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
+    inLanguage: SITE_CONFIG.language,
+  };
+}
+
 export function serializeJsonLd(
   nodes: ReadonlyArray<Record<string, unknown> | null | undefined>
 ): string {

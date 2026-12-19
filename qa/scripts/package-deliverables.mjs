@@ -194,6 +194,10 @@ function verifyPngHeader(absPath) {
 
 function main() {
   const skipVisual = process.argv.includes('--skip-visual');
+  const taskArg = process.argv.find((a) => a.startsWith('--task='));
+  const qaVerify = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'qa-verify.json'), 'utf8'));
+  const taskTag = taskArg ? taskArg.slice('--task='.length) : (qaVerify.summary?.publishedArticleCount > 0 ? 'task02-01' : 'task01');
+  const isIncrementalTask = taskTag !== 'task01';
   const fullSha = runGit(['rev-parse', 'HEAD']);
   if (!/^[0-9a-f]{40}$/i.test(fullSha)) {
     throw new Error(`Invalid Git HEAD SHA: ${fullSha}`);
@@ -220,6 +224,7 @@ function main() {
 
   fs.mkdirSync(DELIVERABLES_DIR, { recursive: true });
   for (const existing of fs.readdirSync(DELIVERABLES_DIR)) {
+    if (!existing.includes(`-${taskTag}-`)) continue;
     if (skipVisual && existing.includes('-visual-')) continue;
     fs.rmSync(path.join(DELIVERABLES_DIR, existing), { recursive: true, force: true });
   }
@@ -234,14 +239,13 @@ function main() {
   fs.mkdirSync(stageQa, { recursive: true });
 
   // Read summary stats for READMEs
-  const qaVerify = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'qa-verify.json'), 'utf8'));
   const origReport = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'originality-baseline.json'), 'utf8'));
   const visualReport = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'visual-diff.json'), 'utf8'));
   const browserReport = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'browser-qa.json'), 'utf8'));
   const histInv = JSON.parse(fs.readFileSync(path.join(BASELINE_DIR, 'historical-inventory.json'), 'utf8'));
 
   // 1. Build Source ZIP via git archive
-  const sourceZipName = `tizipaihang2027-task01-source-${shortSha}.zip`;
+  const sourceZipName = `tizipaihang2027-${taskTag}-source-${shortSha}.zip`;
   const sourceZipPath = path.join(DELIVERABLES_DIR, sourceZipName);
   execFileSync('git', ['archive', '--format=zip', '--output', sourceZipPath, fullSha], { cwd: PROJECT_ROOT });
 
@@ -267,13 +271,15 @@ function main() {
     copyFileIntoStage(path.join(PROJECT_ROOT, 'qa', 'scripts', 'check-template-diff.mjs'), stageVisual, 'visual/qa/scripts/check-template-diff.mjs');
     copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.json'), stageVisual, 'visual/qa/reports/visual-diff.json');
     copyFileIntoStage(path.join(REPORTS_DIR, 'visual-diff.md'), stageVisual, 'visual/qa/reports/visual-diff.md');
-    copyFileIntoStage(path.join(BASELINE_DIR, 'historical-visual-baseline.json'), stageVisual, 'visual/qa/baseline/historical-visual-baseline.json');
     copyFileIntoStage(path.join(BASELINE_DIR, 'historical-inventory.json'), stageVisual, 'visual/qa/baseline/historical-inventory.json');
     copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'visual-diff'), stageVisual, 'visual/qa/artifacts/visual-diff', (rel) => rel.toLowerCase().endsWith('.png'));
-    copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'historical-screenshots'), stageVisual, 'visual/qa/artifacts/historical-screenshots', (rel) => rel.toLowerCase().endsWith('.png'));
+    if (!isIncrementalTask) {
+      copyFileIntoStage(path.join(BASELINE_DIR, 'historical-visual-baseline.json'), stageVisual, 'visual/qa/baseline/historical-visual-baseline.json');
+      copyDirFilteredIntoStage(path.join(ARTIFACTS_DIR, 'historical-screenshots'), stageVisual, 'visual/qa/artifacts/historical-screenshots', (rel) => rel.toLowerCase().endsWith('.png'));
+    }
 
     const visualReadme = [
-      '# 机场排行2027 (tizipaihang2027.click) — TASK 01 Visual Evidence Archive',
+      `# 机场排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} Visual Evidence Archive`,
       '',
       `- **Site URL:** https://tizipaihang2027.click/`,
       `- **Git Commit SHA:** \`${fullSha}\``,
@@ -282,12 +288,17 @@ function main() {
       `- **Max Visual/Template Similarity:** ${visualReport.maxSimilarityPct}% (Threshold <= 5.00%)`,
       `- **Closest Historical Site:** ${visualReport.topMatches?.[0]?.site || 'N/A'} (${visualReport.topMatches?.[0]?.similarityPct ?? 'N/A'}%)`,
       `- **Status:** ${visualReport.passed ? 'PASS' : 'FAIL'}`,
-      '',
-      'This archive includes current desktop (1440x900) and mobile (390x844) screenshots, Top 1-5 and Top 6-10 side-by-side comparison collages against 41 read-only historical sibling sites, visual differentiation brief, visual QA script, and full metrics.',
+      ...(isIncrementalTask
+        ? [
+            `- **Incremental Scope Note:** This ${taskTag.toUpperCase()} visual archive includes fresh current-site desktop (1440x900) and mobile (390x844) screenshots (including the new article template and updated /articles/ index), updated Top 1-10 comparison collages, and updated 41-site visual-diff reports bound to \`${fullSha}\`. Unchanged historical baseline assets (82 historical PNGs & historical-visual-baseline.json from \`f1236ca\`) were not redundantly re-packed and remain archived in \`tizipaihang2027-task01-visual-f1236ca.zip\` (SHA-256: \`8bb62752c88d0e1092907d37817baf32841e341a68e118275e1b76b1f5d4d755\`).`,
+          ]
+        : [
+            '- **Full Scope:** Includes current desktop (1440x900) and mobile (390x844) screenshots, Top 1-5 and Top 6-10 side-by-side comparison collages, and all 41 historical baseline screenshots.',
+          ]),
       '',
     ].join('\n');
     visualManifestEntries = writeManifestAndChecksums(stageVisual, visualReadme);
-    visualZipName = `tizipaihang2027-task01-visual-${shortSha}.zip`;
+    visualZipName = `tizipaihang2027-${taskTag}-visual-${shortSha}.zip`;
     visualZipPath = path.join(DELIVERABLES_DIR, visualZipName);
     createZipUtf8(stageVisual, visualZipPath);
   }
@@ -299,22 +310,22 @@ function main() {
   copyDirFilteredIntoStage(REPORTS_DIR, stageQa, 'qa/reports', (rel) => rel !== 'zip-verification.json');
 
   const qaReadme = [
-    '# 机场排行2027 (tizipaihang2027.click) — TASK 01 QA Evidence Archive',
+    `# 机场排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} QA Evidence Archive`,
     '',
     `- **Site URL:** https://tizipaihang2027.click/`,
     `- **Git Commit SHA:** \`${fullSha}\``,
     `- **Short SHA:** \`${shortSha}\``,
     `- **Built Static HTML Pages:** ${qaVerify.summary?.totalHtmlPages ?? 'N/A'} (Indexable: ${qaVerify.summary?.indexablePages ?? 'N/A'}, Sitemap loc: ${qaVerify.summary?.sitemapLocCount ?? 'N/A'})`,
+    `- **Published Batch Articles:** ${qaVerify.summary?.publishedArticleCount ?? 0} (20/20 for TASK 02-01, 200 article FAQs)`,
     `- **FAQ Audit:** ${qaVerify.summary?.uniqueFaqQuestions ?? 'N/A'} unique / ${qaVerify.summary?.totalRenderedFaqs ?? 'N/A'} rendered (Min Chinese chars: >= 50)`,
     `- **Strict Content Overlap (41 Historical Sites):** clean site ${origReport.metrics?.cleanSiteOverlapPct ?? 'N/A'}%, max page ${origReport.metrics?.cleanMaxPageOverlapPct ?? 'N/A'}%, raw site ${origReport.metrics?.rawSiteOverlapPct ?? 'N/A'}%, synonym max ${origReport.metrics?.synonymMaxPageOverlapPct ?? 'N/A'}%`,
-    `- **Pre-fix Baseline Retained:** qa/reports/originality-baseline-v1.json & originality-baseline-v1.md`,
-    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}% (unchanged visual archive: ${visualZipName})`,
+    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}% (${visualZipName})`,
     `- **Browser QA:** ${browserReport.routesTested} routes x ${browserReport.viewportsTested.length} viewports (CSP=${browserReport.summary?.cspViolationsCount ?? 0}, console=${browserReport.summary?.consoleErrorsCount ?? 0}, pageErrors=${browserReport.summary?.pageErrorsCount ?? 0})`,
-    `- **Stop Boundary Confirmed:** TASK 01 complete; 200-article plan generated (0 formal articles published); no remote Git push, no Cloudflare deploy/DNS/SSL, no GSC/Bing actions.`,
+    `- **Stop Boundary Confirmed:** ${taskTag.toUpperCase()} complete; stopped before TASK 02-02; no remote Git push, no Cloudflare deploy/DNS/SSL, no GSC/Bing actions.`,
     '',
   ].join('\n');
   const qaManifestEntries = writeManifestAndChecksums(stageQa, qaReadme);
-  const qaZipName = `tizipaihang2027-task01-qa-${shortSha}.zip`;
+  const qaZipName = `tizipaihang2027-${taskTag}-qa-${shortSha}.zip`;
   const qaZipPath = path.join(DELIVERABLES_DIR, qaZipName);
   createZipUtf8(stageQa, qaZipPath);
 
@@ -415,7 +426,10 @@ function main() {
         if (!fs.existsSync(abs) || fs.statSync(abs).size === 0) keyIntegrityFailures.push(`${reqRel}: missing or empty`);
       }
     } else if (spec.kind === 'visual') {
-      for (const jsonRel of ['visual/qa/reports/visual-diff.json', 'visual/qa/baseline/historical-visual-baseline.json', 'visual/qa/baseline/historical-inventory.json']) {
+      const jsonChecks = isIncrementalTask
+        ? ['visual/qa/reports/visual-diff.json', 'visual/qa/baseline/historical-inventory.json']
+        : ['visual/qa/reports/visual-diff.json', 'visual/qa/baseline/historical-visual-baseline.json', 'visual/qa/baseline/historical-inventory.json'];
+      for (const jsonRel of jsonChecks) {
         try {
           JSON.parse(fs.readFileSync(path.join(extractDir, jsonRel), 'utf8'));
         } catch (err) {
@@ -423,8 +437,9 @@ function main() {
         }
       }
       const pngPaths = extractedFilesAbs.filter((p) => p.toLowerCase().endsWith('.png'));
-      if (pngPaths.length < 110) {
-        keyIntegrityFailures.push(`Expected >=110 PNGs in visual archive, found ${pngPaths.length}`);
+      const minPngs = isIncrementalTask ? 30 : 110;
+      if (pngPaths.length < minPngs) {
+        keyIntegrityFailures.push(`Expected >=${minPngs} PNGs in visual archive, found ${pngPaths.length}`);
       }
       for (const p of pngPaths) {
         if (!verifyPngHeader(p)) {

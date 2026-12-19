@@ -8,6 +8,7 @@ import {
   type EnrichedPlan,
 } from '@/data/ssot';
 import { CLIENT_PROFILES, TOPIC_PILLARS } from '@/data/topics-clients';
+import { PUBLISHED_ARTICLES } from '@/data/articles-data';
 import { canonicalUrl } from '@/lib/seo';
 
 function formatCycleLabel(cycle: EnrichedPlan['cycle']): string {
@@ -98,6 +99,16 @@ export const GET: APIRoute = () => {
     );
   }
   lines.push('');
+
+  lines.push(`## 已发布正式文章直答索引（TASK 02-01 共 ${PUBLISHED_ARTICLES.length} 篇）`);
+  lines.push('');
+  for (const art of PUBLISHED_ARTICLES) {
+    lines.push(`### ${art.id}: ${art.title}`);
+    lines.push(`- 规范链接: ${canonicalUrl(`/articles/${art.slug}/`)}`);
+    lines.push(`- 主关键词: ${art.primaryKeyword} | 专题: ${art.pillar} | 问答数: ${art.faqs.length}`);
+    lines.push(`- 核心直答: ${art.aeoDirectAnswer}`);
+    lines.push('');
+  }
 
   lines.push('## 历史停服 / 非正常状态品牌只读隔离声明');
   lines.push('');

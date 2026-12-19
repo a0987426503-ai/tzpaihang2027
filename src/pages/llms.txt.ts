@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '@/data/site-config';
 import { getOrderedBrands, getSsotSummary } from '@/data/ssot';
 import { CLIENT_PROFILES, TOPIC_PILLARS } from '@/data/topics-clients';
+import { PUBLISHED_ARTICLES } from '@/data/articles-data';
 import { canonicalUrl } from '@/lib/seo';
 
 export const GET: APIRoute = () => {
@@ -40,7 +41,7 @@ export const GET: APIRoute = () => {
     '',
     `- [六大专题汇总](${canonicalUrl('/topics/')}): 计费周期、备用流量包、IEPL/IPLC、AI 流媒体、优惠码台账与避坑清单`,
     `- [八大主流客户端指南](${canonicalUrl('/clients/')}): 覆盖 ${CLIENT_PROFILES.map((c) => c.name).join('、')}`,
-    `- [200 篇评测规划索引](${canonicalUrl('/articles/')}): 公开后续四批次评测排期规划表（仅规划概览）`,
+    `- [200 篇评测规划索引](${canonicalUrl('/articles/')}): 已正式上线 TASK 02-01 第一批 ${PUBLISHED_ARTICLES.length} 篇文章，其余 180 篇按排期分批推进`,
     `- [全站高频问答总库](${canonicalUrl('/faq/')}): 选型决策、协议支持与资费口径说明`,
     `- [榜单编制方法论](${canonicalUrl('/methodology/')}): 商业锁榜规则、单 GB 精算口径与证据边界`,
     `- [关于与历史停运声明](${canonicalUrl('/about/')}): 平台定位与 23 家历史停服档案隔离说明`,
@@ -51,6 +52,12 @@ export const GET: APIRoute = () => {
     ...brands.map(
       (b) =>
         `- [#${String(b.rank).padStart(2, '0')} ${b.name}](${canonicalUrl(`/brands/${b.slug}/`)}): ${b.planCount} 档方案 · ${b.lineType} · ${b.protocols.join('/')}${b.promoCode ? ` · 优惠码 ${b.promoCode}` : ''}`
+    ),
+    '',
+    '## 已发布正式评测文章（TASK 02-01 第一批 20 篇）',
+    '',
+    ...PUBLISHED_ARTICLES.map(
+      (a) => `- [${a.id} ${a.title}](${canonicalUrl(`/articles/${a.slug}/`)}): 主关键词 \`${a.primaryKeyword}\` · 10 条 FAQ`
     ),
     '',
     '## 完整机器可读文档',
