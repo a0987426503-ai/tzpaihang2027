@@ -198,7 +198,7 @@ function main() {
   const qaVerify = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'qa-verify.json'), 'utf8'));
   const taskTag = taskArg
     ? taskArg.slice('--task='.length)
-    : (qaVerify.summary?.publishedArticleCount >= 40 ? 'task02-02' : qaVerify.summary?.publishedArticleCount > 0 ? 'task02-01' : 'task01');
+    : (qaVerify.summary?.publishedArticleCount >= 140 ? 'task02-03' : qaVerify.summary?.publishedArticleCount >= 40 ? 'task02-02' : qaVerify.summary?.publishedArticleCount > 0 ? 'task02-01' : 'task01');
   const isIncrementalTask = taskTag !== 'task01';
   const fullSha = runGit(['rev-parse', 'HEAD']);
   if (!/^[0-9a-f]{40}$/i.test(fullSha)) {

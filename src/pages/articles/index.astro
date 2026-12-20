@@ -60,7 +60,7 @@ const publishedSlugs = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
 
 const pageTitle = `评测文章库与 200 篇选题排期台账（已发布 ${PUBLISHED_ARTICLES.length} 篇） — 机场排行2027`;
 const pageDesc =
-  `汇聚机场排行2027 前两批已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期状态。`;
+  `汇聚机场排行2027 前三批已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期状态。`;
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -91,7 +91,7 @@ const schemas = [
         <span class="ph27-section-eyebrow">PH27 · 已发布 {PUBLISHED_ARTICLES.length} 篇 / 规划 {plan.totalPlanned} 篇</span>
         <h1 class="ph27-page-title">机场排行2027 评测文章库与 200 篇排期台账</h1>
         <p class="ph27-page-subtitle">
-          当前已完成 TASK 02-01 与 TASK 02-02 两批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 {PUBLISHED_ARTICLES.length * plan.faqPerArticleTarget} 条专属问答上线；后续批次按 100 + 60 节拍推进，全部 {plan.totalPlanned} 篇选题排期与单篇状态透明可查。
+          当前已完成 TASK 02-01、TASK 02-02 与 TASK 02-03 三批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 {PUBLISHED_ARTICLES.length * plan.faqPerArticleTarget} 条专属问答上线；后续收尾批次按 60 篇节拍推进，全部 {plan.totalPlanned} 篇选题排期与单篇状态透明可查。
         </p>
       </div>
     </section>
@@ -99,10 +99,10 @@ const schemas = [
     <section class="ph27-section ph27-section--tight" aria-labelledby="published-batch1-heading">
       <div class="ph27-section-head">
         <div>
-          <span class="ph27-section-eyebrow">TASK 02-01 &amp; 02-02 · LIVE ({PUBLISHED_ARTICLES.length} ARTICLES)</span>
-          <h2 id="published-batch1-heading" class="ph27-section-title">已上线正式评测与单品拆解文章（{PUBLISHED_ARTICLES.length} 篇）</h2>
+          <span class="ph27-section-eyebrow">TASK 02-01 ~ 02-03 · LIVE ({PUBLISHED_ARTICLES.length} ARTICLES)</span>
+          <h2 id="published-batch1-heading" class="ph27-section-title">已上线正式评测、单品拆解与实战文章（{PUBLISHED_ARTICLES.length} 篇）</h2>
           <p class="ph27-section-desc">
-            涵盖综合榜单、专题对照、口令台账及二十家核心品牌独立单品全拆解，每篇独立配备十条深度问答与站内交叉入口。
+            涵盖综合榜单、专题对照、口令台账、二十家核心品牌独立单品拆解及百篇预算场景与客户端实战指南，每篇独立配备十条深度问答与站内交叉入口。
           </p>
         </div>
       </div>
