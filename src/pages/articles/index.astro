@@ -34,6 +34,7 @@ const plan = articlesPlanRaw as {
 const pillarLabels: Record<string, string> = {
   rankings: '榜单总览',
   huanqiuti: '环球梯专题',
+  brands: '品牌评测',
   'monthly-vs-annual': '月付及年付',
   'onetime-backup-plans': '买断容灾包',
   'iepl-iplc-lines': '跨境专线解析',
@@ -57,9 +58,9 @@ const batchShortLabels: Record<string, string> = {
 
 const publishedSlugs = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
 
-const pageTitle = '评测文章库与 200 篇选题排期台账（已发布 20 篇） — 机场排行2027';
+const pageTitle = `评测文章库与 200 篇选题排期台账（已发布 ${PUBLISHED_ARTICLES.length} 篇） — 机场排行2027`;
 const pageDesc =
-  '汇聚机场排行2027 TASK 02-01 已正式发布的 20 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 200 篇选题排期状态。';
+  `汇聚机场排行2027 前两批已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期状态。`;
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -90,7 +91,7 @@ const schemas = [
         <span class="ph27-section-eyebrow">PH27 · 已发布 {PUBLISHED_ARTICLES.length} 篇 / 规划 {plan.totalPlanned} 篇</span>
         <h1 class="ph27-page-title">机场排行2027 评测文章库与 200 篇排期台账</h1>
         <p class="ph27-page-subtitle">
-          当前已完成 TASK 02-01 第一批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 200 条专属问答上线；后续批次按 20 + 100 + 60 节拍推进，全部 {plan.totalPlanned} 篇选题排期与单篇状态透明可查。
+          当前已完成 TASK 02-01 与 TASK 02-02 两批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 {PUBLISHED_ARTICLES.length * plan.faqPerArticleTarget} 条专属问答上线；后续批次按 100 + 60 节拍推进，全部 {plan.totalPlanned} 篇选题排期与单篇状态透明可查。
         </p>
       </div>
     </section>
@@ -98,10 +99,10 @@ const schemas = [
     <section class="ph27-section ph27-section--tight" aria-labelledby="published-batch1-heading">
       <div class="ph27-section-head">
         <div>
-          <span class="ph27-section-eyebrow">TASK 02-01 · FIRST BATCH LIVE ({PUBLISHED_ARTICLES.length} ARTICLES)</span>
-          <h2 id="published-batch1-heading" class="ph27-section-title">第一批已上线正式评测与实操文章（20 篇）</h2>
+          <span class="ph27-section-eyebrow">TASK 02-01 &amp; 02-02 · LIVE ({PUBLISHED_ARTICLES.length} ARTICLES)</span>
+          <h2 id="published-batch1-heading" class="ph27-section-title">已上线正式评测与单品拆解文章（{PUBLISHED_ARTICLES.length} 篇）</h2>
           <p class="ph27-section-desc">
-            涵盖核心总榜、榜首十档、百元长约、买断备线、口令台账及双协议兼容拆解，每篇独立配备十条深度问答与站内交叉入口。
+            涵盖综合榜单、专题对照、口令台账及二十家核心品牌独立单品全拆解，每篇独立配备十条深度问答与站内交叉入口。
           </p>
         </div>
       </div>

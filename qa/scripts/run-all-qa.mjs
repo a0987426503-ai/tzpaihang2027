@@ -514,9 +514,11 @@ function main() {
     }
   }
 
+  const planPath = path.join(SRC_DIR, 'data', 'articles-plan.json');
+  const planData = fs.existsSync(planPath) ? JSON.parse(fs.readFileSync(planPath, 'utf8')) : { totalPublished: 0 };
   const publishedArticleCount = pages.filter((p) => /^\/articles\/[^/]+\/$/.test(p.rel)).length;
-  if (publishedArticleCount !== 20) {
-    ssotIssues.push(`Published article count in dist/ is ${publishedArticleCount} (expected 20 for TASK 02-01)`);
+  if (publishedArticleCount !== planData.totalPublished) {
+    ssotIssues.push(`Published article count in dist/ (${publishedArticleCount}) !== articles-plan.json totalPublished (${planData.totalPublished})`);
   }
 
   const passed =

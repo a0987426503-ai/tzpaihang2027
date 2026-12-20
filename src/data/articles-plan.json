@@ -2,7 +2,7 @@
   "siteName": "机场排行2027",
   "siteUrl": "https://tizipaihang2027.click",
   "totalPlanned": 200,
-  "totalPublished": 20,
+  "totalPublished": 40,
   "faqPerArticleTarget": 10,
   "batches": [
     {
@@ -19,7 +19,7 @@
       "count": 20,
       "shards": 2,
       "idRange": "PH-021..PH-040",
-      "status": "planned"
+      "status": "published"
     },
     {
       "batch": "TASK 02-03",
@@ -407,7 +407,7 @@
         "huanqiuti"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-022",
@@ -422,7 +422,7 @@
         "dalaoyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-023",
@@ -437,7 +437,7 @@
         "yunjixiexian"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-024",
@@ -452,7 +452,7 @@
         "shenxingjiasu"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-025",
@@ -467,7 +467,7 @@
         "liulianyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-026",
@@ -482,7 +482,7 @@
         "shandianshu"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-027",
@@ -497,7 +497,7 @@
         "shanyue"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-028",
@@ -512,7 +512,7 @@
         "jilianyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-029",
@@ -527,7 +527,7 @@
         "guangsuyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-030",
@@ -542,7 +542,7 @@
         "sujie"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-031",
@@ -557,7 +557,7 @@
         "guangnianti"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-032",
@@ -572,7 +572,7 @@
         "kexinyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-033",
@@ -587,7 +587,7 @@
         "tiziyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-034",
@@ -602,7 +602,7 @@
         "feiv"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-035",
@@ -617,7 +617,7 @@
         "muguangjiasu"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-036",
@@ -632,7 +632,7 @@
         "langwang"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-037",
@@ -647,7 +647,7 @@
         "kuaili"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-038",
@@ -662,7 +662,7 @@
         "bianyuanjiedian"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-039",
@@ -677,7 +677,7 @@
         "yinxingren"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-040",
@@ -692,7 +692,7 @@
         "lingdongyun"
       ],
       "targetFaqCount": 10,
-      "status": "planned"
+      "status": "published"
     },
     {
       "id": "PH-041",

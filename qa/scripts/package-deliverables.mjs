@@ -196,7 +196,9 @@ function main() {
   const skipVisual = process.argv.includes('--skip-visual');
   const taskArg = process.argv.find((a) => a.startsWith('--task='));
   const qaVerify = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, 'qa-verify.json'), 'utf8'));
-  const taskTag = taskArg ? taskArg.slice('--task='.length) : (qaVerify.summary?.publishedArticleCount > 0 ? 'task02-01' : 'task01');
+  const taskTag = taskArg
+    ? taskArg.slice('--task='.length)
+    : (qaVerify.summary?.publishedArticleCount >= 40 ? 'task02-02' : qaVerify.summary?.publishedArticleCount > 0 ? 'task02-01' : 'task01');
   const isIncrementalTask = taskTag !== 'task01';
   const fullSha = runGit(['rev-parse', 'HEAD']);
   if (!/^[0-9a-f]{40}$/i.test(fullSha)) {
@@ -286,7 +288,7 @@ function main() {
       `- **Short SHA:** \`${shortSha}\``,
       `- **Historical Blogs Compared:** ${visualReport.historicalSitesCompared} / ${histInv.totalSites || histInv.totalDirsScanned}`,
       `- **Max Visual/Template Similarity:** ${visualReport.maxSimilarityPct}% (Threshold <= 5.00%)`,
-      `- **Closest Historical Site:** ${visualReport.topMatches?.[0]?.site || 'N/A'} (${visualReport.topMatches?.[0]?.similarityPct ?? 'N/A'}%)`,
+      `- **Closest Historical Site:** ${visualReport.top10?.[0]?.name || 'N/A'} (${visualReport.top10?.[0]?.similarityPct ?? 'N/A'}%)`,
       `- **Status:** ${visualReport.passed ? 'PASS' : 'FAIL'}`,
       ...(isIncrementalTask
         ? [
@@ -316,12 +318,12 @@ function main() {
     `- **Git Commit SHA:** \`${fullSha}\``,
     `- **Short SHA:** \`${shortSha}\``,
     `- **Built Static HTML Pages:** ${qaVerify.summary?.totalHtmlPages ?? 'N/A'} (Indexable: ${qaVerify.summary?.indexablePages ?? 'N/A'}, Sitemap loc: ${qaVerify.summary?.sitemapLocCount ?? 'N/A'})`,
-    `- **Published Batch Articles:** ${qaVerify.summary?.publishedArticleCount ?? 0} (20/20 for TASK 02-01, 200 article FAQs)`,
+    `- **Published Batch Articles:** ${qaVerify.summary?.publishedArticleCount ?? 0} (${(qaVerify.summary?.publishedArticleCount ?? 0) * 10} article FAQs)`,
     `- **FAQ Audit:** ${qaVerify.summary?.uniqueFaqQuestions ?? 'N/A'} unique / ${qaVerify.summary?.totalRenderedFaqs ?? 'N/A'} rendered (Min Chinese chars: >= 50)`,
     `- **Strict Content Overlap (41 Historical Sites):** clean site ${origReport.metrics?.cleanSiteOverlapPct ?? 'N/A'}%, max page ${origReport.metrics?.cleanMaxPageOverlapPct ?? 'N/A'}%, raw site ${origReport.metrics?.rawSiteOverlapPct ?? 'N/A'}%, synonym max ${origReport.metrics?.synonymMaxPageOverlapPct ?? 'N/A'}%`,
-    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}% (${visualZipName})`,
+    `- **Visual Similarity (41 Historical Sites):** max ${visualReport.maxSimilarityPct}% (${visualReport.top10?.[0]?.name || 'N/A'} ${visualReport.top10?.[0]?.similarityPct ?? 'N/A'}%, archive: ${visualZipName})`,
     `- **Browser QA:** ${browserReport.routesTested} routes x ${browserReport.viewportsTested.length} viewports (CSP=${browserReport.summary?.cspViolationsCount ?? 0}, console=${browserReport.summary?.consoleErrorsCount ?? 0}, pageErrors=${browserReport.summary?.pageErrorsCount ?? 0})`,
-    `- **Stop Boundary Confirmed:** ${taskTag.toUpperCase()} complete; stopped before TASK 02-02; no remote Git push, no Cloudflare deploy/DNS/SSL, no GSC/Bing actions.`,
+    `- **Stop Boundary Confirmed:** ${taskTag.toUpperCase()} complete; stopped before next batch; no remote Git push, no Cloudflare deploy/DNS/SSL, no GSC/Bing actions.`,
     '',
   ].join('\n');
   const qaManifestEntries = writeManifestAndChecksums(stageQa, qaReadme);

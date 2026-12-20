@@ -869,7 +869,7 @@ function main() {
     '| :---: | :--- | :---: | :---: |',
     ...perHistoricalSite.slice(0, 10).map((s, idx) => `| ${idx + 1} | ${s.site} | ${s.matchedClean8Grams} | ${s.overlapPct}% |`),
     '',
-    '## All 41 Indexable Pages Ranked by Strict Overlap',
+    `## All ${currentPages.length} Indexable Pages Ranked by Strict Overlap`,
     '',
     '| Rank | Page | Raw % | Strict Clean % | Synonym % | Retention % | Top Matching Historical Page | Sample Snippets |',
     '| :---: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |',
