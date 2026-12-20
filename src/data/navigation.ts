@@ -74,7 +74,7 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
   },
   {
     id: 'plans-compare',
-    label: '资费与横评',
+    label: '套餐与横评',
     href: '/plans/',
     description: '全站 78 档在售套餐按单 GB 成本、周期与流量上限实时排位',
     children: [
@@ -122,7 +122,7 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
     id: 'guides',
     label: '指南与客户端',
     href: '/topics/',
-    description: '六大决策专题、八大主流客户端教程与 200 篇内容蓝图',
+    description: '六大决策专题、八大主流客户端教程、200 篇已发布文章与全站 FAQ 中心',
     children: [
       {
         label: '六大核心选型专题',
@@ -135,9 +135,14 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
         note: 'Clash Verge Rev、Shadowrocket、sing-box 等导入要点',
       },
       {
-        label: '200 篇评测规划库',
+        label: '200 篇正式文章库',
         href: '/articles/',
-        note: '透明公开 TASK 02-01 至 02-04 全四批次选题排期',
+        note: 'PH-001 至 PH-200 共 200 篇正式文章已全部发布',
+      },
+      {
+        label: '全站 FAQ 中心（2,256 条）',
+        href: '/faq/',
+        note: '分类直达文章、品牌、首页及通用采购排障问答',
       },
     ],
   },
@@ -243,7 +248,7 @@ export const FOOTER_SECTIONS: readonly FooterSection[] = [
     title: '200篇规划与问答',
     summary: '内容蓝图与细分性价比品牌',
     links: [
-      { label: '200 篇评测规划排期', href: '/articles/' },
+      { label: '200 篇正式文章库', href: '/articles/' },
       { label: '全站高频问答中心', href: '/faq/' },
       { label: 'No.8 极连云入门月付', href: '/brands/jilianyun/' },
       { label: 'No.9 光速云官网档案', href: '/brands/guangsuyun/' },

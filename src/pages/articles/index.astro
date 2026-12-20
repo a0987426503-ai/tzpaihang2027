@@ -58,9 +58,9 @@ const batchShortLabels: Record<string, string> = {
 
 const publishedSlugs = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
 
-const pageTitle = `评测文章库与 200 篇选题排期台账（已发布 ${PUBLISHED_ARTICLES.length} 篇） — 梯子排行2027`;
+const pageTitle = `200 篇正式文章库（全部已发布） — 梯子排行2027`;
 const pageDesc =
-  `汇聚梯子排行2027 全部已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期完成状态。`;
+  `汇聚梯子排行2027 全部 ${PUBLISHED_ARTICLES.length} 篇已正式发布的深度评测与指南文章（每篇配 10 条独立问答），PH-001 至 PH-200 均已正式上线。`;
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -73,7 +73,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '200 篇评测规划库', href: '/articles/' },
+    { name: '200 篇正式文章库', href: '/articles/' },
   ]),
 ];
 ---
@@ -83,15 +83,15 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <span>200 篇评测规划库</span>
+      <span>200 篇正式文章库</span>
     </nav>
 
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
-        <span class="ph27-section-eyebrow">PH27 · 已发布 {PUBLISHED_ARTICLES.length} 篇 / 规划 {plan.totalPlanned} 篇</span>
-        <h1 class="ph27-page-title">梯子排行2027 评测文章库与 200 篇排期台账</h1>
+        <span class="ph27-section-eyebrow">PH27 · 200篇正式文章已全部发布</span>
+        <h1 class="ph27-page-title">梯子排行2027 正式文章库（200 / 200）</h1>
         <p class="ph27-page-subtitle">
-          已完成 TASK 02-01、TASK 02-02、TASK 02-03 与 TASK 02-04 全部四批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 {PUBLISHED_ARTICLES.length * plan.faqPerArticleTarget} 条专属问答上线，{plan.totalPlanned} / {plan.totalPlanned} 选题规划已全部正式发布并透明可查。
+          <strong>200篇正式文章已全部发布</strong>（PH-001 至 PH-200），每篇均配有独立可访问详情页及 10 条专属问答（合计 2,000 条文章问答）。
         </p>
       </div>
     </section>

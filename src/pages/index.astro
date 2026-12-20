@@ -83,26 +83,26 @@ const schemas = [
           <div class="ph27-hero-quick" aria-label="高频选型场景入口">
             <a class="ph27-btn ph27-btn-vermilion" href="/huanqiuti/">查看 #1 环球梯专题</a>
             <a class="ph27-btn ph27-btn-primary" href="/rankings/">浏览完整 20 强榜单</a>
-            <a class="ph27-btn ph27-btn-outline" href="/plans/">筛选 78 档套餐</a>
-            <a class="ph27-btn ph27-btn-outline" href="/tools/calculator/">单GB精算器</a>
+            <a class="ph27-btn ph27-btn-outline" href="/articles/">200 篇正式文章库</a>
+            <a class="ph27-btn ph27-btn-outline" href="/faq/">FAQ 中心（2,256 条）</a>
           </div>
 
           <div class="ph27-hero-metrics" aria-label="全站数据底座统计">
             <div class="ph27-hero-metric">
               <div class="ph27-hero-metric-val">{summary.brandCount} 家</div>
-              <div class="ph27-hero-metric-lbl">现役核心机场</div>
+              <div class="ph27-hero-metric-lbl">核心品牌</div>
             </div>
             <div class="ph27-hero-metric">
               <div class="ph27-hero-metric-val">{summary.planCount} 档</div>
-              <div class="ph27-hero-metric-lbl">核验参考套餐</div>
-            </div>
-            <div class="ph27-hero-metric">
-              <div class="ph27-hero-metric-val">¥{summary.huanqiutiMinMonthlyPrice}</div>
-              <div class="ph27-hero-metric-lbl">环球梯月付门槛</div>
+              <div class="ph27-hero-metric-lbl">在售套餐</div>
             </div>
             <div class="ph27-hero-metric">
               <div class="ph27-hero-metric-val">200 篇</div>
-              <div class="ph27-hero-metric-lbl">全站内容蓝图</div>
+              <div class="ph27-hero-metric-lbl">正式文章已发布</div>
+            </div>
+            <div class="ph27-hero-metric">
+              <div class="ph27-hero-metric-val">2,256 条</div>
+              <div class="ph27-hero-metric-lbl">全站真实 FAQ</div>
             </div>
           </div>
         </div>
@@ -383,14 +383,14 @@ const schemas = [
         </article>
 
         <article class="ph27-card">
-          <span class="ph27-badge ph27-badge--mono">已上线 20 / 规划 200 篇</span>
-          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">第一批深度评测与四期排期台账</h3>
+          <span class="ph27-badge ph27-badge--cobalt">200篇正式文章已全部发布</span>
+          <h3 style="margin-top:8px;font-size:1.1rem;font-weight:800;">PH-001 至 PH-200 正式文章库与 FAQ 中心</h3>
           <p class="ph27-card-copy">
-            首期二十篇重磅评测与客户端指南已全部校对上线（各附十条独立问答），同时公开两百篇全站选题映射与后续进度。
+            全站 200 篇正式评测、品牌单评、预算方案与客户端实战文章已全部上线，每篇均配 10 条独立可展开问答，叠加品牌专档、首页与专题共 2,256 条真实 FAQ。
           </p>
           <div class="ph27-card-actions">
-            <a href="/articles/" class="ph27-btn ph27-btn-primary">阅读已发布文章</a>
-            <a href="/articles/huanqiuti-10-plans-2027-breakdown/" class="ph27-btn ph27-btn-outline">环球梯十档精算篇</a>
+            <a href="/articles/" class="ph27-btn ph27-btn-primary">浏览 200 篇文章库</a>
+            <a href="/faq/" class="ph27-btn ph27-btn-outline">进入 FAQ 中心</a>
           </div>
         </article>
       </div>
@@ -418,6 +418,12 @@ const schemas = [
         subtitle="解答 20 强榜单锁定逻辑、78 档资费折算口径、优惠码使用及官方联络方式。"
         items={HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))}
       />
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span style="font-size:0.875rem;color:var(--ph27-ink-2);">
+          全站累计保留 <strong>2,256</strong> 条真实可展开 FAQ（200 篇文章 2,000 条 + 20 家品牌 200 条 + 6 大专题 24 条 + 首页 10 条 + 环球梯专题 10 条 + 问答中心 12 条）。
+        </span>
+        <a href="/faq/" class="ph27-btn ph27-btn-outline">进入全站 FAQ 中心（分类索引） →</a>
+      </div>
     </div>
   </section>
 </Ph27Layout>

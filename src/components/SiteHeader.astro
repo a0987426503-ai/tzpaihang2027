@@ -9,46 +9,90 @@ interface Props {
 
 const { activePath = '/' } = Astro.props;
 
-function isNavActive(itemHref: string): boolean {
+function isNavActive(itemId: string, itemHref: string): boolean {
   if (itemHref === '/') return activePath === '/';
+  if (itemId === 'rankings') return activePath.startsWith('/rankings') || activePath.startsWith('/brands');
+  if (itemId === 'huanqiuti') return activePath.startsWith('/huanqiuti');
+  if (itemId === 'plans-compare') return activePath.startsWith('/plans') || activePath.startsWith('/compare');
+  if (itemId === 'tools') return activePath.startsWith('/tools');
+  if (itemId === 'guides') {
+    return activePath.startsWith('/topics') || activePath.startsWith('/clients') || activePath.startsWith('/articles');
+  }
+  if (itemId === 'methodology') {
+    return (
+      activePath.startsWith('/methodology') ||
+      activePath.startsWith('/faq') ||
+      activePath.startsWith('/about') ||
+      activePath.startsWith('/contact')
+    );
+  }
   return activePath === itemHref || activePath.startsWith(itemHref);
 }
+
+const isHomeActive = activePath === '/';
 ---
 
 <header class="ph27-header">
+  <!-- Zone 1: Compact Editorial Utility Strip -->
   <div class="ph27-topbar">
     <div class="ph27-container ph27-topbar-inner">
       <div class="ph27-topbar-status">
-        <span class="ph27-status-dot" aria-hidden="true"></span>
-        <span>
-          <strong>{SITE_CONFIG.siteName}</strong> · 20强锁定榜单与78档单GB资费标尺（核验基准 {SITE_CONFIG.baselineUpdatedAt}）
+        <span class="ph27-status-tick" aria-hidden="true"></span>
+        <span class="ph27-topbar-edition">
+          <strong>{SITE_CONFIG.siteName}</strong>
+          <span class="ph27-topbar-sep" aria-hidden="true">/</span>
+          <span class="ph27-topbar-date">核验基准 {SITE_CONFIG.baselineUpdatedAt}</span>
         </span>
       </div>
-      <div class="ph27-topbar-links">
-        <a href="/compare/">横向对比台</a>
-        <a href="/tools/calculator/">单GB计算器</a>
-        <a href={SITE_CONFIG.telegram.url} target="_blank" rel="noopener noreferrer">
-          TG {SITE_CONFIG.telegram.handle}
+      <div class="ph27-topbar-links" aria-label="顶部快捷工具">
+        <a href="/compare/" class="ph27-topbar-link">横向对比台</a>
+        <span class="ph27-topbar-divider" aria-hidden="true"></span>
+        <a href="/tools/calculator/" class="ph27-topbar-link">单GB计算器</a>
+        <span class="ph27-topbar-divider" aria-hidden="true"></span>
+        <a
+          href={SITE_CONFIG.telegram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ph27-topbar-link ph27-topbar-link--tg"
+        >
+          Telegram {SITE_CONFIG.telegram.handle}
         </a>
       </div>
     </div>
   </div>
 
+  <!-- Zone 2: Nordic Graphite Brand Masthead -->
   <div class="ph27-masthead">
     <div class="ph27-container ph27-masthead-inner">
       <a class="ph27-brand-link" href="/" aria-label={`${SITE_CONFIG.siteName} 首页`}>
-        <BrandMark size={38} decorative={true} />
+        <BrandMark size={40} decorative={true} />
         <span class="ph27-brand-text">
           <span class="ph27-brand-title">{SITE_CONFIG.siteName}</span>
-          <span class="ph27-brand-sub">tizipaihang2027.click · Nordic Graphite Index</span>
+          <span class="ph27-brand-sub">tizipaihang2027.click<span class="ph27-brand-sub-extra"> · Nordic Graphite Index</span></span>
         </span>
       </a>
 
       <div class="ph27-masthead-actions">
-        <a class="ph27-search-pill" href="/search/" aria-label="站内检索机场品牌与套餐">
-          <span aria-hidden="true">⌕</span>
-          <span class="ph27-search-pill-label">检索品牌、优惠码与指南</span>
+        <a class="ph27-search-bar" href="/search/" aria-label="站内搜索品牌、套餐与指南">
+          <svg
+            class="ph27-search-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span class="ph27-search-bar-label">搜索品牌、套餐、优惠码或指南</span>
+          <kbd class="ph27-search-kbd" aria-hidden="true">/</kbd>
         </a>
+
         <button
           type="button"
           class="ph27-mobile-toggle"
@@ -57,80 +101,191 @@ function isNavActive(itemHref: string): boolean {
           data-drawer-toggle
           aria-controls="ph27-mobile-drawer"
           aria-expanded="false"
+          aria-label="打开导航菜单"
         >
-          菜单 ☰
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>菜单</span>
         </button>
       </div>
     </div>
   </div>
 
+  <!-- Zone 3: Sticky Editorial Underline Navigation -->
   <nav class="ph27-nav-bar" aria-label="主导航栏目">
     <div class="ph27-container ph27-nav-inner">
       <ul class="ph27-nav-list">
         <li class="ph27-nav-item">
-          <a href="/" class:list={['ph27-nav-pill', activePath === '/' && 'is-active']}>
+          <a
+            href="/"
+            class:list={['ph27-nav-tab', isHomeActive && 'is-active']}
+            aria-current={isHomeActive ? 'page' : undefined}
+          >
             首页总览
           </a>
         </li>
-        {PRIMARY_NAV.map((item) => (
-          <li class="ph27-nav-item">
-            <a
-              href={item.href}
-              class:list={[
-                'ph27-nav-pill',
-                item.id === 'huanqiuti' && 'ph27-nav-pill--vermilion',
-                isNavActive(item.href) && 'is-active',
-              ]}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
+        {PRIMARY_NAV.map((item) => {
+          const active = isNavActive(item.id, item.href);
+          return (
+            <li class="ph27-nav-item">
+              <a
+                href={item.href}
+                class:list={[
+                  'ph27-nav-tab',
+                  item.id === 'huanqiuti' && 'ph27-nav-tab--flagship',
+                  active && 'is-active',
+                ]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.id === 'huanqiuti' && <span class="ph27-flagship-dot" aria-hidden="true"></span>}
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
-      <span class="ph27-nav-meta">20 Brands · 78 Tiers · 200 Planned</span>
+
+      <div class="ph27-nav-ledger" aria-label="站点数据统计">
+        <span class="ph27-ledger-item"><strong>20</strong> Brands</span>
+        <span class="ph27-ledger-dot" aria-hidden="true">·</span>
+        <span class="ph27-ledger-item"><strong>78</strong> Tiers</span>
+        <span class="ph27-ledger-dot" aria-hidden="true">·</span>
+        <span class="ph27-ledger-item"><strong>200</strong> Published</span>
+      </div>
     </div>
   </nav>
 </header>
 
+<!-- Independent Mobile Drawer -->
 <div class="ph27-drawer-backdrop" id="ph27-drawer-backdrop" aria-hidden="true"></div>
 <aside
   id="ph27-mobile-drawer"
   class="ph27-mobile-drawer"
+  role="dialog"
+  aria-modal="true"
   aria-label="移动端导航菜单"
   aria-hidden="true"
 >
   <div class="ph27-drawer-header">
-    <strong>{SITE_CONFIG.siteName} 栏目导览</strong>
+    <a class="ph27-drawer-brand" href="/" aria-label={`${SITE_CONFIG.siteName} 首页`}>
+      <BrandMark size={28} variant="dark" decorative={true} />
+      <span class="ph27-drawer-brand-text">
+        <strong>{SITE_CONFIG.siteName}</strong>
+        <span>tizipaihang2027.click</span>
+      </span>
+    </a>
     <button type="button" class="ph27-drawer-close" id="ph27-drawer-close" aria-label="关闭导航菜单">
-      关闭 ✕
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
     </button>
   </div>
-  <nav class="ph27-drawer-nav" aria-label="移动端链接列表">
-    <a href="/" class:list={['ph27-drawer-link', activePath === '/' && 'is-active']}>
+
+  <div class="ph27-drawer-metrics" aria-label="站点数据统计">
+    <div class="ph27-drawer-metric">
+      <strong>20</strong>
+      <span>Brands</span>
+    </div>
+    <div class="ph27-drawer-metric">
+      <strong>78</strong>
+      <span>Tiers</span>
+    </div>
+    <div class="ph27-drawer-metric">
+      <strong>200</strong>
+      <span>Published</span>
+    </div>
+  </div>
+
+  <nav class="ph27-drawer-nav" aria-label="移动端主栏目">
+    <div class="ph27-drawer-section-label">主导航</div>
+    <a
+      href="/"
+      class:list={['ph27-drawer-link', isHomeActive && 'is-active']}
+      aria-current={isHomeActive ? 'page' : undefined}
+    >
       <span>首页总览</span>
-      <span>→</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
     </a>
-    {PRIMARY_NAV.map((item) => (
-      <a
-        href={item.href}
-        class:list={['ph27-drawer-link', isNavActive(item.href) && 'is-active']}
-      >
-        <span>{item.label}</span>
-        <span>→</span>
-      </a>
-    ))}
-    <a href="/search/" class:list={['ph27-drawer-link', activePath === '/search/' && 'is-active']}>
-      <span>全站检索</span>
-      <span>⌕</span>
+    {PRIMARY_NAV.map((item) => {
+      const active = isNavActive(item.id, item.href);
+      return (
+        <a
+          href={item.href}
+          class:list={[
+            'ph27-drawer-link',
+            item.id === 'huanqiuti' && 'ph27-drawer-link--flagship',
+            active && 'is-active',
+          ]}
+          aria-current={active ? 'page' : undefined}
+        >
+          <span class="ph27-drawer-link-text">
+            {item.id === 'huanqiuti' && <span class="ph27-flagship-dot" aria-hidden="true"></span>}
+            <span>{item.label}</span>
+          </span>
+          <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
+        </a>
+      );
+    })}
+
+    <div class="ph27-drawer-section-label ph27-drawer-section-label--spaced">工具与联络</div>
+    <a
+      href="/faq/"
+      class:list={['ph27-drawer-link', 'ph27-drawer-link--utility', activePath.startsWith('/faq') && 'is-active']}
+    >
+      <span>全站 FAQ 中心（2,256 条）</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
+    </a>
+    <a
+      href="/compare/"
+      class:list={['ph27-drawer-link', 'ph27-drawer-link--utility', activePath.startsWith('/compare') && 'is-active']}
+    >
+      <span>横向对比台</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
+    </a>
+    <a
+      href="/tools/calculator/"
+      class:list={['ph27-drawer-link', 'ph27-drawer-link--utility', activePath.startsWith('/tools/calculator') && 'is-active']}
+    >
+      <span>单GB计算器</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
+    </a>
+    <a
+      href="/search/"
+      class:list={['ph27-drawer-link', 'ph27-drawer-link--utility', activePath.startsWith('/search') && 'is-active']}
+    >
+      <span>搜索</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
     </a>
     <a
       href={SITE_CONFIG.telegram.url}
       target="_blank"
       rel="noopener noreferrer"
-      class="ph27-drawer-link"
+      class="ph27-drawer-link ph27-drawer-link--utility ph27-drawer-link--tg"
     >
       <span>Telegram {SITE_CONFIG.telegram.handle}</span>
-      <span>↗</span>
+      <span class="ph27-drawer-arrow" aria-hidden="true">↗</span>
     </a>
   </nav>
 </aside>
@@ -147,14 +302,19 @@ function isNavActive(itemHref: string): boolean {
     const setOpen = (open: boolean) => {
       drawer.classList.toggle('is-open', open);
       backdrop.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('ph27-drawer-lock', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) {
+        closeBtn?.focus({ preventScroll: true });
+      } else {
+        toggle.focus({ preventScroll: true });
+      }
     };
 
     toggle.addEventListener('click', () => {
-      const next = !drawer.classList.contains('is-open');
-      setOpen(next);
+      setOpen(!drawer.classList.contains('is-open'));
     });
     closeBtn?.addEventListener('click', () => setOpen(false));
     backdrop.addEventListener('click', () => setOpen(false));
@@ -162,6 +322,9 @@ function isNavActive(itemHref: string): boolean {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         setOpen(false);
       }
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
     });
   };
   initDrawer();
