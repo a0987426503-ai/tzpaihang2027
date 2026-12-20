@@ -14,7 +14,7 @@ import {
 } from '@/lib/seo';
 
 const hqt = getBrandBySlug('huanqiuti')!;
-const pageTitle = '环球梯（#1 固定主推）10 档在售套餐与优惠码 HQ66 专题 — 梯子排行2027';
+const pageTitle = '环球梯（第1名）10 档在售套餐与优惠码 HQ66 详表 — 梯子排行2027';
 const pageDesc =
   '详拆榜单第1名环球梯全部10档在售套餐：学生年付¥96（折合¥8/月）、轻享月付¥19/110GB至极客¥128/1200GB及4档不限时流量包，附优惠码 HQ66。';
 
@@ -36,7 +36,7 @@ const schemas = [
   }),
   buildBreadcrumbJsonLd([
     { name: '首页', href: '/' },
-    { name: '环球梯专题', href: '/huanqiuti/' },
+    { name: '环球梯套餐详表', href: '/huanqiuti/' },
   ]),
   buildFaqPageJsonLd(HUANQIUTI_CENTER_FAQS.map((f) => ({ question: f.q, answer: f.a }))),
 ];
@@ -47,7 +47,7 @@ const schemas = [
     <nav class="ph27-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span aria-hidden="true">/</span>
-      <span>环球梯核心专题</span>
+      <span>环球梯套餐详表</span>
     </nav>
 
     <section class="ph27-section ph27-section--tight">
@@ -149,7 +149,7 @@ const schemas = [
     <section class="ph27-section">
       <FaqPanel
         id="huanqiuti-faq"
-        title="环球梯专题常见 10 问"
+        title="环球梯常见 10 问"
         subtitle="针对环球梯 10 档套餐周期、学生包、不限时流量包及优惠码 HQ66 的独立解答。"
         items={HUANQIUTI_CENTER_FAQS.map((f) => ({ question: f.q, answer: f.a }))}
       />

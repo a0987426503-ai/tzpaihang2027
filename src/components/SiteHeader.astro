@@ -12,7 +12,6 @@ const { activePath = '/' } = Astro.props;
 function isNavActive(itemId: string, itemHref: string): boolean {
   if (itemHref === '/') return activePath === '/';
   if (itemId === 'rankings') return activePath.startsWith('/rankings') || activePath.startsWith('/brands');
-  if (itemId === 'huanqiuti') return activePath.startsWith('/huanqiuti');
   if (itemId === 'plans-compare') return activePath.startsWith('/plans') || activePath.startsWith('/compare');
   if (itemId === 'tools') return activePath.startsWith('/tools');
   if (itemId === 'guides') {
@@ -144,12 +143,10 @@ const isHomeActive = activePath === '/';
                 href={item.href}
                 class:list={[
                   'ph27-nav-tab',
-                  item.id === 'huanqiuti' && 'ph27-nav-tab--flagship',
                   active && 'is-active',
                 ]}
                 aria-current={active ? 'page' : undefined}
               >
-                {item.id === 'huanqiuti' && <span class="ph27-flagship-dot" aria-hidden="true"></span>}
                 <span>{item.label}</span>
               </a>
             </li>
@@ -235,15 +232,11 @@ const isHomeActive = activePath === '/';
           href={item.href}
           class:list={[
             'ph27-drawer-link',
-            item.id === 'huanqiuti' && 'ph27-drawer-link--flagship',
             active && 'is-active',
           ]}
           aria-current={active ? 'page' : undefined}
         >
-          <span class="ph27-drawer-link-text">
-            {item.id === 'huanqiuti' && <span class="ph27-flagship-dot" aria-hidden="true"></span>}
-            <span>{item.label}</span>
-          </span>
+          <span>{item.label}</span>
           <span class="ph27-drawer-arrow" aria-hidden="true">→</span>
         </a>
       );

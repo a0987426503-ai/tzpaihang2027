@@ -50,29 +50,6 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
     ],
   },
   {
-    id: 'huanqiuti',
-    label: '环球梯专题',
-    href: '/huanqiuti/',
-    description: '第 1 名锁榜品牌环球梯 10 档在售方案与专属优惠码 HQ66 深度拆解',
-    children: [
-      {
-        label: '环球梯主推专题页',
-        href: '/huanqiuti/',
-        note: '学生年付、轻享月付至海量不限时包一站式导览',
-      },
-      {
-        label: '环球梯品牌完整档案',
-        href: '/brands/huanqiuti/',
-        note: '查看 10 档在售套餐逐档单 GB 成本与 10 问精解',
-      },
-      {
-        label: '月付 vs 年付精算专题',
-        href: '/topics/monthly-vs-annual/',
-        note: '量化测算月付灵活性与年付折合月费的盈亏平衡点',
-      },
-    ],
-  },
-  {
     id: 'plans-compare',
     label: '套餐与横评',
     href: '/plans/',
@@ -200,14 +177,14 @@ export const FOOTER_SECTIONS: readonly FooterSection[] = [
     ],
   },
   {
-    id: 'huanqiuti-pillar',
-    title: '环球梯主推专题',
-    summary: '第 1 名全系 10 档套餐精解',
+    id: 'billing-cycles',
+    title: '套餐周期与选购',
+    summary: '月付、年付与不限时买断策略对照',
     links: [
-      { label: '环球梯主推专题页', href: '/huanqiuti/' },
-      { label: '环球梯 10 档资费详情', href: '/brands/huanqiuti/' },
       { label: '月付 vs 年付精算策略', href: '/topics/monthly-vs-annual/' },
       { label: '不限时备用流量包专题', href: '/topics/onetime-backup-plans/' },
+      { label: '78 档资费全量表', href: '/plans/' },
+      { label: '单 GB 资费精算器', href: '/tools/calculator/' },
     ],
   },
   {

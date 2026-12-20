@@ -1,9 +1,8 @@
 ---
 import Ph27Layout from '@/layouts/Ph27Layout.astro';
 import DisclosureBanner from '@/components/DisclosureBanner.astro';
-import PromoActionCard from '@/components/PromoActionCard.astro';
 import FaqPanel from '@/components/FaqPanel.astro';
-import { getOrderedBrands, getSsotSummary, HUANQIUTI_SSOT } from '@/data/ssot';
+import { getOrderedBrands, getSsotSummary } from '@/data/ssot';
 import { HOME_FAQS } from '@/data/site-faqs';
 import { TOPIC_PILLARS } from '@/data/topics-clients';
 import { SITE_CONFIG } from '@/data/site-config';
@@ -29,10 +28,7 @@ const brands = rawBrands.map((b) => ({
         : '按量计费',
 }));
 const summary = getSsotSummary();
-const top1 = brands[0];
-const top2 = brands[1];
-const top3 = brands[2];
-const midGroup = brands.slice(3, 6);
+const top3 = brands.slice(0, 3);
 
 const formatProtocols = (list: readonly string[]) =>
   list.map((p) => (p === 'Shadowsocks' ? 'SS加密栈' : `${p}通道`)).join(' 与 ');
@@ -43,9 +39,9 @@ const formatLine = (raw: string) =>
     .replace(/IEPL\s*\/\s*BGP\s*专线/gi, '企业以太专线结合多线冗余路由')
     .replace(/IPLC\s*\/\s*BGP\s*专线/gi, '跨境内网互联结合多运营商回程');
 
-const pageTitle = '20强核心梯队资费单GB标尺与年度实盘档案台账 — 梯子排行2027';
+const pageTitle = '2027 中文机场排行榜、套餐横向比较与单GB成本标尺 — 梯子排行2027';
 const pageDesc =
-  '梯子排行2027（tizipaihang2027.click）以每 GB 真实折算成本为核心尺度，逐档拆解首位环球梯十款现售套餐及二十家在榜服务商的计费逻辑与风险边界。';
+  '梯子排行2027（tizipaihang2027.click）是独立的机场排行榜与套餐比较平台：汇聚 20 家核心品牌、78 档在售套餐单 GB 成本精算、200 篇正式评测文章及 2,256 条真实问答，严格区分编辑推荐排位与客观参数数据。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -68,26 +64,27 @@ const schemas = [
         <div class="ph27-hero-lead">
           <div>
             <span class="ph27-hero-kicker">
-              <span>INDEX 2027</span>
+              <span>2027 INDEPENDENT INDEX</span>
               <span>·</span>
-              <span>20强锁定榜单 + 78档单GB精算</span>
+              <span>机场排行榜与套餐比较平台</span>
             </span>
             <h1 class="ph27-hero-title" style="margin-top:12px;">
-              2027 中文机场排行榜与 20 强资费基准索引
+              2027 中文机场排行榜与 78 档套餐横向比较平台
             </h1>
             <p class="ph27-hero-subtitle" style="margin-top:10px;">
-              以单 GB 折算成本、专线协议制式与周期结构为标尺，逐项校验 20 家现役核心品牌的公开套餐。环球梯固定位居榜单第 1 名，支持轻享月付 ¥19 起步、学生年付 ¥96 及四档不限时流量包，其余 19 家按锁定梯队清晰呈现。
+              汇总 20 家现役核心品牌的公开套餐、周期结构、专线与协议参数，统一折算每 GB 真实成本。全站严格区分编辑推荐排位与套餐客观数据对比，不将商业合作排位伪装为独立测速排名。
             </p>
           </div>
 
-          <div class="ph27-hero-quick" aria-label="高频选型场景入口">
-            <a class="ph27-btn ph27-btn-vermilion" href="/huanqiuti/">查看 #1 环球梯专题</a>
-            <a class="ph27-btn ph27-btn-primary" href="/rankings/">浏览完整 20 强榜单</a>
+          <div class="ph27-hero-quick" aria-label="核心功能与内容入口">
+            <a class="ph27-btn ph27-btn-primary" href="/rankings/">浏览 20 强排行榜</a>
+            <a class="ph27-btn ph27-btn-outline" href="/plans/">横向比较 78 档套餐</a>
+            <a class="ph27-btn ph27-btn-outline" href="/tools/calculator/">单 GB 成本计算器</a>
             <a class="ph27-btn ph27-btn-outline" href="/articles/">200 篇正式文章库</a>
             <a class="ph27-btn ph27-btn-outline" href="/faq/">FAQ 中心（2,256 条）</a>
           </div>
 
-          <div class="ph27-hero-metrics" aria-label="全站数据底座统计">
+          <div class="ph27-hero-metrics" aria-label="全站真实数据统计">
             <div class="ph27-hero-metric">
               <div class="ph27-hero-metric-val">{summary.brandCount} 家</div>
               <div class="ph27-hero-metric-lbl">核心品牌</div>
@@ -107,53 +104,47 @@ const schemas = [
           </div>
         </div>
 
-        <aside class="ph27-hero-podium" aria-labelledby="home-top1-spotlight">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span class="ph27-badge ph27-badge--vermilion">NO.01 永久固定榜首 · 核心主推</span>
-              <span class="ph27-badge ph27-badge--mono">{formatLine(top1.lineType)}</span>
+        <aside class="ph27-top3-panel" aria-labelledby="home-top3-preview">
+          <div class="ph27-top3-panel-head">
+            <div>
+              <h2 id="home-top3-preview" class="ph27-top3-panel-title">榜单前 3 名速览</h2>
+              <p class="ph27-top3-panel-sub">统一卡片规范 · 含编辑排位与客观参数</p>
             </div>
-            <h2 id="home-top1-spotlight" style="font-size:1.45rem;margin-top:10px;font-weight:800;">
-              {top1.name}（{formatProtocols(top1.protocols)}）
-            </h2>
-            <p class="ph27-prose" style="margin-top:6px;font-size:0.9375rem;color:var(--ph27-ink-2);">
-              {top1.tagline}
-            </p>
+            <a href="/compare/" class="ph27-top3-panel-link">横向对比 →</a>
           </div>
 
-          <div class="ph27-mini-tier-grid">
-            <div class="ph27-mini-tier">
-              <span class="ph27-mini-tier-label">学生年付</span>
-              <strong class="ph27-num">¥96 / 年</strong>
-              <span class="ph27-mini-tier-sub">月均 ¥8 · 60GB/月</span>
-            </div>
-            <div class="ph27-mini-tier">
-              <span class="ph27-mini-tier-label">轻享月付</span>
-              <strong class="ph27-num">¥19 / 月</strong>
-              <span class="ph27-mini-tier-sub">110GB · ¥0.173/GB</span>
-            </div>
-            <div class="ph27-mini-tier">
-              <span class="ph27-mini-tier-label">不限时包</span>
-              <strong class="ph27-num">¥39 起</strong>
-              <span class="ph27-mini-tier-sub">30GB–1000GB 四档</span>
-            </div>
+          <div class="ph27-top3-list">
+            {top3.map((b) => (
+              <div class="ph27-top3-row">
+                <div class="ph27-top3-row-main">
+                  <span class="ph27-top3-rank">第{b.rank}名</span>
+                  <div class="ph27-top3-info">
+                    <a href={`/brands/${b.slug}/`} class="ph27-top3-name">{b.name}</a>
+                    <span class="ph27-top3-meta">{formatLine(b.lineType)} · {b.planCount} 档</span>
+                  </div>
+                </div>
+                <div class="ph27-top3-row-stats">
+                  <div class="ph27-top3-price ph27-mono">{b.entryPrice}</div>
+                  <div class="ph27-top3-unit ph27-mono">低至 ¥{b.minUnitPricePerGb.toFixed(3)}/GB</div>
+                </div>
+                <div class="ph27-top3-row-actions">
+                  <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-sm ph27-btn-outline">详情</a>
+                  <a
+                    href={b.affiliateUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="ph27-btn ph27-btn-sm ph27-btn-primary"
+                  >
+                    访问 ↗
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <PromoActionCard
-            brandName={top1.name}
-            rank={top1.rank}
-            affUrl={HUANQIUTI_SSOT.affiliateUrl}
-            ctaLabel="直达环球梯注册页"
-            promoCode={HUANQIUTI_SSOT.promoCode}
-            promoNote="提供 10 档在售套餐（月付、学生年付及一次性不限时包），已下线旧档位不参与在售推荐。"
-            priceSummary="¥19/月起"
-            variant="vermilion"
-          />
-
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.875rem;">
-            <a href="/brands/huanqiuti/" class="ph27-inline-link">查看环球梯完整档案与10条问答 →</a>
-            <a href="/huanqiuti/" class="ph27-inline-link">10档单GB精算表 →</a>
-          </div>
+          <p class="ph27-top3-note">
+            注：排位含编辑与商业合作因素，不等同于独立测速排名；套餐原价、单 GB 下限与协议按公开资料核算。{SITE_CONFIG.disclosureText}
+          </p>
         </aside>
       </div>
     </div>
@@ -169,83 +160,49 @@ const schemas = [
     <div class="ph27-container">
       <div class="ph27-section-head">
         <div>
-          <span class="ph27-section-eyebrow">LOCKED PODIUM & PERSISTED GROUP</span>
-          <h2 id="home-podium-heading" class="ph27-section-title">前列固定梯队与 4–6 名持久化序列</h2>
+          <span class="ph27-section-eyebrow">TOP 3 UNIFIED COMPARISON</span>
+          <h2 id="home-podium-heading" class="ph27-section-title">前 3 名品牌统一信息卡对照</h2>
           <p class="ph27-section-desc">
-            第 2 名大佬云与第 3 名云界线为固定席位；第 4 至 6 名由神行加速、榴莲云、闪电鼠在建站初始化时完成持久化排序锁定。
+            第 1 名至第 3 名采用完全一致的卡片结构、价格与协议展示规范，区分编辑排位与公开套餐客观指标。
           </p>
         </div>
         <a class="ph27-btn ph27-btn-outline" href="/compare/">打开双品牌对比台 →</a>
       </div>
 
-      <div class="ph27-podium-duo" style="margin-bottom:16px;">
-        {[top2, top3].map((b) => (
+      <div class="ph27-tier-trio">
+        {top3.map((b) => (
           <article class="ph27-card">
             <div class="ph27-card-head">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="ph27-rank-num ph27-rank-num--top3">#{String(b.rank).padStart(2, '0')}</span>
                 <div>
-                  <h3 style="font-size:1.15rem;font-weight:800;">
+                  <h3 style="font-size:1.125rem;font-weight:800;">
                     <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
                   </h3>
-                  <span class="ph27-badge ph27-badge--cobalt">固定席位 · {formatLine(b.lineType)}</span>
+                  <span class="ph27-badge ph27-badge--mono">第{b.rank}名 · {b.planCount} 档在售</span>
                 </div>
               </div>
-              <span class="ph27-mono ph27-price-tag">
-                {b.minMonthlyPrice ? `¥${b.minMonthlyPrice}/月起` : `¥${b.minAnnualPrice}/年起`}
-              </span>
+              <span class="ph27-mono ph27-price-tag">{b.entryPrice}</span>
             </div>
             <p class="ph27-card-copy">{b.tagline}</p>
             <div class="ph27-card-meta-row">
-              <span>协议配置：{formatProtocols(b.protocols)}</span>
-              <span>在售：{b.planCount} 档</span>
-              <span>最低单价：¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
+              <span>{formatLine(b.lineType)}</span>
+              <span>协议：{formatProtocols(b.protocols)}</span>
+              <span>低至 ¥{b.minUnitPricePerGb.toFixed(3)}/GB</span>
+              <span>优惠码：{b.promoCode || '无公开码'}</span>
             </div>
             <div class="ph27-card-actions">
-              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">品牌详情档案</a>
+              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">详情与FAQ</a>
               <a
                 href={b.affiliateUrl}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
                 class="ph27-btn ph27-btn-primary"
               >
-                直达 {b.name} ↗
-              </a>
-            </div>
-            <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
-          </article>
-        ))}
-      </div>
-
-      <div class="ph27-tier-trio">
-        {midGroup.map((b) => (
-          <article class="ph27-card">
-            <div class="ph27-card-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="ph27-rank-num">#{String(b.rank).padStart(2, '0')}</span>
-                <h3 style="font-size:1.05rem;font-weight:800;">
-                  <a href={`/brands/${b.slug}/`} class="ph27-card-title-link">{b.name}</a>
-                </h3>
-              </div>
-              <span class="ph27-badge ph27-badge--mono">4–6 持久位</span>
-            </div>
-            <p class="ph27-card-copy">{b.tagline}</p>
-            <div class="ph27-card-meta-row">
-              <span>{formatLine(b.lineType)}</span>
-              <span>{b.planCount} 档套餐</span>
-              <span>优惠码：{b.promoCode || '直购无码'}</span>
-            </div>
-            <div class="ph27-card-actions">
-              <a href={`/brands/${b.slug}/`} class="ph27-btn ph27-btn-outline">档案与FAQ</a>
-              <a
-                href={b.affiliateUrl}
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
-                class="ph27-btn ph27-btn-cobalt-soft"
-              >
                 访问 {b.name} ↗
               </a>
             </div>
+            <p class="ph27-promo-disclosure" style="margin-top:8px;">{SITE_CONFIG.disclosureText}</p>
           </article>
         ))}
       </div>
@@ -298,8 +255,7 @@ const schemas = [
                     <span
                       class:list={[
                         'ph27-rank-num',
-                        b.rank === 1 && 'ph27-rank-num--first',
-                        b.rank > 1 && b.rank <= 3 && 'ph27-rank-num--top3',
+                        b.rank <= 3 && 'ph27-rank-num--top3',
                       ]}
                     >
                       #{String(b.rank).padStart(2, '0')}
@@ -420,7 +376,7 @@ const schemas = [
       />
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <span style="font-size:0.875rem;color:var(--ph27-ink-2);">
-          全站累计保留 <strong>2,256</strong> 条真实可展开 FAQ（200 篇文章 2,000 条 + 20 家品牌 200 条 + 6 大专题 24 条 + 首页 10 条 + 环球梯专题 10 条 + 问答中心 12 条）。
+          全站累计保留 <strong>2,256</strong> 条真实可展开 FAQ（200 篇文章 2,000 条 + 20 家品牌 200 条 + 6 大专题 24 条 + 首页 10 条 + 套餐详表页 10 条 + 问答中心 12 条）。
         </span>
         <a href="/faq/" class="ph27-btn ph27-btn-outline">进入全站 FAQ 中心（分类索引） →</a>
       </div>
