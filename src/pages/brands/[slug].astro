@@ -74,8 +74,8 @@ const costSpreadNote =
     ? `${brand.name} 在月度订阅序列里共拉开 ${monthlyPlans.length} 个阶梯跨度，起步配额 ${monthlyPlans[0].trafficGb} GB 至高配 ${monthlyPlans[monthlyPlans.length - 1].trafficGb} GB，大流量阶梯较入门档进一步压低了单位带宽支出；${onetimePlans.length ? `同时还额外设计了 ${onetimePlans.length} 档长效买断容量池，适合跨周期弹性消耗。` : '目前专注按期清零计费模型，选购前宜结合近两月实耗容量合理定档。'}`
     : `${brand.name} 将重心收敛在 ${brand.planCount} 款精简方案内${annualPlans.length ? `（涵盖 ${annualPlans.length} 项长周期优惠组合）` : ''}，省去了繁琐的档位对比过程，适合明确知道自身带宽刚需的人群快速锁定。`;
 
-const pageTitle = `${brand.name}（第${brand.rank}席）资费拆解、档案实录与10条专属问答 — 机场排行2027`;
-const pageDesc = `${brand.name}在机场排行2027 榜单稳居第 ${brand.rank} 名，搭载 ${formatLineLabel(brand.lineType)}与 ${formatProtocolLabels(brand.protocols)}，收录 ${brand.planCount} 档公开套餐明细及十问精解。`;
+const pageTitle = `${brand.name}（第${brand.rank}席）资费拆解、档案实录与10条专属问答 — 梯子排行2027`;
+const pageDesc = `${brand.name}在梯子排行2027 榜单稳居第 ${brand.rank} 名，搭载 ${formatLineLabel(brand.lineType)}与 ${formatProtocolLabels(brand.protocols)}，收录 ${brand.planCount} 档公开套餐明细及十问精解。`;
 
 const schemas = [
   buildOrganizationJsonLd(),

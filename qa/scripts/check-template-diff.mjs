@@ -193,9 +193,9 @@ async function renderCollage(browser, title, curDesktopPath, curMobilePath, item
             <span>CSS Vars: ${(item.breakdown.cssVars * 100).toFixed(1)}% | Classes: ${(item.breakdown.classes * 100).toFixed(1)}% | DOM4: ${(item.breakdown.tag4Grams * 100).toFixed(1)}% | Palette/Font: ${(item.breakdown.paletteFont * 100).toFixed(1)}%</span>
           </div>
           <div class="grid">
-            <div class="cell"><div class="cap">机场排行2027 (1440x900)</div><img src="${curDeskUri}" /></div>
+            <div class="cell"><div class="cap">梯子排行2027 (1440x900)</div><img src="${curDeskUri}" /></div>
             <div class="cell"><div class="cap">${item.name} (1440x900)</div>${hDesk && fs.existsSync(hDesk) ? `<img src="${imgDataUri(hDesk)}" />` : '<div class="missing">No desktop shot</div>'}</div>
-            <div class="cell mob"><div class="cap">机场排行2027 (390x844)</div><img src="${curMobUri}" /></div>
+            <div class="cell mob"><div class="cap">梯子排行2027 (390x844)</div><img src="${curMobUri}" /></div>
             <div class="cell mob"><div class="cap">${item.name} (390x844)</div>${hMob && fs.existsSync(hMob) ? `<img src="${imgDataUri(hMob)}" />` : '<div class="missing">No mobile shot</div>'}</div>
           </div>
         </div>
@@ -396,7 +396,7 @@ async function main() {
 
     await renderCollage(
       browser,
-      '机场排行2027 vs Top 1–5 Closest Historical Sites',
+      '梯子排行2027 vs Top 1–5 Closest Historical Sites',
       curHomeDeskPath,
       curHomeMobPath,
       ranked.slice(0, 5),
@@ -404,7 +404,7 @@ async function main() {
     );
     await renderCollage(
       browser,
-      '机场排行2027 vs Top 6–10 Closest Historical Sites',
+      '梯子排行2027 vs Top 6–10 Closest Historical Sites',
       curHomeDeskPath,
       curHomeMobPath,
       ranked.slice(5, 10),

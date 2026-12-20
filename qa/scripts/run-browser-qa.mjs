@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Runtime Browser & CSP QA Runner for 机场排行2027
+ * Runtime Browser & CSP QA Runner for 梯子排行2027
  * Simulates Cloudflare Pages public/_headers on local HTTP server.
  * Tests all routes across 5 viewports + interactive tools + Pagefind WASM under CSP.
  * Outputs: qa/reports/browser-qa.json

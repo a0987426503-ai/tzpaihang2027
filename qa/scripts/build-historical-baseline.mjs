@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Read-Only Historical Corpus & Visual Baseline Builder for 机场排行2027
+ * Read-Only Historical Corpus & Visual Baseline Builder for 梯子排行2027
  * Strictly read-only across all 41 sibling directories under parent workspace root.
  */
 import fs from 'node:fs';

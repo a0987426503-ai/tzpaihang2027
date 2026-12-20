@@ -43,9 +43,9 @@ const formatLine = (raw: string) =>
     .replace(/IEPL\s*\/\s*BGP\s*专线/gi, '企业以太专线结合多线冗余路由')
     .replace(/IPLC\s*\/\s*BGP\s*专线/gi, '跨境内网互联结合多运营商回程');
 
-const pageTitle = '20强核心梯队资费单GB标尺与年度实盘档案台账 — 机场排行2027';
+const pageTitle = '20强核心梯队资费单GB标尺与年度实盘档案台账 — 梯子排行2027';
 const pageDesc =
-  '机场排行2027（tizipaihang2027.click）以每 GB 真实折算成本为核心尺度，逐档拆解首位环球梯十款现售套餐及二十家在榜服务商的计费逻辑与风险边界。';
+  '梯子排行2027（tizipaihang2027.click）以每 GB 真实折算成本为核心尺度，逐档拆解首位环球梯十款现售套餐及二十家在榜服务商的计费逻辑与风险边界。';
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -56,7 +56,7 @@ const schemas = [
     url: '/',
     type: 'WebPage',
   }),
-  buildRankingItemListJsonLd(brands, '机场排行2027 核心 20 强锁定总榜', '/'),
+  buildRankingItemListJsonLd(brands, '梯子排行2027 核心 20 强锁定总榜', '/'),
   buildFaqPageJsonLd(HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))),
 ];
 ---
@@ -414,7 +414,7 @@ const schemas = [
     <div class="ph27-container">
       <FaqPanel
         id="home-faq"
-        title="机场排行2027 首页核心问答（10 条）"
+        title="梯子排行2027 首页核心问答（10 条）"
         subtitle="解答 20 强榜单锁定逻辑、78 档资费折算口径、优惠码使用及官方联络方式。"
         items={HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }))}
       />

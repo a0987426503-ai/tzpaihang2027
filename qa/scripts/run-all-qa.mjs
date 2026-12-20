@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Comprehensive Static & SSOT Verifier for 机场排行2027 (dist/ & src/)
+ * Comprehensive Static & SSOT Verifier for 梯子排行2027 (dist/ & src/)
  * Outputs:
  *   qa/reports/qa-verify.json
  *   qa/reports/sitemap-audit.md

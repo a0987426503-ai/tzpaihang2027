@@ -158,7 +158,7 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
         note: '集中解答选型决策、协议差异与计费规则疑问',
       },
       {
-        label: '关于机场排行2027',
+        label: '关于梯子排行2027',
         href: '/about/',
         note: '平台定位、历史停运档案收录原则与更新周期',
       },
@@ -177,7 +177,7 @@ export const FOOTER_SECTIONS: readonly FooterSection[] = [
     title: '品牌索引与定位',
     summary: '平台编辑边界与核心品牌目录',
     links: [
-      { label: '关于机场排行2027', href: '/about/' },
+      { label: '关于梯子排行2027', href: '/about/' },
       { label: '榜单方法论与披露', href: '/methodology/' },
       { label: '2027 核心 20 强总榜', href: '/rankings/' },
       { label: '全部 20 家品牌档案', href: '/brands/' },

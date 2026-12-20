@@ -281,7 +281,7 @@ function main() {
     }
 
     const visualReadme = [
-      `# 机场排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} Visual Evidence Archive`,
+      `# 梯子排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} Visual Evidence Archive`,
       '',
       `- **Site URL:** https://tizipaihang2027.click/`,
       `- **Git Commit SHA:** \`${fullSha}\``,
@@ -312,7 +312,7 @@ function main() {
   copyDirFilteredIntoStage(REPORTS_DIR, stageQa, 'qa/reports', (rel) => rel !== 'zip-verification.json');
 
   const qaReadme = [
-    `# 机场排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} QA Evidence Archive`,
+    `# 梯子排行2027 (tizipaihang2027.click) — ${taskTag.toUpperCase()} QA Evidence Archive`,
     '',
     `- **Site URL:** https://tizipaihang2027.click/`,
     `- **Git Commit SHA:** \`${fullSha}\``,

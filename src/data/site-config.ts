@@ -31,7 +31,7 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  siteName: '机场排行2027',
+  siteName: '梯子排行2027',
   siteSubtitle: '20强核心机场榜单索引 · 78档资费单GB精算标尺',
   siteUrl: 'https://tizipaihang2027.click',
   language: 'zh-CN',
@@ -48,7 +48,7 @@ export const SITE_CONFIG: SiteConfig = {
   },
   disclosureText: '含推广链接，通过链接注册可能为本站带来佣金。',
   disclosureDetail:
-    '机场排行2027通过公开推广合作维持站点数据维护与服务器开销。榜单前序展示位与推荐权重受商业合作排期影响，访客下单前请结合自身带宽需求、预算上限与当地网络环境独立判断。',
+    '梯子排行2027通过公开推广合作维持站点数据维护与服务器开销。榜单前序展示位与推荐权重受商业合作排期影响，访客下单前请结合自身带宽需求、预算上限与当地网络环境独立判断。',
   editorialScope: {
     rankingPolicyTitle: '商业锁榜席位与持久排序规则',
     rankingPolicySummary:
@@ -59,5 +59,5 @@ export const SITE_CONFIG: SiteConfig = {
     pricingCalibrationNote:
       '全部 78 档在售套餐的月折合价与单 GB 流量成本均按官网公开面额与标称流量自动计算；含周期弹性配额或历史已取消档位均已严格剔除或单独注明口径。',
   },
-  copyrightText: '© 2027 机场排行2027 (tizipaihang2027.click) · 独立机场资费索引与选型台账',
+  copyrightText: '© 2027 梯子排行2027 (tizipaihang2027.click) · 独立机场资费索引与选型台账',
 };

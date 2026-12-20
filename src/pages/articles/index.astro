@@ -58,9 +58,9 @@ const batchShortLabels: Record<string, string> = {
 
 const publishedSlugs = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
 
-const pageTitle = `评测文章库与 200 篇选题排期台账（已发布 ${PUBLISHED_ARTICLES.length} 篇） — 机场排行2027`;
+const pageTitle = `评测文章库与 200 篇选题排期台账（已发布 ${PUBLISHED_ARTICLES.length} 篇） — 梯子排行2027`;
 const pageDesc =
-  `汇聚机场排行2027 全部已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期完成状态。`;
+  `汇聚梯子排行2027 全部已正式发布的 ${PUBLISHED_ARTICLES.length} 篇深度评测与指南文章（每篇配 10 条独立问答），并透明展示全部 ${plan.totalPlanned} 篇选题排期完成状态。`;
 
 const schemas = [
   buildOrganizationJsonLd(),
@@ -89,7 +89,7 @@ const schemas = [
     <section class="ph27-section ph27-section--tight">
       <div class="ph27-page-hero">
         <span class="ph27-section-eyebrow">PH27 · 已发布 {PUBLISHED_ARTICLES.length} 篇 / 规划 {plan.totalPlanned} 篇</span>
-        <h1 class="ph27-page-title">机场排行2027 评测文章库与 200 篇排期台账</h1>
+        <h1 class="ph27-page-title">梯子排行2027 评测文章库与 200 篇排期台账</h1>
         <p class="ph27-page-subtitle">
           已完成 TASK 02-01、TASK 02-02、TASK 02-03 与 TASK 02-04 全部四批共计 <strong>{PUBLISHED_ARTICLES.length}</strong> 篇正式文稿及 {PUBLISHED_ARTICLES.length * plan.faqPerArticleTarget} 条专属问答上线，{plan.totalPlanned} / {plan.totalPlanned} 选题规划已全部正式发布并透明可查。
         </p>

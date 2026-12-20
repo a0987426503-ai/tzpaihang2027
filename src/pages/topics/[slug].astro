@@ -25,7 +25,7 @@ interface Props {
 const { topic } = Astro.props;
 const faqs = topic.faqs.map((f) => ({ question: f.q, answer: f.a }));
 
-const pageTitle = `${topic.title} — 机场排行2027`;
+const pageTitle = `${topic.title} — 梯子排行2027`;
 const schemas = [
   buildOrganizationJsonLd(),
   buildWebsiteJsonLd(),

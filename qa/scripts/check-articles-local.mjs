@@ -110,7 +110,7 @@ function loadBrandSlugsAndWhitelist() {
   const validBrandSlugs = new Set(brands.map((b) => b.slug));
 
   const literals = new Set([
-    '机场排行2027',
+    '梯子排行2027',
     'tizipaihang2027.click',
     '@swbl1100',
     'https://t.me/swbl1100',

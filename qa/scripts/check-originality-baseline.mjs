@@ -44,7 +44,7 @@ function buildStrictFactualWhitelistRegex() {
   const brands = [...b1, ...b2];
 
   const literals = new Set([
-    '机场排行2027',
+    '梯子排行2027',
     'tizipaihang2027.click',
     '@swbl1100',
     'https://t.me/swbl1100',

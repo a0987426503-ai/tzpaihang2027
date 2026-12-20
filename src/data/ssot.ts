@@ -42,7 +42,7 @@ export type RankingEntry = z.infer<typeof RankingEntrySchema>;
 export const RankingsLockSchema = z.object({
   generatedAt: z.string().min(1),
   siteDomain: z.literal('https://tizipaihang2027.click/'),
-  siteName: z.literal('机场排行2027'),
+  siteName: z.literal('梯子排行2027'),
   policy: z.string().min(10),
   rankings: z.array(RankingEntrySchema).length(20),
 });
